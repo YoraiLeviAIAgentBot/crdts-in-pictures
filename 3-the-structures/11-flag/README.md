@@ -1,5 +1,7 @@
 # Chapter 11. Flag
 
+[Previous: 13 Edge cases and recap](../10-set/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+
 Flag: one box that is on or off.
 
 Where you meet it: "done" on a to-do, "mute" on a chat, "read" on a mail.

@@ -1,5 +1,7 @@
 # 10.01 The setup
 
+[Previous: Chapter 10: Set](README.md) | [Contents](README.md) | [Next: 02 All the options](02-all-the-options.md)
+
 Status: written
 
 ![Title card: the setup. Three people share one shopping list. Their phones go offline.](pictures/01-the-setup-0-title.svg)

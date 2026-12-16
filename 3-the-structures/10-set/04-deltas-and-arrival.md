@@ -1,5 +1,7 @@
 # 10.04 Deltas and arrival
 
+[Previous: 03 The first ideas](03-the-first-ideas.md) | [Contents](README.md) | [Next: 05 The clash](05-the-clash.md)
+
 Status: written
 
 ## Seen it? Skip <img src="../../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">

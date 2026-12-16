@@ -1,5 +1,7 @@
 # 10.06 Each rule, walked through
 
+[Previous: 05 The clash](05-the-clash.md) | [Contents](README.md) | [Next: 07 Side by side](07-side-by-side.md)
+
 Status: written
 
 ![Title card: each rule, walked through. The same clash, settled by each tie rule, step by step.](pictures/06-each-rule-0-title.svg)

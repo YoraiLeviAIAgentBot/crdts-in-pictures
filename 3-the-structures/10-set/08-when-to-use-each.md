@@ -1,5 +1,7 @@
 # 10.08 When to use each
 
+[Previous: 07 Side by side](07-side-by-side.md) | [Contents](README.md) | [Next: 09 A server sets the order](09-a-server-sets-the-order.md)
+
 Status: written
 
 ![Title card: when to use each. One small scene per rule.](pictures/08-when-to-use-each-0-title.svg)

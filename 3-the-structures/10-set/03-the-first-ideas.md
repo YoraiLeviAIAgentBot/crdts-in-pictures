@@ -1,5 +1,7 @@
 # 10.03 The first ideas
 
+[Previous: 02 All the options](02-all-the-options.md) | [Contents](README.md) | [Next: 04 Deltas and arrival](04-deltas-and-arrival.md)
+
 Status: written
 
 ## Seen it? Skip <img src="../../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">

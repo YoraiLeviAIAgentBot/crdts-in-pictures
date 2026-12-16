@@ -1,5 +1,7 @@
 # Chapter 08. Where CRDTs are used, and where teams choose not to
 
+[Previous: 07 Recap](../07-deletes-leave-a-mark/07-recap.md) | [Contents](../README.md) | [Next: 01 Three approaches teams use](01-three-approaches.md)
+
 ## Pages
 
 - [01 Three approaches teams use](01-three-approaches.md)

@@ -1,5 +1,7 @@
 # Chapter 17. Graph
 
+[Previous: 13 Edge cases and recap](../16-tree/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+
 Graph: things and the links between them.
 
 Where you meet it: linked pages in a wiki, a mind map, a network of friends.

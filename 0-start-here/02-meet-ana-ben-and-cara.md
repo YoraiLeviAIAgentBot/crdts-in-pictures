@@ -1,5 +1,7 @@
 # 02 Meet Ana, Ben and Cara
 
+[Previous: 01 How to read this book](01-how-to-read.md) | [Contents](README.md) | [Next: 03 The picture key: what each icon and badge means](03-the-picture-key.md)
+
 Status: written
 
 Every story in this book has the same three people.

@@ -1,5 +1,7 @@
 # Chapter 18. More kinds of shared data, in short
 
+[Previous: Part 4: More kinds of shared data](../README.md) | [Contents](../README.md) | [Next: 01 Append-only log](01-append-only-log.md)
+
 Seventeen more kinds of shared data, one short page each: a chat log, a playlist, bold and links in text, a spreadsheet grid, who is online, undo, and more. Each page says if real products ship it or if it is still research.
 
 ## Pages

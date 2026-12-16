@@ -1,5 +1,7 @@
 # 10.05 The clash
 
+[Previous: 04 Deltas and arrival](04-deltas-and-arrival.md) | [Contents](README.md) | [Next: 06 Each rule, walked through](06-each-rule.md)
+
 Status: written
 
 ![Title card: the clash. Two changes to the same item: milk. One adds it, one deletes it.](pictures/05-the-clash-0-title.svg)

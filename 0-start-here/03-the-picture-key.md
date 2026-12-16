@@ -1,5 +1,7 @@
 # 03 The picture key: what each icon and badge means
 
+[Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [Contents](README.md) | [Next: Part 1: The idea](../1-the-idea/README.md)
+
 Status: written
 
 The pictures use the same icons everywhere. One icon always means one thing.

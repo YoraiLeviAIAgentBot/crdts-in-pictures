@@ -1,5 +1,7 @@
 # Chapter 03. Deltas and ids: send only the change
 
+[Previous: 06 Why offline wins](../02-three-ways-to-share/06-why-offline-wins.md) | [Contents](../README.md) | [Next: 01 Every action is a delta](01-every-action-is-a-delta.md)
+
 ## Pages
 
 - [01 Every action is a delta](01-every-action-is-a-delta.md): a delta is only the change.

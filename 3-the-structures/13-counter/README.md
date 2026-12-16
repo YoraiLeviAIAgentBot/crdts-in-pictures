@@ -1,5 +1,7 @@
 # Chapter 13. Counter
 
+[Previous: 13 Edge cases and recap](../12-register/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+
 Counter: a number that people add to and take from.
 
 Where you meet it: likes on a photo, stock in a shop, votes.

@@ -1,5 +1,7 @@
 # Chapter 04. The clock
 
+[Previous: 05 The promise has a name](../03-deltas-and-ids/05-the-promise-has-a-name.md) | [Contents](../README.md) | [Next: 01 A broken version: last to arrive wins](01-last-to-arrive.md)
+
 ## Pages
 
 - [01 A broken version: last to arrive wins](01-last-to-arrive.md): If arrival order decides, then each phone decides differently.

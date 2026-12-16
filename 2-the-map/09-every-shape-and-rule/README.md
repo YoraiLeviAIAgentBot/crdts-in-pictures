@@ -1,5 +1,7 @@
 # Chapter 09. Every shape and every rule
 
+[Previous: Part 2: The map](../README.md) | [Contents](../README.md) | [Next: 01 The whole table](01-the-whole-table.md)
+
 ## Pages
 
 - [01 The whole table](01-the-whole-table.md)

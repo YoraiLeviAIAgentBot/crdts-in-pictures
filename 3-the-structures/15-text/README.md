@@ -1,5 +1,7 @@
 # Chapter 15. Text
 
+[Previous: 13 Edge cases and recap](../14-map/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+
 Text: letters in an order that matters.
 
 Where you meet it: a shared document, a chat draft, a code file.

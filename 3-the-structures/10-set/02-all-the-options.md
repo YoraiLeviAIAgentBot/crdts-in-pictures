@@ -1,5 +1,7 @@
 # 10.02 All the options
 
+[Previous: 01 The setup](01-the-setup.md) | [Contents](README.md) | [Next: 03 The first ideas](03-the-first-ideas.md)
+
 Status: written
 
 ![Title card: all the options. Every way a team could solve it, as one tree.](pictures/02-all-the-options-0-title.svg)

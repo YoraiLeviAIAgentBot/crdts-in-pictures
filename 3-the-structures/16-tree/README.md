@@ -1,5 +1,7 @@
 # Chapter 16. Tree
 
+[Previous: 13 Edge cases and recap](../15-text/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+
 Tree: each thing sits inside exactly one parent.
 
 Where you meet it: folders, layers in a design tool, an outline.

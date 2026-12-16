@@ -1,5 +1,7 @@
 # Chapter 02. Three ways to share an edit
 
+[Previous: 05 Recap](../01-what-goes-wrong/05-recap.md) | [Contents](../README.md) | [Next: 01 The option tree](01-the-option-tree.md)
+
 ## Pages
 
 - [01 The option tree](01-the-option-tree.md): the menu, before any detail.
