@@ -92,7 +92,7 @@ The official words for this frame:
 
 - A grey row is a **tombstone**. Cleanup is **garbage collection**.
 - "Which cards it has seen" is sent as a **version vector**: for each writer, the highest card number the phone has seen. [Part 1, chapter 04, page 04](../../1-the-idea/04-the-clock/04-other-clocks.md) shows one. Here it is used only for the cleanup: it tells when no late copy can still come.
-- A delete that every phone has seen is **causally stable**. Only then can its tombstone go.
+- A delete is **causally stable** when every phone has seen it and no phone still holds an older card in its outbox. Only then can its tombstone go.
 
 What if one phone stays offline for a week? Then the grey rows must wait for it. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.
 

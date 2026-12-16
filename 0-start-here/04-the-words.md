@@ -49,7 +49,7 @@ The last column is for the lecture path: it links the page of chapter 10 Set tha
 | grey row, hidden row | **tombstone** | [10.05 The clash](../3-the-structures/10-set/05-the-clash.md) | [10.05](../3-the-structures/10-set/05-the-clash.md) |
 | a set where a deleted thing never comes back | **two-phase set** (**2P-Set**) | [10.07 Side by side](../3-the-structures/10-set/07-side-by-side.md) | [10.07](../3-the-structures/10-set/07-side-by-side.md) |
 | cleanup of grey rows | **garbage collection** | [10.10 Deletes and hidden rows](../3-the-structures/10-set/10-deletes.md) | [10.10](../3-the-structures/10-set/10-deletes.md) |
-| a delete every phone has seen | **causally stable** | [10.10 Deletes and hidden rows](../3-the-structures/10-set/10-deletes.md) | [10.10](../3-the-structures/10-set/10-deletes.md) |
+| a delete every phone has seen, with no older card left in any outbox | **causally stable** | [10.10 Deletes and hidden rows](../3-the-structures/10-set/10-deletes.md) | [10.10](../3-the-structures/10-set/10-deletes.md) |
 | hold back a card until the cards it depends on arrive | **causal delivery** | [10.13 Edge cases](../3-the-structures/10-set/13-edge-cases-and-recap.md) | [10.13](../3-the-structures/10-set/13-edge-cases-and-recap.md) |
 
 ## One word to watch
