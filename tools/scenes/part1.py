@@ -408,9 +408,9 @@ def ch02():
 # ---------------------------------------------------------------- chapter 03
 def ch03():
     db = ["deltas"]
-    o = {"README-0-title": D.title_card("Chapter 03: Deltas and ids", "Send only the change. Every card says who made it.", ["deltas", "same-on-all"]),
+    o = {"README-0-title": D.title_card("Chapter 03: Deltas and ids", "Send only the change. Each add or change card has an id.", ["deltas", "same-on-all"]),
          "01-every-action-is-a-delta-0-title": D.title_card("Every action is a delta", "A delta is a small card. It holds only the change.", db),
-         "02-the-id-0-title": D.title_card("The id on every card", "Who made the card, and its number.", db),
+         "02-the-id-0-title": D.title_card("The id on each add or change card", "Who made the card, and its number.", db),
          "03-apply-every-card-0-title": D.title_card("Apply every card", "Each phone applies every card it gets.", db),
          "04-three-tests-0-title": D.title_card("Three tests", "Another order, through Cara, the same card twice.", db),
          "05-the-promise-has-a-name-0-title": D.title_card("The promise has a name", "Same cards, same list, on every phone.", ["same-on-all"])}
@@ -478,7 +478,7 @@ def ch03():
             x += w + 10
         f.add(D.arrow(x + 4, f.y + 21, x + 40, f.y + 21) + D.chip(x + 52, f.y + 4, res, GRN)[0])
         f.y += 60
-    band(f, [MILK, EGGS], "A phone applies a card by doing what the card says.")
+    band(f, [MILK, EGGS], "A phone applies a card by doing what the card says. Then it says \"got it\".")
     o["03-apply-every-card-2-cards-travel"] = f.svg()
 
     f = Frame("All three phones show bread, milk and eggs. They hold the same two cards", 3, db)
@@ -505,7 +505,7 @@ def ch03():
     caption(f, "The order differs (yellow rows). The list is the same.", GRN, 22)
     o["04-three-tests-1-another-order"] = f.svg()
 
-    f = Frame("Test 2: Ana's card does not reach Ben, because his signal is weak. It reaches Cara, and Cara passes it on", 2, db)
+    f = Frame("Test 2: Ana's card does not reach Ben, because his signal is weak. It reaches Cara. Ben has not said \"got it\", so Cara sends it on", 2, db)
     y = f.y + 10
 
     def step(n, x, yy, t, c):
@@ -519,7 +519,7 @@ def ch03():
     f.add(D.arrow(150, y + 90, 400, y + 160, GREY) + D.arrow(500, y + 160, 750, y + 90, GREY))
     step(1, 90, y + 150, MILK[0], ANA)
     step(2, 560, y + 150, MILK[0], ANA)
-    f.add(T("a moment later, Cara passes it on", 450, y + 240, 21, CARA, True, "middle"))
+    f.add(T("no \"got it\" from Ben yet, so Cara sends it on", 450, y + 240, 21, CARA, True, "middle"))
     f.y = y + 260
     s, h = D.phone(330, f.y, "Ben", ALL3, 240)
     f.add(s)
@@ -527,7 +527,7 @@ def ch03():
     band(f, [(MILK[0] + ", via Cara", ANA)], "It is the same card, with the same id, whatever way it came.")
     o["04-three-tests-2-through-cara"] = f.svg()
 
-    f = Frame("Test 3: later, Ana's phone tries Ben again. It sends + milk Ana#1 a second time", 3, db)
+    f = Frame("Test 3: Ben's \"got it\" never reached Ana. Later her phone sends + milk Ana#1 a second time", 3, db)
     f.y += 6
     f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "An id Ben's phone had not seen yet."),
                        ("+ milk Ana#1, from Ana", ANA, None, "ignored", GREY, "Ben's phone has seen Ana#1 already.")], card_w=300, res_w=130)
@@ -535,7 +535,7 @@ def ch03():
     s, h = D.phone(330, f.y, "Ben", ALL3, 240)
     f.add(s + D.tick(590, f.y + 100))
     f.y += h + 10
-    caption(f, "Still one milk.", GRN, 24)
+    caption(f, "Still one milk. Ben says \"got it\" again, and now Ana gets it.", GRN, 22)
     o["04-three-tests-3-twice"] = f.svg()
 
     f = Frame("Three phones, the same cards, the same list. This promise is called convergence", None, ["same-on-all"])

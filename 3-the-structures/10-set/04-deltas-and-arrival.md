@@ -6,7 +6,7 @@ Status: written
 
 ## Seen it? Skip <img src="../../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">
 
-Same as in every structure chapter: every add or delete is a delta with an id. In any order, through Cara, or twice, the phones end the same.
+Same as in every structure chapter: every add or delete is a delta. An add card has an id. A delete card names the ids it removes. In any order, through Cara, or twice, the phones end the same.
 [Skip to 05 The clash](05-the-clash.md)
 
 ![Title card: deltas. A delta is a small card. It says only what one person did.](pictures/04-deltas-and-arrival-0-title.svg)
@@ -23,7 +23,7 @@ The first ideas send the whole list. Now each phone sends only **what the person
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person acts, then the phone writes one card with only that change. Add, delete and rename are all deltas.
 
-### 2. The id on every card <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+### 2. The id on each add card <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
 ![One card: "+ milk Ana#1". It holds the change, the name of the person, and a number.](pictures/04-deltas-and-arrival-2-the-id.svg)
 
@@ -31,7 +31,7 @@ The first ideas send the whole list. Now each phone sends only **what the person
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The **id** is "Ana#1": Ana's first card. Her next card is Ana#2.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone makes a card, then it gives the card a new id. No two cards share an id.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone makes an add card, then it gives the card a new id. No two cards share an id. A delete card has no id of its own.
 
 ### 3. Apply every card <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 

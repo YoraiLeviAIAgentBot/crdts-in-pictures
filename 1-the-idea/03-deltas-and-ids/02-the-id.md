@@ -1,10 +1,10 @@
-# 03.02 The id on every card
+# 03.02 The id on each add or change card
 
 [⬅️ Previous: 01 Every action is a delta](01-every-action-is-a-delta.md) | [📖 Contents](README.md) | [Next ➡️ 03 Apply every card](03-apply-every-card.md)
 
 Status: written
 
-![Title card: the id on every card. Who made the card, and its number.](pictures/02-the-id-0-title.svg)
+![Title card: the id on each add or change card. Who made the card, and its number.](pictures/02-the-id-0-title.svg)
 
 Two cards can say the same thing: "+ milk". The phone must still tell them apart. So every card that adds or changes an item carries an id.
 
