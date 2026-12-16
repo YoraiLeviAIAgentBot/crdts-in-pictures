@@ -50,9 +50,9 @@ The grey row has an official name. It is a **tombstone**. Each phone keeps one f
 
 Each phone also tells the others which cards it has seen. That list is a **version vector**. For each writer, it holds only the highest number seen. For Ana it might say "Ana: 1".
 
-Ben's phone has seen Ana#1. So why not drop the late copy for that reason alone? Because cards do not always arrive in order. Look at Cara's phone:
+Ben's phone has seen Ana#1. So why not drop the late copy for that reason alone? Because cards do not always arrive in order. Take another day, with one change: this time Cara's phone is offline too.
 
-1. Cara's phone had no signal. Ana's card and Ben's delete card both wait for her.
+1. Cara's phone has no signal. Ana's card and Ben's delete card both wait for her.
 2. Her signal comes back. Ben's outbox sends the delete card first. It names Ana#1.
 3. Cara's phone has not seen Ana#1. The has-seen list says "Ana: 0". The delete card is about a card she does not hold.
 4. Then the card "+ milk Ana#1" arrives. If the phone only compares numbers, it adds milk. Her list now differs from the others, and it stays wrong.
@@ -85,7 +85,7 @@ Many systems pick the other way. They keep the tombstone and let cards arrive in
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone has seen a delete and sent its older cards, then the grey row of that delete can go.
 
-A delete that every phone has seen is **causally stable**. Only then can its tombstone go. Taking away the tombstones of stable deletes is **garbage collection**.
+A delete is **causally stable** when every phone has seen it and no phone still holds an older card in its outbox. Only then can its tombstone go. Taking away the tombstones of stable deletes is **garbage collection**.
 
 If one phone has not confirmed a delete, then only that grey row stays. If a phone stays offline for a week, then the grey rows wait for it. That is the price of cleanup: it needs every phone to answer.
 
