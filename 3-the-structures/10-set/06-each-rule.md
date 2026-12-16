@@ -165,7 +165,7 @@ The delete card Ben#2 is not kept. Each phone applied it. It left the outboxes w
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the later edit decides, then other times give another ending. Page 07 shows it.
 
-## Rule 4: only grows <img src="../../assets/badges/deltas--only-grows.svg" height="28" alt="Operations > Only grows">
+## Also: a set that only grows (no clash rule) <img src="../../assets/badges/deltas--only-grows.svg" height="28" alt="Operations > Only grows">
 
 Only grows takes the delete away. Then there is no clash to settle.
 
