@@ -14,9 +14,9 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build  # noqa: E402
-from scenes import part0, set10, set10b  # noqa: E402
+from scenes import part0, set10, set10b, part1  # noqa: E402
 
-MODULES = [part0, set10, set10b]
+MODULES = [part0, set10, set10b, part1]
 
 
 def all_scenes():
