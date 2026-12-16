@@ -2,8 +2,9 @@
 
 The story: Ana, Ben and Cara share one shopping list ("bread"). Ana adds milk on a plane, Ben adds eggs in a tunnel.
 Cara stays at home with a signal. Times on whole lists: Cara 5:00, Ana 6:00, Ben 7:00.
-Ids: Ana#1 Ana's milk, Ben#1 Ben's eggs, Cara#1 Cara's rename (chapter 03 page 01 only).
-A delete card is written "delete milk (names Ana#1)": it names the card it removes and has no id of its own.
+Ids: Ana#1 Ana's milk, Ben#1 Ben's eggs, Ben#2 Ben's delete of milk, Cara#1 Cara's rename (chapter 03 page 01 only).
+Every card has its own id: its writer's name and that writer's next number. Ben's delete card is written
+"delete milk Ben#2 (names Ana#1)": its own id, Ben#2, and the id of the card it removes, Ana#1.
 scenes() returns {path from the book root: svg text}.
 Run on its own:  python3 tools/scenes/part1.py   (writes the scene files), then python3 tools/build.py.
 """
@@ -18,7 +19,7 @@ PART = "1-the-idea"
 C1, C2, C3 = PART + "/01-what-goes-wrong", PART + "/02-three-ways-to-share", PART + "/03-deltas-and-ids"
 N, H, G, Dd, Q = "n", "h", "g", "d", "q"
 MILK, EGGS = ("+ milk Ana#1", ANA), ("+ eggs Ben#1", BEN)
-DEL = "delete milk (names Ana#1)"
+DEL = "delete milk Ben#2 (names Ana#1)"
 ALL3 = [("bread", N), ("milk", N), ("eggs", N)]
 
 
@@ -408,9 +409,9 @@ def ch02():
 # ---------------------------------------------------------------- chapter 03
 def ch03():
     db = ["deltas"]
-    o = {"README-0-title": D.title_card("Chapter 03: Deltas and ids", "Send only the change. Each add or change card has an id.", ["deltas", "same-on-all"]),
+    o = {"README-0-title": D.title_card("Chapter 03: Deltas and ids", "Send only the change. Every card has an id.", ["deltas", "same-on-all"]),
          "01-every-action-is-a-delta-0-title": D.title_card("Every action is a delta", "A delta is a small card. It holds only the change.", db),
-         "02-the-id-0-title": D.title_card("The id on each add or change card", "Who made the card, and its number.", db),
+         "02-the-id-0-title": D.title_card("The id on every card", "Who made the card, and its number.", db),
          "03-apply-every-card-0-title": D.title_card("Apply every card", "Each phone applies every card it gets.", db),
          "04-three-tests-0-title": D.title_card("Three tests", "Another order, through Cara, the same card twice.", db),
          "05-the-promise-has-a-name-0-title": D.title_card("The promise has a name", "Same cards, same list, on every phone.", ["same-on-all"])}
@@ -428,13 +429,14 @@ def ch03():
             f.add(D.chip(x - 20, f.y + 8, "milk", GREY, 19)[0] + D.arrow(x + 15, f.y + 44, x + 15, f.y + 60, RED, 3))
             f.add(D.icon("trash", x - 8, f.y + 62, 44)[0])
             x += 70
-        f.add(D.arrow(x, f.y + rh / 2, x + 30, f.y + rh / 2))
-        x += 42
         if env:
-            s, ew = D.icon("delete-card", x, f.y + rh / 2 - 20, 40)
-            f.add(s)
-            x += ew + 12
-        f.add(D.chip(x, f.y + rh / 2 - 17, card, col, 19)[0])
+            f.add(D.arrow(x, f.y + 30, x + 30, f.y + 30))
+            s, ew = D.icon("delete-card", x + 42, f.y + 10, 40)
+            f.add(s + T("a delete card", x + 42 + ew + 12, f.y + 37, 20, BEN, True))
+            f.add(D.chip(x - 6, f.y + 64, card, col, 19)[0])
+        else:
+            f.add(D.arrow(x, f.y + rh / 2, x + 30, f.y + rh / 2))
+            f.add(D.chip(x + 42, f.y + rh / 2 - 17, card, col, 19)[0])
         f.y += rh + 12
     band(f, [MILK, (DEL, BEN), ("rename ... Cara#1", CARA)], "Three actions, three small cards. No card holds the whole list.")
     o["01-every-action-is-a-delta-1-three-cards"] = f.svg()
@@ -456,7 +458,19 @@ def ch03():
             f.add(s)
             x += w + 12
         f.y += 46
-    band(f, [("id: Ana#1", ANA)], "The id is the name and the number together. No two cards share an id.")
+    f.y += 6
+    f.add(T("A delete card has its own id too. It also names the card it removes:", 24, f.y + 24, 21, INK, True))
+    f.y += 40
+    s, ew = D.icon("delete-card", 40, f.y - 3, 40)
+    cx = 40 + ew + 12
+    s2, cw = D.chip(cx, f.y, DEL, BEN, 22)
+    f.add(s + s2)
+    x_id = cx + 15 + D.tw("delete milk ", 22) + D.tw("Ben#2", 22) / 2
+    x_nm = cx + 15 + D.tw("delete milk Ben#2 (names ", 22) + D.tw("Ana#1", 22) / 2
+    f.add(D.arrow(x_id, f.y + 76, x_id, f.y + 40, GREY, 3) + T("its own id: Ben#2", x_id + 20, f.y + 100, 21, BEN, True, "end"))
+    f.add(D.arrow(x_nm, f.y + 76, x_nm, f.y + 40, GREY, 3) + T("the card it removes: Ana#1", x_nm - 30, f.y + 100, 21, ANA, True))
+    f.y += 116
+    band(f, [("id: Ana#1", ANA), ("id: Ben#2", BEN)], "The id is the name and the number together. Every card has one. No two cards share an id.")
     o["02-the-id-1-who-and-number"] = f.svg()
 
     f = Frame("The signal is back. Ana's outbox holds + milk Ana#1. Ben's outbox holds + eggs Ben#1", 1, db)
@@ -505,29 +519,49 @@ def ch03():
     caption(f, "The order differs (yellow rows). The list is the same.", GRN, 22)
     o["04-three-tests-1-another-order"] = f.svg()
 
-    f = Frame("Test 2: Ana's card does not reach Ben, because his signal is weak. It reaches Cara. Ben has not said \"got it\", so Cara sends it on", 2, db)
-    y = f.y + 10
+    def people(f, y, off):
+        for nm, cx, cy in (("Ana", 110, y + 60), ("Cara", 450, y + 190), ("Ben", 790, y + 60)):
+            f.add(D.icon(nm.lower(), cx - 25, cy - 50, 50)[0] + T(nm, cx, cy + 32, 22, D.PEOPLE[nm], True, "middle"))
+            if nm == off:
+                f.add(D.use("offline", cx + 34, cy - 50, 40, 40) + T("no signal", cx, cy + 58, 20, RED, True, "middle"))
 
-    def step(n, x, yy, t, c):
-        f.add(f'<circle cx="{x+16}" cy="{yy+17}" r="16" fill="{INK}"/>' + T(str(n), x + 16, yy + 24, 20, "#fff", True, "middle"))
-        f.add(D.chip(x + 40, yy, t, c)[0])
-    for nm, cx, cy in (("Ana", 110, y + 60), ("Cara", 450, y + 170), ("Ben", 790, y + 60)):
-        f.add(D.icon(nm.lower(), cx - 25, cy - 50, 50)[0] + T(nm, cx, cy + 32, 22, D.PEOPLE[nm], True, "middle"))
-    f.add(D.use("weak-signal", 830, y + 4, 44, 40))
-    f.add(f'<line x1="160" y1="{y+40}" x2="740" y2="{y+40}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
-    f.add(D.cross(435, y + 24) + T("does not arrive: Ben's signal is weak", 450, y + 16, 20, RED, True, "middle"))
-    f.add(D.arrow(150, y + 90, 400, y + 160, GREY) + D.arrow(500, y + 160, 750, y + 90, GREY))
-    step(1, 90, y + 150, MILK[0], ANA)
-    step(2, 560, y + 150, MILK[0], ANA)
-    f.add(T("no \"got it\" from Ben yet, so Cara sends it on", 450, y + 240, 21, CARA, True, "middle"))
+    def lost(f, x1, x2, yy, label):
+        f.add(f'<line x1="{x1}" y1="{yy}" x2="{x2}" y2="{yy}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
+        f.add(D.cross((x1 + x2) / 2 - 15, yy - 16) + T(label, (x1 + x2) / 2, yy - 26, 20, RED, True, "middle"))
+
+    def got_it(f, x, yy):
+        f.add(D.chip(x, yy, "got it", GRN, 19)[0])
+
+    f = Frame("Test 2, step 1: Ben is still in the tunnel, with no signal. Ana's card reaches Cara, but not Ben", 2, db)
+    y = f.y + 30
+    people(f, y, "Ben")
+    lost(f, 160, 740, y + 40, "does not arrive: Ben has no signal")
+    f.add(D.arrow(150, y + 90, 400, y + 180, GREY))
+    f.add(D.chip(80, y + 150, MILK[0], ANA)[0])
+    f.add(D.arrow(390, y + 150, 170, y + 80, GRN, 3))
+    got_it(f, 290, y + 92)
     f.y = y + 260
+    caption(f, "Cara's phone applies the card and says \"got it\". Ana's phone gets that \"got it\", because Ana has a signal.", INK, 21)
+    caption(f, "Ben has not said \"got it\", so the card stays in Ana's outbox and in Cara's outbox, waiting for Ben.", ANA, 21)
+    band(f, [(MILK[0], ANA)], "No signal: Ben's phone cannot send, and nobody can send to it.")
+    o["04-three-tests-2-through-cara-1-cara-gets-it"] = f.svg()
+
+    f = Frame("Test 2, step 2: Ana's phone loses its signal. Ben's phone gets a signal. Cara's phone sends the card on to Ben", 2, db)
+    y = f.y + 56
+    people(f, y, "Ana")
+    f.add(D.arrow(500, y + 180, 750, y + 90, GREY))
+    f.add(D.chip(560, y + 160, MILK[0], ANA)[0])
+    f.add(D.arrow(740, y + 50, 520, y + 150, GRN, 3))
+    got_it(f, 560, y + 74)
+    lost(f, 160, 740, y + 2, "\"got it\" does not reach Ana: she has no signal")
+    f.y = y + 250
     s, h = D.phone(330, f.y, "Ben", ALL3, 240)
     f.add(s)
     f.y += h + 10
-    band(f, [(MILK[0] + ", via Cara", ANA)], "It is the same card, with the same id, whatever way it came.")
-    o["04-three-tests-2-through-cara"] = f.svg()
+    band(f, [(MILK[0] + ", via Cara", ANA)], "The same card, the same id, whatever way it came. Ben's \"got it\" reached Cara, so it leaves her outbox.")
+    o["04-three-tests-2-through-cara-2-cara-sends-it-on"] = f.svg()
 
-    f = Frame("Test 3: Ben's \"got it\" never reached Ana. Later her phone sends + milk Ana#1 a second time", 3, db)
+    f = Frame("Test 3: Ana's phone gets a signal again. Ben's \"got it\" never reached her, so her phone sends + milk Ana#1 a second time", 3, db)
     f.y += 6
     f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "An id Ben's phone had not seen yet."),
                        ("+ milk Ana#1, from Ana", ANA, None, "ignored", GREY, "Ben's phone has seen Ana#1 already.")], card_w=300, res_w=130)

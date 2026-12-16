@@ -49,7 +49,7 @@ Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written
   - [Chapter 03. Deltas and ids: send only the change](1-the-idea/03-deltas-and-ids/README.md)
 
     - [01 Every action is a delta](1-the-idea/03-deltas-and-ids/01-every-action-is-a-delta.md)
-    - [02 The id on each add or change card](1-the-idea/03-deltas-and-ids/02-the-id.md)
+    - [02 The id on every card](1-the-idea/03-deltas-and-ids/02-the-id.md)
     - [03 Apply every card](1-the-idea/03-deltas-and-ids/03-apply-every-card.md)
     - [04 Three tests: another order, through Cara, the same card twice](1-the-idea/03-deltas-and-ids/04-three-tests.md)
     - [05 The promise has a name](1-the-idea/03-deltas-and-ids/05-the-promise-has-a-name.md)

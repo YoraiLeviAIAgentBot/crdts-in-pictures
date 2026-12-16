@@ -35,7 +35,7 @@ The public pages below say only "This page is coming." Their plan lives here. Wh
 
 What this page must show:
 
-- [ ] Picture: an envelope "delete milk Ana#1" that travels once; a grey row in each phone "milk Ana#1 was deleted" that stays.
+- [ ] Picture: an envelope "delete milk Ben#2 (names Ana#1)" that travels once; a grey row in each phone "milk Ana#1 was deleted" that stays.
 
 ### 02-ben-deletes-milk.md
 

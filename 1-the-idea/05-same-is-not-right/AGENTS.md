@@ -28,4 +28,4 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 
 All pages of this chapter are written. The scenes are drawn by `tools/scenes/part1b.py`. To redraw them, run `python3 tools/make_scenes.py`, then `python3 tools/build.py`.
 
-Story facts: the same clash as chapter 10 page 05: "+ milk Ana#2" 6:00, "delete milk (names Ana#1)" 7:00, "+ jam Cara#1" 8:00. Page 01 settles it with last writer wins (milk gone). Page 03: add wins keeps milk; remove wins and last writer wins lose it.
+Story facts: the same clash as chapter 10 page 05: "+ milk Ana#2" 6:00, "delete milk Ben#2 (names Ana#1)" 7:00, "+ jam Cara#1" 8:00. Page 01 settles it with last writer wins (milk gone). Page 03: add wins keeps milk; remove wins and last writer wins lose it.

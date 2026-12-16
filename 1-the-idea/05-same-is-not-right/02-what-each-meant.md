@@ -14,7 +14,7 @@ On page 01, the phones agreed and Ana's milk was lost. Was that what the people 
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Three thought bubbles, each next to the card that person's phone sent. Ana thinks: "We ran out. I need milk for the cake." Ben thinks: "I bought this milk. Take it off." Cara thinks: "We need jam."
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card is "+ milk Ana#2": a new milk, with a new id. Ben's card is "delete milk (names Ana#1)": it names only the milk he saw. Cara's card is "+ jam Cara#1": nobody else touched jam.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card is "+ milk Ana#2": a new milk, with a new id. Ben's card is "delete milk Ben#2 (names Ana#1)": it names only the milk he saw. Cara's card is "+ jam Cara#1": nobody else touched jam.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person makes a card, then the card shows part of what they meant: what they added, and what they saw when they deleted.
 

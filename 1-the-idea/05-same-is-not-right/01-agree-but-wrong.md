@@ -26,7 +26,7 @@ The phones use last writer wins, as in chapter 04. So they read each card only a
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** At 6:00, Ana sees they ran out of milk. She needs milk for a cake, so she adds milk again. At 7:00, Ben is in the shop. He buys the milk he sees and deletes it. At 8:00, Cara adds jam.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards wait in three outboxes: "+ milk Ana#2" at 6:00, "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards wait in three outboxes: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person deletes a thing, then the delete card names the cards that person saw.
 

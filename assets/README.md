@@ -83,7 +83,7 @@ Each badge is built from [badges.json](badges.json) into [badges/](badges/). Use
 | <img src="badges/deltas--biggest-wins.svg" height="28" alt="Deltas > Biggest wins"> | `deltas--biggest-wins` | `biggest-wins` |
 | <img src="badges/deltas--adds-up.svg" height="28" alt="Deltas > Adds up"> | `deltas--adds-up` | `adds-up` |
 | <img src="badges/deltas--bounded.svg" height="28" alt="Deltas > Bounded"> | `deltas--bounded` | `bounded` |
-| <img src="badges/tie-break.svg" height="28" alt="Tie-break: lowest name wins"> | `tie-break` | `lowest-id-wins` |
+| <img src="badges/tie-break.svg" height="28" alt="Tie-break: lowest id wins"> | `tie-break` | `lowest-id-wins` |
 | <img src="badges/hidden-row.svg" height="28" alt="Hidden row"> | `hidden-row` | `tombstone` |
 | <img src="badges/a-person-decides.svg" height="28" alt="A person decides"> | `a-person-decides` | `person-decides` |
 | <img src="badges/the-app-decides.svg" height="28" alt="The app decides"> | `the-app-decides` | `app-decides` |

@@ -103,6 +103,24 @@ def tchip(x, y, t, col, time=None, px=20):
     return s, w
 
 
+def tchip_fit(x, y, t, col, time=None, px=20, maxw=None):
+    """A card with its time, kept inside maxw: if the one-line card is too wide, the card text
+    breaks before " (" into a two-line card, and the time stays to its right. Returns (svg, width, height)."""
+    s, w = tchip(x, y, t, col, time, px)
+    if maxw is None or w <= maxw or " (" not in t:
+        return s, w, 34
+    a, b = t.split(" (", 1)
+    b = "(" + b
+    cw = max(tw(a, px), tw(b, px)) + 30
+    s = (f'<rect x="{x:.0f}" y="{y:.0f}" width="{cw:.0f}" height="58" rx="17" fill="{col}"/>'
+         + T(a, x + cw / 2, y + 24, px, "#fff", True, "middle") + T(b, x + cw / 2, y + 48, px, "#fff", True, "middle"))
+    w = cw
+    if time:
+        s += use("clock", x + w + 6, y + 15, 28, 28) + T(time, x + w + 40, y + 37, px, INK, True)
+        w += 40 + tw(time, px)
+    return s, w, 58
+
+
 def arrow(x1, y1, x2, y2, col=GREY, sw=4):
     a = math.atan2(y2 - y1, x2 - x1)
     L = 14

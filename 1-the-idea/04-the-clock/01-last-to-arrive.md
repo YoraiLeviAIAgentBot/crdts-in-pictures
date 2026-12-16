@@ -19,7 +19,7 @@ The list shows each name once. So Ana's second milk card does not add a second r
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana and Ben are offline. Ana needs more milk for a cake, so she adds milk again. Her screen still shows one milk. Ben buys the milk he sees and taps the trash can. Milk leaves his screen. Cara is at home, online, and makes no change.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's outbox holds "+ milk Ana#2". It is her second card, so it has a new id. Ben's outbox holds "delete milk (names Ana#1)". It names only the milk Ben saw. Cara's outbox is empty.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's outbox holds "+ milk Ana#2". It is her second card, so it has a new id. Ben's outbox holds "delete milk Ben#2 (names Ana#1)". Its own id is Ben#2: his second card, after his eggs. It names only the milk Ben saw, Ana#1. Cara's outbox is empty.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone has no signal, then its new card waits in its outbox.
 

@@ -2,10 +2,12 @@
 
 The story goes on from chapter 03: every phone shows bread, milk, eggs and holds "+ milk Ana#1" and "+ eggs Ben#1".
 Then Ana adds milk again (she needs more for a cake): "+ milk Ana#2". Ben buys the milk he sees and deletes it:
-"delete milk (names Ana#1)". A delete card names the card it removes and has no id of its own.
+"delete milk Ben#2 (names Ana#1)". Every card has its own id (writer's name, writer's next number); a delete card
+also names the ids it removes. Ben#1 is his eggs, so his delete is Ben#2.
 Times: chapter 04 pages 01-02 and chapter 05: Ana 6:00, Ben 7:00, Cara (jam, chapter 05 only) 8:00.
 Page 04.03: Ben deletes at 6:30 but his clock runs one hour fast (card says 7:30); Ana adds at 7:00.
-Page 04.04: counter clock; page 04.05: both cards at 7:00, the tie-break sorts the names.
+Page 04.04: counter clock; case 1 Ana saw the delete (count 3 beats 2), case 2 a tie (count 2 = count 2).
+Page 04.05: walks the case 2 tie to the end; the tie-break compares the cards' own ids, Ana#2 before Ben#2.
 scenes() returns {path from the book root: svg text}.
 """
 import os
@@ -23,7 +25,7 @@ START = [("bread", N), ("milk", N), ("eggs", N)]
 NO_MILK = [("bread", N), ("eggs", N)]
 BASE = [("+ milk Ana#1", ANA), ("+ eggs Ben#1", BEN)]
 A2 = "+ milk Ana#2"
-DEL = "delete milk (names Ana#1)"
+DEL = "delete milk Ben#2 (names Ana#1)"
 JAM = "+ jam Cara#1"
 
 
@@ -52,6 +54,18 @@ def count_chip(x, y, t, col, n, px=20):
     return s, w + 8 + bw
 
 
+def count_rows(f, rows):
+    """Cards with counts, and what each phone does. rows: (card text, colour, count, result, result colour, why)."""
+    cw = max(count_chip(0, 0, t, c, n)[1] for t, c, n, *_ in rows)
+    for t, c, n, res, rc, why in rows:
+        f.add(count_chip(24, f.y, t, c, n)[0])
+        rx = 24 + cw + 20
+        f.add(D.arrow(rx, f.y + 17, rx + 30, f.y + 17, GREY, 3) + D.chip(rx + 40, f.y, res, rc, 20, 100)[0])
+        s, h = D.lines(why, 24, f.y + 44, 20, f.w - 48, INK, True, 24)
+        f.add(s)
+        f.y += 44 + h + 12
+
+
 def arrivals(f, rows, times=None):
     """The order cards arrive on each phone. rows: (who, [card text, card text], why). The second card is the last."""
     cols = {A2: ANA, DEL: BEN}
@@ -66,6 +80,12 @@ def arrivals(f, rows, times=None):
                 f.add(D.panel(62, f.y, w + 80, 46, AMB, "#fff6e0", sw=3, rx=12))
             f.add(T("first" if k == 0 else "last", 72, f.y + 30, 20, GREY if k == 0 else AMB_TXT, True) + s)
             f.y += 50
+        widest = max(130 + D.tchip(0, 0, t, cols[t], times[t] if times else None)[1] + 10 for t in cards)
+        if widest + 20 > 596:  # long cards: the reason goes under them, full width
+            s, h = D.lines(why, 72, f.y + 2, 20, f.w - 96, GREY, True, 24)
+            f.add(s)
+            f.y += h + 14
+            continue
         s, h = D.lines(why, 596, y0 - 4, 20, f.w - 612, GREY, True, 24)
         f.add(s)
         f.y = max(f.y, y0 + h) + 14
@@ -81,10 +101,14 @@ def per_phone(f, rows):
     for who, t, c, tm, res, rc, why in rows:
         col = D.PEOPLE[who]
         f.add(D.icon(who.lower(), 24, f.y, 36)[0] + T(who + "'s phone", 68, f.y + 25, 21, col, True))
-        s, w = D.tchip(236, f.y + 2, t, c, tm)
-        f.add(s + D.arrow(236 + w + 14, f.y + 19, 236 + w + 44, f.y + 19, GREY, 3))
-        f.add(D.chip(236 + w + 54, f.y + 2, res, rc, 20)[0])
-        s, h = D.lines(why, 236, f.y + 42, 20, f.w - 260, INK, True, 24)
+        x = 236
+        if x + D.tchip(0, 0, t, c, tm)[1] + 54 + D.tw(res, 20) + 30 > f.w - 20:  # too wide: the card goes on its own line
+            f.y += 44
+            x = 68
+        s, w = D.tchip(x, f.y + 2, t, c, tm)
+        f.add(s + D.arrow(x + w + 14, f.y + 19, x + w + 44, f.y + 19, GREY, 3))
+        f.add(D.chip(x + w + 54, f.y + 2, res, rc, 20)[0])
+        s, h = D.lines(why, x, f.y + 42, 20, f.w - x - 24, INK, True, 24)
         f.add(s)
         f.y += 50 + h + 12
 
@@ -108,8 +132,8 @@ def ch04():
          "01-last-to-arrive-0-title": D.title_card("A broken version: last to arrive wins", "Each phone follows the last card it got.", cb),
          "02-time-stamps-0-title": D.title_card("A time stamp on each card", "Each card says when the edit was made.", lb),
          "03-wrong-clocks-0-title": D.title_card("When phone clocks are wrong", "A phone clock can run fast or slow.", lb),
-         "04-other-clocks-0-title": D.title_card("Other clocks", "A wall clock, a counter clock, and a mix of both.", lb),
-         "05-a-tie-0-title": D.title_card("A tie: the same time", "Two cards with the same time. A fixed order picks one.", tb)}
+         "04-other-clocks-0-title": D.title_card("Other clocks", "A counter clock cannot run fast or slow. But it can tie.", lb),
+         "05-a-tie-0-title": D.title_card("A tie: the same time", "Two cards with the same count. The lower id wins.", tb)}
 
     # ---- 01 last to arrive
     f = Frame("Offline, Ana adds milk again and Ben deletes milk. Cara makes no change", 1, cb)
@@ -148,7 +172,8 @@ def ch04():
     f.add(s)
     f.y += h + 14
     f.add(D.icon("ana", 24, f.y, 36)[0] + D.tchip(72, f.y + 2, A2, ANA, "6:00")[0])
-    f.add(D.icon("ben", 400, f.y, 36)[0] + D.tchip(448, f.y + 2, DEL, BEN, "7:00")[0])
+    f.y += 50
+    f.add(D.icon("ben", 24, f.y, 36)[0] + D.tchip(72, f.y + 2, DEL, BEN, "7:00")[0])
     f.y += 56
     band(f, [("the time of the edit", INK)], "The phone reads its own clock when the person taps. It writes that time on the card.")
     o["02-time-stamps-1-the-times"] = f.svg()
@@ -183,8 +208,9 @@ def ch04():
     for who, act, card, col, tm, note in (("Ben", "6:30: Ben deletes milk", DEL, BEN, "7:30", "his clock writes 7:30"),
                                           ("Ana", "7:00: Ana adds milk again", A2, ANA, "7:00", "her clock is right")):
         f.add(D.icon(who.lower(), 24, f.y, 36)[0] + T(act, 72, f.y + 25, 21, col, True))
-        f.add(D.tchip(420, f.y + 2, card, col, tm)[0] + T(note, 420, f.y + 62, 20, RED if who == "Ben" else GRN, True))
-        f.y += 84
+        s, w = D.tchip(72, f.y + 40, card, col, tm)
+        f.add(s + T(note, 72 + w + 24, f.y + 64, 20, RED if who == "Ben" else GRN, True))
+        f.y += 94
     band(f, [(DEL, BEN, "7:30"), (A2, ANA, "7:00")], "Ben really deleted first. Ana really added after him. Both phones are offline.")
     o["03-wrong-clocks-1-a-fast-clock"] = f.svg()
 
@@ -216,31 +242,20 @@ def ch04():
     o["03-wrong-clocks-4-the-end"] = f.svg()
 
     # ---- 04 other clocks
-    f = Frame("Three kinds of clock a phone can write on a card", None, lb)
-    tw_, th = 270, 300
-    tiles = (("Wall clock", "The time of day on the phone.", "can run fast or slow"),
-             ("Counter clock", "One more than the highest number the phone has seen.", "never goes back"),
-             ("Mix of both", "The time of day, plus a counter for the same moment.", "never goes back"))
-    for i, (name, line, effect) in enumerate(tiles):
-        x = 24 + i * (tw_ + 18)
-        f.add(D.panel(x, f.y, tw_, th, D.LIGHT, "#fff", sw=2))
-        if i != 1:
-            f.add(D.use("clock", x + (tw_ / 2 - 26 if i == 0 else 40), f.y + 16, 52, 52))
-        if i == 1:
-            for k, n in enumerate((1, 2, 3)):
-                f.add(f'<rect x="{x+60+k*56}" y="{f.y+22}" width="40" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-                      + T(str(n), x + 80 + k * 56, f.y + 50, 22, INK, True, "middle"))
-        if i == 2:
-            f.add(T("+", x + 118, f.y + 52, 30, INK, True, "middle") + f'<rect x="{x+150}" y="{f.y+22}" width="60" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
-                  + T("+1", x + 180, f.y + 50, 22, INK, True, "middle"))
-        f.add(T(name, x + tw_ / 2, f.y + 104, 23, INK, True, "middle"))
-        f.add(D.lines(line, x + tw_ / 2, f.y + 116, 20, tw_ - 30, GREY, True, 25, "middle")[0])
-        ok = i != 0
-        f.add(D.panel(x + 16, f.y + th - 66, tw_ - 32, 48, GRN if ok else RED, "#e9f7ec" if ok else "#fdecea", sw=2, rx=10))
-        f.add(T(effect, x + tw_ / 2, f.y + th - 35, 20, GRN if ok else RED, True, "middle"))
-    f.y += th + 12
-    caption(f, "The next three frames walk the counter clock on the milk.", INK, 21)
-    o["04-other-clocks-1-three-clocks"] = f.svg()
+    f = Frame("A counter clock: each card gets a count, one more than the highest count the phone has seen", 1, lb)
+    f.y += 10
+    for k, n in enumerate((1, 2, 3)):
+        x = 250 + k * 150
+        f.add(f'<rect x="{x}" y="{f.y}" width="80" height="80" rx="12" fill="#fff" stroke="{INK}" stroke-width="4"/>'
+              + T(str(n), x + 40, f.y + 54, 36, INK, True, "middle"))
+        if k < 2:
+            f.add(D.arrow(x + 90, f.y + 40, x + 140, f.y + 40, GREY, 4) + T("+1", x + 115, f.y + 28, 20, GREY, True, "middle"))
+    f.y += 100
+    for line, col in (("It is one number. It never reads the time of day.", INK),
+                      ("So it cannot run fast or slow, as a phone clock can on page 03.", GRN)):
+        caption(f, line, col, 22)
+    band(f, [("count: highest seen + 1", INK)], "The phones compare counts as they compared times: the higher count wins.")
+    o["04-other-clocks-1-counter-clock"] = f.svg()
 
     f = Frame("Counter clock: Ben deletes milk. His card gets one more than the highest number his phone has seen", 2, lb)
     f.y += 6
@@ -256,69 +271,92 @@ def ch04():
     band(f, [("new card: highest seen + 1", INK)], "The count is a new number, not the #number of the id. It counts every card the phone has seen.")
     o["04-other-clocks-2-ben-counts"] = f.svg()
 
-    f = Frame("Case 1: Ana is online. Her phone gets Ben's delete card, milk leaves her screen, then she adds milk. Her card gets 3", 3, lb)
+    f = Frame("Case 1, step 1: all phones are online. Ben's delete card reaches Ana and Cara. Milk leaves every screen", 3, lb)
+    f.y += 6
+    f.add(T("The card that travels:", 24, f.y + 25, 21, INK, True) + count_chip(300, f.y, DEL, BEN, 2)[0])
+    f.y += 50
+    f.y += D.phones_row(f, [("Ana", [("bread", N), ("eggs", N), ("milk", G)]), ("Ben", NO_MILK), ("Cara", [("bread", N), ("eggs", N), ("milk", G)])],
+                        f.y, 220, 70, notes=["gets it: milk goes", "his own card", "gets it: milk goes"]) + 10
+    band(f, [("Ana's phone has now seen count 2", ANA)], "Every phone applies the delete. Milk Ana#1 is gone on all three.")
+    o["04-other-clocks-3-case1-delete-arrives"] = f.svg()
+
+    f = Frame("Case 1, step 2: Ana sees milk is gone. She needs more milk for a cake, so she adds milk again. Her card gets count 3", 4, lb)
     f.y += 6
     f.add(D.icon("ana", 24, f.y, 36)[0] + T("Ana's phone has seen count 2. 2 + 1 = 3", 72, f.y + 25, 21, ANA, True))
     f.y += 50
-    f.add(count_chip(72, f.y, A2, ANA, 3)[0] + T("3 is more than 2", 400, f.y + 25, 21, GRN, True))
-    f.y += 46
-    f.add(count_chip(72, f.y, DEL, BEN, 2)[0])
-    f.y += 50
-    s, h = D.phone(24, f.y, "Every", START, 240, GREY, title="Every phone")
+    f.add(count_chip(72, f.y, A2, ANA, 3)[0])
+    f.y += 52
+    s, h = D.phone(340, f.y, "Ana", [("bread", N), ("eggs", N), ("milk", H)], 220)
     f.add(s)
-    f.add(D.lines("Ana's add has the higher count, so it wins on every phone. Milk stays.", 300, f.y + 40, 22, 560, GRN, True)[0])
     f.y += h + 10
     band(f, [("seen it, so later", GRN)], "If a phone saw a card, then its next card always gets a higher count.")
-    o["04-other-clocks-3-ana-saw-it"] = f.svg()
+    o["04-other-clocks-4-case1-ana-adds"] = f.svg()
 
-    f = Frame("Case 2: Ana was offline and never saw Ben's delete card. Her card also gets 2. A tie", 4, lb)
+    f = Frame("Case 1, step 3: Ana's card reaches Ben and Cara. 3 is more than 2, so Ana's add wins. Milk comes back", 5, lb)
+    f.y += 6
+    count_rows(f, [(A2, ANA, 3, "wins", GRN, "3 is more than 2. Ana made this card after she saw Ben's delete."),
+                   (DEL, BEN, 2, "loses", RED, "2 is less than 3.")])
+    f.y += 6
+    end_row(f, [[("bread", N), ("eggs", N), ("milk", H)]] * 3)
+    verdict(f, "same list on every phone, and the right edit won", True)
+    o["04-other-clocks-5-case1-the-end"] = f.svg()
+
+    f = Frame("Case 2: Ana was offline and never saw Ben's delete card. Her card also gets 2. A tie", 6, lb)
     f.y += 6
     f.add(D.icon("ana", 24, f.y, 36)[0] + T("Ana's phone has seen only count 1. 1 + 1 = 2", 72, f.y + 25, 21, ANA, True))
     f.y += 56
-    s1, w1 = count_chip(40, f.y, A2, ANA, 2)
-    f.add(s1 + T("=", 40 + w1 + 30, f.y + 30, 40, AMB_TXT, True, "middle"))
-    f.add(count_chip(40 + w1 + 60, f.y, DEL, BEN, 2)[0])
+    f.add(count_chip(72, f.y, A2, ANA, 2)[0])
+    f.y += 40
+    f.add(T("=", 150, f.y + 34, 44, AMB_TXT, True, "middle"))
+    f.y += 50
+    f.add(D.icon("ben", 24, f.y, 36)[0] + T("Ben's phone gave its card count 2, in frame 2", 72, f.y + 25, 21, BEN, True))
+    f.y += 50
+    f.add(count_chip(72, f.y, DEL, BEN, 2)[0])
     f.y += 56
     caption(f, "Neither phone saw the other card. The counter cannot say which came first.", AMB_TXT, 22, anchor="left")
-    band(f, [("count 2 = count 2", AMB_TXT)], "Two edits made offline, each without seeing the other, can get the same number. The next page settles a tie.")
-    o["04-other-clocks-4-a-tie"] = f.svg()
+    band(f, [("count 2 = count 2", AMB_TXT)], "Two edits made offline, each without seeing the other, can get the same count. Page 05 walks this tie to the end.")
+    o["04-other-clocks-6-case2-a-tie"] = f.svg()
 
-    # ---- 05 a tie
-    f = Frame("Ana adds milk at 7:00. Ben deletes milk at 7:00. The same minute", 1, tb)
+    # ---- 05 a tie (the case 2 tie of page 04)
+    f = Frame("Page 04, case 2: Ana's card and Ben's card both have count 2. Neither is later", 1, tb)
     f.y += 10
-    s1, w1 = D.tchip(40, f.y + 56, A2, ANA, "7:00")
-    bx = 40 + w1 + 90
-    f.add(D.icon("ana", 40, f.y, 40)[0] + D.icon("ben", bx, f.y, 40)[0])
-    f.add(T("Ana, offline", 92, f.y + 28, 21, ANA, True) + T("Ben, offline", bx + 52, f.y + 28, 21, BEN, True))
-    f.y += 56
-    f.add(s1 + T("=", 40 + w1 + 45, f.y + 30, 44, AMB_TXT, True, "middle") + D.tchip(bx, f.y, DEL, BEN, "7:00")[0])
-    f.y += 56
-    caption(f, "The same time on both cards. Later wins cannot pick one.", AMB_TXT, 22)
-    band(f, [(A2, ANA, "7:00"), (DEL, BEN, "7:00")], "A counter clock can tie the same way: count 2 and count 2, as on page 04.")
+    f.add(D.icon("ana", 40, f.y, 40)[0] + T("Ana, offline", 92, f.y + 28, 21, ANA, True))
+    f.y += 50
+    f.add(count_chip(40, f.y, A2, ANA, 2)[0])
+    f.y += 50
+    f.add(T("=", 120, f.y + 34, 44, AMB_TXT, True, "middle"))
+    f.y += 50
+    f.add(D.icon("ben", 40, f.y, 40)[0] + T("Ben, online", 92, f.y + 28, 21, BEN, True))
+    f.y += 50
+    f.add(count_chip(40, f.y, DEL, BEN, 2)[0])
+    f.y += 52
+    caption(f, "The same count on both cards. \"The higher count wins\" cannot pick one.", AMB_TXT, 22)
+    band(f, [(A2, ANA), (DEL, BEN)], "Each card has its own id: Ana#2 and Ben#2. The tie-break will use them.")
     o["05-a-tie-1-same-time"] = f.svg()
 
-    f = Frame("The phones come back online. Every phone now holds both cards, before it picks a winner", 2, tb)
-    f.y += D.phones_row(f, [("Ana", START), ("Ben", NO_MILK), ("Cara", START)], f.y, 220, 70,
-                        holds_cards=[[(A2, ANA), (DEL, BEN)]] * 3) + 10
-    band(f, [("both cards: 7:00", INK)], "Each phone must choose one card for milk. It must choose the same card as the others.")
+    f = Frame("Before Ana is back: Ben's delete card reaches Cara, and milk leaves Cara's screen", 2, tb)
+    f.y += D.phones_row(f, [("Ana", START), ("Ben", NO_MILK), ("Cara", NO_MILK)], f.y, 220, 70,
+                        holds_cards=[[(A2, ANA)], [(DEL, BEN)], [(DEL, BEN)]], notes=["offline", "his own card", "got Ben's card"]) + 10
+    band(f, [("each phone so far: one card", INK)], "Ana's phone shows milk: her own card. Ben's and Cara's phones show no milk: Ben's card.")
     o["05-a-tie-2-cards-travel"] = f.svg()
 
-    f = Frame("The times are equal. Every phone sorts the names of the writers: Ana comes before Ben", 3, tb)
+    f = Frame("Ana is back. Each phone now holds both cards, with count 2 each. Each phone compares the two ids", 3, tb)
     f.y += 6
-    f.add(T("sorted by name:", 24, f.y + 26, 22, INK, True))
-    c1, cw1 = D.chip(240, f.y + 2, "1st: Ana", ANA, 21)
-    f.add(c1 + T("A comes before B", 240 + cw1 + 20, f.y + 27, 21, GREY, True) + D.chip(240 + cw1 + 40 + D.tw("A comes before B", 21), f.y + 2, "2nd: Ben", BEN, 21)[0])
+    f.add(T("compare the ids:", 24, f.y + 26, 22, INK, True))
+    c1, cw1 = D.chip(250, f.y + 2, "1st: Ana#2", ANA, 21)
+    lab = "A comes before B"
+    f.add(c1 + T(lab, 250 + cw1 + 20, f.y + 27, 21, GREY, True) + D.chip(250 + cw1 + 40 + D.tw(lab, 21), f.y + 2, "2nd: Ben#2", BEN, 21)[0])
     f.y += 58
-    f.y = D.decide(f, [(A2, ANA, "7:00", "wins", GRN, "Same time. Ana's name sorts first."),
-                       (DEL, BEN, "7:00", "loses", RED, "Same time. Ben's name sorts after Ana's.")], card_w=330, res_w=100)
-    band(f, [("tie-break: the lowest name wins", INK)],
-         "The name is the first part of an id. A delete card has no id of its own, so the phone uses the name of its sender, Ben.")
+    count_rows(f, [(A2, ANA, 2, "wins", GRN, "Same count. Its id, Ana#2, sorts first."),
+                   (DEL, BEN, 2, "loses", RED, "Same count. Its id, Ben#2, sorts after Ana#2.")])
+    band(f, [("tie-break: the lowest id wins", INK)],
+         "Every card carries its own id, with its writer's name. Every phone compares the same two ids.")
     o["05-a-tie-3-sort-the-names"] = f.svg()
 
     f = Frame("Every phone shows bread, milk and eggs. They agree", 4, tb)
-    end_row(f, [START, [("bread", N), ("milk", H), ("eggs", N)], START])
+    end_row(f, [START, [("bread", N), ("milk", H), ("eggs", N)], [("bread", N), ("milk", H), ("eggs", N)]])
     verdict(f, "same list on every phone", True)
-    caption(f, "Ana's card won only because A comes before B. The rule is fixed, not fair.", INK, 21)
+    caption(f, "Milk comes back on Ben's and Cara's phones. Ana's card won only because A comes before B. The rule is fixed, not fair.", INK, 21)
     o["05-a-tie-4-the-end"] = f.svg()
     return {f"{C4}/pictures/src/{k}.svg": v for k, v in o.items()}
 
@@ -360,8 +398,9 @@ def ch05():
         f.add(D.icon(who.lower(), 36, f.y + rh / 2 - 26, 46)[0])
         x = 396
         if who == "Ben":
-            f.add(D.icon("delete-card", x - 4, f.y + rh / 2 - 20, 40)[0])
-        f.add(D.tchip(x + 46, f.y + rh / 2 - 17, card, col, tm)[0])
+            f.add(D.icon("delete-card", x - 14, f.y + rh / 2 - 20, 40)[0])
+        cs, _, ch = D.tchip_fit(x + 46, f.y, card, col, tm, 20, f.w - 44 - (x + 46))
+        f.add(D.tchip_fit(x + 46, f.y + rh / 2 - ch / 2, card, col, tm, 20, f.w - 44 - (x + 46))[0])
         f.y += rh + 12
     band(f, [(A2, ANA, "6:00"), (DEL, BEN, "7:00"), (JAM, CARA, "8:00")],
          "Ben's delete card names only the milk he saw, Ana#1. He never saw Ana#2.")
@@ -401,8 +440,8 @@ def ch05():
         f.add(D.icon(who.lower(), 24, f.y + 34, 46)[0] + T(who, 47, f.y + 108, 20, col, True, "middle"))
         f.add(thought(90, f.y, 290, 82, col, meant))
         f.add(D.arrow(392, f.y + 41, 426, f.y + 41, GREY, 3))
-        f.add(D.tchip(438, f.y + 10, card[0], card[1], card[2])[0])
-        f.add(D.lines(tells, 438, f.y + 48, 20, 430, INK, True, 24)[0])
+        cs, _, ch = D.tchip_fit(438, f.y + 4, card[0], card[1], card[2], 20, f.w - 458)
+        f.add(cs + D.lines(tells, 438, f.y + ch + 12, 20, 430, INK, True, 24)[0])
         f.y += 140
     f.add(D.panel(24, f.y, f.w - 48, 96, AMB, "#fff6e0", sw=3))
     f.add(D.lines("Ben's card did not say no milk at all. It said: not Ana#1. Last writer wins read only the times, so it removed Ana#2 too.",

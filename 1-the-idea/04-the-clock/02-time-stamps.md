@@ -17,7 +17,7 @@ As on page 01, a phone reads each card only as "milk on" or "milk off".
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** A time line. Ana adds milk at 6:00. Ben deletes milk at 7:00. Each card shows a small clock with its time.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card is "+ milk Ana#2" at 6:00. Ben's card is "delete milk (names Ana#1)" at 7:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card is "+ milk Ana#2" at 6:00. Ben's card is "delete milk Ben#2 (names Ana#1)" at 7:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person makes an edit, then the phone writes the time of its own clock on the card.
 
@@ -51,7 +51,7 @@ Every phone sees the same two times. So every phone makes the same choice, with 
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones show bread and eggs. They agree.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards and keeps the same winner for milk: "delete milk (names Ana#1)" at 7:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards and keeps the same winner for milk: "delete milk Ben#2 (names Ana#1)" at 7:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If each card carries the time of its edit, then every phone picks the same card.
 

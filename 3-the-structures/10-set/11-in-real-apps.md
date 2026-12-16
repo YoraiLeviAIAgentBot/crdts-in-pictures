@@ -21,7 +21,7 @@ This app is made up. It shows a list app that sends deltas and uses add wins.
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's app shows milk, newly added. Ben's app shows milk gone. Both apps are offline.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana taps "+ milk" at 6:00, for a cake: "+ milk Ana#2". Ben taps the trash can on milk at 7:00: "delete milk (names Ana#1)".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana taps "+ milk" at 6:00, for a cake: "+ milk Ana#2". Ben taps the trash can on milk at 7:00: "delete milk Ben#2 (names Ana#1)".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person acts in the app, then the app writes one card with only that change.
 

@@ -20,7 +20,7 @@ We start from page 05, frame 1: every phone shows bread, milk and eggs. There is
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left: the delete card, an envelope. It travels once, to every phone. Right: the hidden row, a grey row in Ben's phone. It stays.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card says "delete milk (names Ana#1)". The grey row says "milk Ana#1 was deleted".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card says "delete milk Ben#2 (names Ana#1)". The grey row says "milk Ana#1 was deleted".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a delete card, then it keeps a grey row for each card the delete names.
 
@@ -32,7 +32,7 @@ The delete card is a message. The grey row is a memory. They are easy to mix up,
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Before: Ben's phone shows bread, milk and eggs. He taps the trash can on milk. After: he sees bread and eggs. His phone keeps a grey row: milk Ana#1.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card "delete milk (names Ana#1)" goes to every phone. Each phone that gets it keeps the same grey row.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card "delete milk Ben#2 (names Ana#1)" goes to every phone. Each phone that gets it keeps the same grey row.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an item is deleted, then the screen drops it, but the phone keeps a grey row for it.
 

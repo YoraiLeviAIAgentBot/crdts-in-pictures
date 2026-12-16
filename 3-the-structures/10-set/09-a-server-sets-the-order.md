@@ -20,7 +20,7 @@ We take the same clash as on page 05: Ana adds milk again, Ben deletes milk, Car
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk (names Ana#1)", Cara "+ jam Cara#1". The cards wait in the outboxes.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ben#2 (names Ana#1)", Cara "+ jam Cara#1". The cards wait in the outboxes.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone is offline, then its card waits. With a server, the card goes to the server, not to the other phones.
 
@@ -53,7 +53,7 @@ The order of arrival decides, not a tie rule.
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs, jam and milk. Milk stays, because Ana's card came after Ben's.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The server sends the numbered cards to every phone: #1 delete milk, #2 + milk Ana#2, #3 + jam Cara#1.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The server sends the numbered cards to every phone: #1 delete milk Ben#2, #2 + milk Ana#2, #3 + jam Cara#1.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone runs the same cards in the same numbered order, then every phone shows the same list.
 
@@ -63,7 +63,7 @@ The order of arrival decides, not a tie rule.
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana is on a plane. She adds tea at 10:00. Her tea row is pale and marked waiting. Ben's phone does not show tea yet.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card "+ tea Ana#4" waits in her outbox. It has no number yet.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card "+ tea Ana#6" waits in her outbox. It has no number yet.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a card has no number yet, then it does not count. A card gets its number only when the phone has a signal.
 

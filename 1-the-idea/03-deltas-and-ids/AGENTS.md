@@ -28,4 +28,4 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 All pages of this chapter are written. The scenes are drawn by `tools/scenes/part1.py`. To redraw them, run `python3 tools/scenes/part1.py`, then `python3 tools/build.py`.
 
 Story facts used across Part 1, chapters 01 to 03: Ana adds milk on a plane, Ben adds eggs in a tunnel, Cara stays at home with a signal and makes no edit in chapter 01.
-Whole-list times: Cara 5:00, Ana 6:00, Ben 7:00. Ids: Ana#1 milk, Ben#1 eggs. Cara adds jam only on the lock page, and renames milk only on the delta page, as an example.
+Whole-list times: Cara 5:00, Ana 6:00, Ben 7:00. Ids: Ana#1 milk, Ben#1 eggs, Ben#2 Ben's delete of milk (page 01 example, then chapter 04). Every card has its own id, also a delete card ("delete milk Ben#2 (names Ana#1)"). Test 2 of page 04 uses only "signal" and "no signal": Ben has no signal in step 1, Ana has none in step 2. Cara adds jam only on the lock page, and renames milk only on the delta page, as an example.

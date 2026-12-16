@@ -8,10 +8,10 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - The people: Ana, Ben, Cara.
 - First edits: Ana adds milk, Ben adds eggs.
 - Opening guess: "What should all three phones show?"
-- Deltas: "+ milk Ana#1", "delete milk (names Ana#1)". A delete card names the card it removes and has no id of its own.
+- Deltas: "+ milk Ana#1", "delete milk Ben#2 (names Ana#1)". Every card has its own id (the writer's name and next number), also a delete card. A delete card also names the ids it removes. Ben#2 is Ben's delete of milk.
 - The clash: Ana, offline at home, plans a cake and adds milk again (Ana#2, 6:00). Ben, offline in the shop, buys the milk he saw and deletes it (names Ana#1, 7:00). Cara adds jam (Cara#1, 8:00).
 - Cara's clash: Cara also adds milk after her jam (Cara#2, 8:30): one milk or two?
-- Ids mean one card on every page. Ana#1 is always Ana's first milk. Later cards go on counting: Ana#3 and Ben#2 are Dan, Cara#3 and Ben#3 are butter (page 08), Ana#4 is tea (pages 09 and 13), Ben#4 and Cara#4 are rice, Ben#5 is Ben's rice again (page 13).
+- Ids mean one card on every page. Ana#1 is always Ana's first milk. Later cards go on counting, delete cards too: Ana#3 and Ben#3 add Dan and Ana#4 deletes Dan; Cara#3 and Ben#4 add butter and Ana#5 deletes butter (page 08); Ana#6 is tea (pages 09 and 13); Ben#5 and Cara#4 are rice, Ben#6 deletes rice, Ben#7 is Ben's rice again, Ben#8 deletes tea (page 13).
 - Say "delete" for the action everywhere, also for Dan. "Remove wins" is only the name of the rule.
 
 ## Badges allowed here

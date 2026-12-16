@@ -37,7 +37,7 @@ A set holds each thing once, so the screen shows one milk. The phone still keeps
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben is in the shop, offline. He buys the milk he sees on the list. He taps the trash can on milk. Milk goes into the trash can and leaves his screen.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's phone writes a delete card: "delete milk (names Ana#1)", at 7:00. It names only the card Ben saw, Ana#1. That is the milk he bought.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's phone writes a delete card: "delete milk Ben#2 (names Ana#1)", at 7:00. Its own id is Ben#2, as on page 04. It names only the card Ben saw, Ana#1. That is the milk he bought.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person deletes a thing, then the delete card names the cards that person saw.
 
@@ -51,7 +51,7 @@ A delete also leaves a mark in each phone. We come back to it on page [10 Delete
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara adds jam. Now the three phones show three different lists.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards wait: "+ milk Ana#2" at 6:00, "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards wait: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards say different things about one item, then a tie rule must decide.
 

@@ -15,7 +15,7 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Three rows, one per rule. Each row shows what happens to the two milk cards, and the list on every phone. Jam stays in all three. An amber box marks the milk row, the only row that differs.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same three cards: "+ milk Ana#2" at 6:00, "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same three cards: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone uses the same rule, then every phone ends on the same list.
 

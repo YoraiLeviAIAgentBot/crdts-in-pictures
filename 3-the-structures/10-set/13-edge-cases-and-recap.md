@@ -7,7 +7,7 @@ Status: written
 ![Title card: edge cases and recap. What can still go wrong on our list. Then say it back, and test yourself.](pictures/13-edge-cases-and-recap-0-title.svg)
 
 The rules hold in the normal case. Here are five cases at the edge, each on our shopping list. Then a recap, and three questions to test yourself.
-New cards go on counting: Ana#4 is tea. Ben#4 and Cara#4 are rice. Ben#5 is Ben's rice again.
+New cards go on counting, delete cards too: Ana#6 is tea. Ben#5 and Cara#4 are rice. Ben#6 is Ben's delete of rice, and Ben#7 is his rice again. Ben#8 is his delete of tea.
 
 ## Edge case 1: two people add the same thing <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
@@ -15,7 +15,7 @@ New cards go on counting: Ana#4 is tea. Ben#4 and Cara#4 are rice. Ben#5 is Ben'
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben and Cara both add rice at 9:00. Every phone shows one rice row.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Two cards: "+ rice Ben#4" and "+ rice Cara#4". Every phone keeps both cards behind the one row.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Two cards: "+ rice Ben#5" and "+ rice Cara#4". Every phone keeps both cards behind the one row.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two people add the same thing, then a set shows it once. There is no clash to settle.
 
@@ -27,7 +27,7 @@ A list that shows rice twice is a different kind of data, a bag. A page in [Part
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben deletes rice at 9:30. His delete card names the two rice cards he saw. At 9:40 he adds rice again. Rice stays on every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** "delete rice (names Ben#4, Cara#4)", then "+ rice Ben#5". Ben#4 and Cara#4 go. Ben#5 stays.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** "delete rice Ben#6 (names Ben#5, Cara#4)", then "+ rice Ben#7". Ben#5 and Cara#4 go. Ben#7 stays.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person adds a thing after they saw its delete, then every rule keeps the new add.
 
@@ -35,11 +35,11 @@ Why does remove wins keep it too? Remove wins removes the adds made without know
 
 ## Edge case 3: a delete card comes before its add <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Cara's phone gets the delete card for tea first. It keeps a grey row: tea Ana#4. Then the late card + tea Ana#4 arrives, and the phone ignores it.](pictures/13-edge-cases-and-recap-3-delete-comes-first.svg)
+![Cara's phone gets the delete card for tea first. It keeps a grey row: tea Ana#6. Then the late card + tea Ana#6 arrives, and the phone ignores it.](pictures/13-edge-cases-and-recap-3-delete-comes-first.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara's phone gets the delete card for tea first. It keeps a grey row: tea Ana#4. Then the late card "+ tea Ana#4" arrives, and the phone ignores it.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara's phone gets the delete card for tea first. It keeps a grey row: tea Ana#6. Then the late card "+ tea Ana#6" arrives, and the phone ignores it.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana added tea, "+ tea Ana#4". Ben saw it and deleted it: "delete tea (names Ana#4)". Ben's card reached Cara first. Ana's card was slow.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana added tea, "+ tea Ana#6". Ben saw it and deleted it: "delete tea Ben#8 (names Ana#6)". Ben's card reached Cara first. Ana's card was slow.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card names a card the phone has not seen, then the phone keeps the grey row anyway.
 
@@ -64,11 +64,11 @@ An app could stop waiting after a time limit. Then a very late phone could bring
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben adds butter at 6:00, but his clock runs two hours fast, so his card says 8:00. Ana deletes butter at 7:00. Last writer wins keeps butter.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** This is the butter scene of page 08. Ben's card "+ butter Ben#3" says 8:00. Ana's card "delete butter (names Cara#3)" says 7:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** This is the butter scene of page 08. Ben's card "+ butter Ben#4" says 8:00. Ana's card "delete butter Ana#5 (names Cara#3)" says 7:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone's clock is wrong, then last writer wins can pick the wrong edit.
 
-Cara#3 is the old butter card. Ana saw it and bought that butter. She never saw Ben#3.
+Cara#3 is the old butter card. Ana saw it and bought that butter. She never saw Ben#4.
 Butter stays on the list, and someone buys it a second time. Add wins and remove wins do not read the times, so a wrong clock does not change them.
 
 ## Say it back <img src="../../assets/badges/all-the-options.svg" height="28" alt="All the options">

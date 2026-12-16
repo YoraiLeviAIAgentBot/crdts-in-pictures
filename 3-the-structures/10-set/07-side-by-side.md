@@ -56,7 +56,7 @@ On page 06, both rules ended the same: milk gone. Now one thing changes. The car
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone starts with bread, milk and eggs. Offline, Ben deletes milk at 7:00, Cara adds jam at 8:00, Ana adds milk at 9:00.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The same three cards travel for both rules: "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00, "+ milk Ana#2" at 9:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The same three cards travel for both rules: "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00, "+ milk Ana#2" at 9:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If only the times change, then a rule that reads the times may end differently.
 

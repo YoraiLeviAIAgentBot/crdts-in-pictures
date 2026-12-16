@@ -1,6 +1,6 @@
 # 03.03 Apply every card
 
-[⬅️ Previous: 02 The id on each add or change card](02-the-id.md) | [📖 Contents](README.md) | [Next ➡️ 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md)
+[⬅️ Previous: 02 The id on every card](02-the-id.md) | [📖 Contents](README.md) | [Next ➡️ 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md)
 
 Status: written
 
@@ -31,7 +31,7 @@ We go back to the story of chapter 01. Ana added milk on the plane. Ben added eg
 🔖 A phone keeps every card it holds in its outbox: its own cards and the cards it got.
 If a phone has not said "got it" for a card yet, then the outbox sends the card to that phone.
 The phone that made a card has it already. If all the other phones have said "got it" for a card, then the card leaves the outbox.
-The id tells a phone which card a "got it" is for.
+Every card has its own id, also a delete card. The id tells a phone which card a "got it" is for.
 If a phone has no signal, then it cannot send. Its cards wait in the outbox.
 On this page every signal is good, so every "got it" arrives at once. No card goes out twice.
 [Page 04](04-three-tests.md) shows what happens if a card or a "got it" is lost.
@@ -56,4 +56,4 @@ Next: Does it still work if the cards arrive in odd ways?
 
 ---
 
-[⬅️ Previous: 02 The id on each add or change card](02-the-id.md) | [📖 Contents](README.md) | [Next ➡️ 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md)
+[⬅️ Previous: 02 The id on every card](02-the-id.md) | [📖 Contents](README.md) | [Next ➡️ 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md)

@@ -4,7 +4,7 @@
 
 ![Title card: chapter 04, the clock. Two cards about the same milk. Which one counts?](pictures/README-0-title.svg)
 
-Until now, each card changed a different item. In this chapter, two cards change the same milk. The phones need one way to pick a card, and every phone must pick the same one. This chapter tries arrival order, then time stamps, then other clocks.
+Until now, each card changed a different item. In this chapter, two cards change the same milk. The phones need one way to pick a card, and every phone must pick the same one. This chapter tries arrival order, then time stamps, then a counter clock, then a tie-break.
 
 ## Pages
 
@@ -12,7 +12,7 @@ Until now, each card changed a different item. In this chapter, two cards change
 - [02 A time stamp on each card](02-time-stamps.md): each phone writes the moment of its edit on the card. The later card wins.
 - [03 When phone clocks are wrong](03-wrong-clocks.md): a wall clock can lie, and then the wrong card wins.
 - [04 Other clocks](04-other-clocks.md): a counter clock cannot run fast or slow, but it can tie.
-- [05 A tie: the same time](05-a-tie.md): If two cards have the same time, then a fixed order of names picks one.
+- [05 A tie: the same time](05-a-tie.md): If two cards have the same count, then the card with the lower id wins.
 
 ---
 

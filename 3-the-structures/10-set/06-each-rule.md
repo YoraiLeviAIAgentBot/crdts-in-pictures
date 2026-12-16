@@ -21,7 +21,7 @@ The rule in one line: If a delete and an add clash, then the delete removes only
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk (names Ana#1)", Cara "+ jam Cara#1".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ben#2 (names Ana#1)", Cara "+ jam Cara#1".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones hold different cards, then they show different lists.
 
@@ -31,7 +31,7 @@ The rule in one line: If a delete and an add clash, then the delete removes only
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone sends its new card to every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its id.
 
@@ -55,7 +55,7 @@ Why does Ana#2 stay? Ben never saw it. His delete card cannot name a card he nev
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: milk Ana#2 and jam Cara#1. Ana#1 is gone, as Ben asked.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete removes only what its sender saw, then nothing Ana added is lost.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete removes only what its writer saw, then nothing Ana added is lost.
 
 ## Rule 2: remove wins <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
@@ -69,7 +69,7 @@ The rule in one line: If a delete and an add clash, then the delete removes ever
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk (names Ana#1)", Cara "+ jam Cara#1".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ben#2 (names Ana#1)", Cara "+ jam Cara#1".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones hold different cards, then they show different lists.
 
@@ -79,7 +79,7 @@ The rule in one line: If a delete and an add clash, then the delete removes ever
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone sends its new card to every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its id.
 
@@ -117,7 +117,7 @@ The rule in one line: If two cards change the same item, then the card with the 
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk (names Ana#1)", Cara "+ jam Cara#1".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ben#2 (names Ana#1)", Cara "+ jam Cara#1".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones hold different cards, then they show different lists.
 
@@ -127,7 +127,7 @@ The rule in one line: If two cards change the same item, then the card with the 
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone sends its new card to every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its time.
 

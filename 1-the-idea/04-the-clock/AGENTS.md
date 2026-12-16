@@ -28,7 +28,8 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 
 All pages of this chapter are written. The scenes are drawn by `tools/scenes/part1b.py`. To redraw them, run `python3 tools/make_scenes.py`, then `python3 tools/build.py`.
 
-Story facts: the list starts as in chapter 03 (bread, milk, eggs; cards Ana#1 milk, Ben#1 eggs). Ana adds milk again (Ana#2, she needs more for a cake); Ben buys the milk and deletes it ("delete milk (names Ana#1)"). Cara makes no change.
+Story facts: the list starts as in chapter 03 (bread, milk, eggs; cards Ana#1 milk, Ben#1 eggs). Every card has its own id (writer's name and next number). Ana adds milk again (Ana#2, she needs more for a cake); Ben buys the milk and deletes it ("delete milk Ben#2 (names Ana#1)": Ben#2 is his second card). Cara makes no change.
 Page 01: no times; Ben's phone is back online first, so Cara gets the delete first; Ana's phone ends with no milk, Ben's and Cara's with milk.
 Page 02: Ana 6:00, Ben 7:00; milk goes on every phone. Page 03: Ben deletes at 6:30 with a clock one hour fast (card 7:30), Ana adds at 7:00; milk goes, wrongly.
-Page 04: counter clock; Ana#1 and Ben#1 have count 1, Ben's delete count 2; case 1 Ana saw it (count 3, milk stays), case 2 she did not (count 2, a tie). Page 05: both at 7:00; the tie-break sorts the writers' names, Ana wins, milk stays.
+Page 04: counter clock, six frames; Ana#1 and Ben#1 have count 1, Ben's delete count 2; case 1 (frames 3-5) all online, Ana saw the delete, her card count 3, milk back on every phone; case 2 (frame 6) Ana offline, her card count 2, a tie. The mix clock is only small print.
+Page 05: walks the case 2 tie of page 04 (count 2 = count 2); before Ana is back, Cara shows no milk; the tie-break compares the cards' own ids (names first, then numbers): Ana#2 before Ben#2, so milk is on every phone. Say "writer", never "sender".

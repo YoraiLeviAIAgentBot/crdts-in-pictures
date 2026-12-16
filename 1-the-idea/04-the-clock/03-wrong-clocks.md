@@ -15,7 +15,7 @@ We replay the same two edits with two changes. Ben deletes first, at 6:30, and A
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The real time is 6:30. Ben's phone clock shows 7:30. Ben deletes milk at 6:30. Ana adds milk again at 7:00, and her clock is right.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's card says "delete milk (names Ana#1)" at 7:30. Ana's card says "+ milk Ana#2" at 7:00. Both phones are offline, so the cards wait in their outboxes.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's card says "delete milk Ben#2 (names Ana#1)" at 7:30. Ana's card says "+ milk Ana#2" at 7:00. Both phones are offline, so the cards wait in their outboxes.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone clock is wrong, then the time on its cards is wrong too.
 
@@ -47,7 +47,7 @@ Ana did not see Ben's delete. Her phone was offline. She still saw milk, and she
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All phones show bread and eggs. They agree. But by the real time, Ana added milk after Ben's delete. So her milk should stay. It is gone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone keeps "delete milk (names Ana#1)" at 7:30 as the winner for milk.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone keeps "delete milk Ben#2 (names Ana#1)" at 7:30 as the winner for milk.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone clock runs fast, then its cards win when they should not.
 
