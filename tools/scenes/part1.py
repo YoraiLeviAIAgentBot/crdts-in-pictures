@@ -127,7 +127,7 @@ def ch01():
     for i, (n, line, draw) in enumerate((
             (1, "The same list on every phone", lambda x, y: D.icon("same-on-all", x + 105, y + 10, 50)[0]),
             (2, "Nothing is lost by accident", lambda x, y: D.chip(x + 40, y + 16, "milk", ANA)[0] + D.chip(x + 140, y + 16, "eggs", BEN)[0]),
-            (3, "Nobody in charge: no one must say yes first", lambda x, y: D.icon("server", x + 76, y + 6, 46)[0] + D.cross(x + 170, y + 12)))):
+            (3, "Nobody in charge: no one has to say yes first", lambda x, y: D.icon("server", x + 76, y + 6, 46)[0] + D.cross(x + 170, y + 12)))):
         x = 24 + i * (tw_ + 18)
         f.add(D.panel(x, f.y, tw_, th, AMB, "#fff6e0", sw=3))
         f.add(f'<circle cx="{x+26}" cy="{f.y+26}" r="16" fill="{AMB_TXT}"/>' + T(str(n), x + 26, f.y + 33, 20, "#fff", True, "middle"))
@@ -300,39 +300,60 @@ def ch02():
     caption(f, "A server is one computer in the middle. Every phone can reach it, when it has a signal.", INK, 21)
     o["03-what-a-server-is-1-the-middle"] = f.svg()
 
-    # ---- way 2a, a lock
+    # ---- way 2a, a lock (a fresh start: the list is bread only; Ana wants milk, Ben eggs, Cara jam)
     lb = ["lock"]
-    f = Frame("Ana is on a plane. She taps add milk. The button turns grey and spins", 1, lb)
-    f.add(D.use("plane", 40, f.y, 90, 46) + T("on a plane", 140, f.y + 32, 22, GREY, True))
-    f.y += 60
-    s, h = D.phone(40, f.y, "Ana", [("bread", N), ("+ add milk", Dd)], 260, offline=True)
-    f.add(s)
-    f.add(D.lines("With a lock, Ana's phone must ask the server first: may I edit? Only a yes lets her add milk.", 340, f.y + 20, 22, 520, INK, True)[0])
-    f.y += h + 12
-    band(f, [("waiting: may I edit?", ANA)], "The question waits for an answer. The button waits with it.")
+    SPIN = ("+ add milk", Dd)
+
+    def lock_row(f, rows, ana_off=True, wants=None):
+        h, xs = place_row(f, [("Ana", rows[0], ana_off, None), ("Ben", rows[1], False, None), ("Cara", rows[2], False, None)], f.y)
+        if wants:
+            for x, (t, c) in zip(xs, wants):
+                f.add(T(t, x + 110, f.y + h + 28, 20, c, True, "middle"))
+            h += 40
+        f.y += h + 10
+
+    f = Frame("A fresh start, with a lock. All phones show bread. Ana is on a plane and taps add milk. The button spins", 1, lb)
+    for x, (iid, t, c) in zip((65, 355, 645), (("plane", "on a plane", GREY), (None, "just left the tunnel", GRN), (None, "at home", GRN))):
+        if iid:
+            f.add(D.use(iid, x, f.y, 60, 32))
+        f.add(T(t, x + (150 if iid else 110), f.y + 26, 20, c, True, "middle"))
+    f.y += 46
+    lock_row(f, [[("bread", N), SPIN], [("bread", N)], [("bread", N)]], wants=[("wants milk", ANA), ("wants eggs", BEN), ("wants jam", CARA)])
+    band(f, [("Ana asks: may I edit?", ANA)], "With a lock, a phone must ask the server before it edits. The button spins until a yes comes.")
     o["04-a-lock-1-ana-taps"] = f.svg()
 
-    f = Frame("Ana's question never reaches the server. Cara asks too, and her question gets a yes", 2, lb)
+    f = Frame("Ben and Cara ask at the same moment. Cara's question arrives first, so she gets the yes. Ben must wait", 2, lb)
     y = f.y + 10
-    sx = 700
-    f.add(D.icon("server", sx, y + 100, 54)[0] + T("the server", sx + 45, y + 90, 21, GREY, True, "middle"))
-    f.add(D.icon("lock", sx + 24, y + 176, 34)[0])
+    sx, sy = 700, y + 215
+    f.add(D.icon("server", sx, sy - 27, 54)[0] + T("the server", sx + 45, sy - 40, 21, GREY, True, "middle"))
+    f.add(D.icon("lock", sx + 24, sy + 40, 34)[0] + T("one yes at a time", sx + 45, sy + 100, 20, GREY, True, "middle"))
     f.add(D.icon("ana", 24, y + 4, 46)[0] + T("Ana, on a plane", 24, y + 80, 20, ANA, True) + D.chip(84, y + 14, "may I edit?", ANA, 21)[0])
     f.add(f'<line x1="250" y1="{y+31}" x2="470" y2="{y+31}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
     f.add(D.cross(486, y + 16) + D.use("offline", 530, y + 8, 54, 46) + T("never arrives", 520, y + 80, 21, RED, True))
-    f.add(D.icon("cara", 24, y + 214, 46)[0] + T("Cara, at home", 24, y + 290, 20, CARA, True) + D.chip(84, y + 224, "may I edit?", CARA, 21)[0])
-    f.add(D.arrow(250, y + 236, sx - 12, y + 140, GREY, 4))
-    f.add(D.arrow(sx - 12, y + 168, 250, y + 262, GRN, 4) + D.chip(470, y + 236, "yes", GRN, 21)[0])
-    f.y = y + 306
-    band(f, [("Ana: no answer", RED), ("Cara: yes", GRN)], "A lock needs a round trip: ask, then wait for the reply.")
+    for who, ry, ans, col in (("Ben", y + 120, "wait", RED), ("Cara", y + 250, "yes", GRN)):
+        pc = D.PEOPLE[who]
+        f.add(D.icon(who.lower(), 24, ry + 4, 46)[0] + T(who, 24, ry + 80, 20, pc, True) + D.chip(84, ry + 14, "may I edit?", pc, 21)[0])
+        dy = -24 if who == "Ben" else 8
+        f.add(D.arrow(250, ry + 20, sx - 14, sy + dy, GREY, 4))
+        f.add(D.arrow(sx - 14, sy + dy + 16, 250, ry + 50, col, 4))
+        f.add(D.chip(290, ry + 64, ans, col, 21)[0])
+    f.y = y + 350
+    band(f, [("Ana: no answer", RED), ("Ben: wait", RED), ("Cara: yes", GRN)], "The server gives the yes to one phone. The other phone waits for its turn.")
     o["04-a-lock-2-no-answer"] = f.svg()
 
-    f = Frame("Cara adds jam. Ana's button still spins. She cannot add milk until she lands", 3, lb)
-    h, xs = place_row(f, [("Ana", [("bread", N), ("+ add milk", Dd)], True, None), ("Cara", [("bread", N), ("jam", H)], False, None)], f.y, 260, 160)
-    f.y += h + 12
-    caption(f, "Cara can reach the server, so she may edit. Ana cannot, so she waits.", INK, 22)
-    band(f, [("Ana: cannot edit", RED), ("Cara: + jam", CARA)], "A lock never clashes. But nobody can edit offline.")
+    f = Frame("Cara adds jam and gives the lock back. Then Ben gets his yes and adds eggs. Ana's button still spins", 3, lb)
+    lock_row(f, [[("bread", N), SPIN], [("bread", N), ("jam", H), ("eggs", H)], [("bread", N), ("jam", H), ("eggs", H)]])
+    caption(f, "Each change goes through the server to every phone it can reach. Ana's phone gets nothing.", INK, 21)
+    band(f, [("1  Cara: + jam, lock back", CARA), ("2  Ben: yes, + eggs", BEN), ("Ana: no answer yet", RED)],
+         "The two edits come one after the other, never at once. So they cannot clash.")
     o["04-a-lock-3-ana-waits"] = f.svg()
+
+    f = Frame("Ana lands. Her phone gets jam and eggs. Her question reaches the server. She gets a yes and adds milk", 4, lb)
+    end = [("bread", N), ("jam", N), ("eggs", N), ("milk", H)]
+    lock_row(f, [[("bread", N), ("jam", H), ("eggs", H), ("milk", H)], end, end], ana_off=False)
+    caption(f, "All three phones show the same list. Nothing is lost. But Ana waited the whole flight.", GRN, 21)
+    band(f, [("Ana: yes, + milk", ANA)], "Ana could add milk only once she could reach the server.")
+    o["04-a-lock-4-ana-lands"] = f.svg()
 
     # ---- way 2b, a server sets the order
     ob = ["server-order"]
@@ -391,7 +412,7 @@ def ch03():
          "01-every-action-is-a-delta-0-title": D.title_card("Every action is a delta", "A delta is a small card. It holds only the change.", db),
          "02-the-id-0-title": D.title_card("The id on every card", "Who made the card, and its number.", db),
          "03-apply-every-card-0-title": D.title_card("Apply every card", "Each phone applies every card it gets.", db),
-         "04-three-tests-0-title": D.title_card("Three tests", "Another order, another way, the same card twice.", db),
+         "04-three-tests-0-title": D.title_card("Three tests", "Another order, through Cara, the same card twice.", db),
          "05-the-promise-has-a-name-0-title": D.title_card("The promise has a name", "Same cards, same list, on every phone.", ["same-on-all"])}
 
     f = Frame("Each action makes one small card: Ana adds milk, Ben deletes milk, Cara renames milk", None, db)
@@ -484,15 +505,21 @@ def ch03():
     caption(f, "The order differs (yellow rows). The list is the same.", GRN, 22)
     o["04-three-tests-1-another-order"] = f.svg()
 
-    f = Frame("Test 2: Ana's signal drops again. Her card reaches Cara, and Cara passes it on to Ben", 2, db)
+    f = Frame("Test 2: Ana's card does not reach Ben, because his signal is weak. It reaches Cara, and Cara passes it on", 2, db)
     y = f.y + 10
+
+    def step(n, x, yy, t, c):
+        f.add(f'<circle cx="{x+16}" cy="{yy+17}" r="16" fill="{INK}"/>' + T(str(n), x + 16, yy + 24, 20, "#fff", True, "middle"))
+        f.add(D.chip(x + 40, yy, t, c)[0])
     for nm, cx, cy in (("Ana", 110, y + 60), ("Cara", 450, y + 170), ("Ben", 790, y + 60)):
         f.add(D.icon(nm.lower(), cx - 25, cy - 50, 50)[0] + T(nm, cx, cy + 32, 22, D.PEOPLE[nm], True, "middle"))
+    f.add(D.use("weak-signal", 830, y + 4, 44, 40))
     f.add(f'<line x1="160" y1="{y+40}" x2="740" y2="{y+40}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
-    f.add(D.cross(435, y + 24) + T("no direct way", 450, y + 16, 20, RED, True, "middle"))
+    f.add(D.cross(435, y + 24) + T("does not arrive: Ben's signal is weak", 450, y + 16, 20, RED, True, "middle"))
     f.add(D.arrow(150, y + 90, 400, y + 160, GREY) + D.arrow(500, y + 160, 750, y + 90, GREY))
-    f.add(D.chip(130, y + 150, "1  " + MILK[0], ANA)[0] + D.chip(560, y + 150, "2  " + MILK[0], ANA)[0])
-    f.add(T("Cara passes it on", 450, y + 240, 21, CARA, True, "middle"))
+    step(1, 90, y + 150, MILK[0], ANA)
+    step(2, 560, y + 150, MILK[0], ANA)
+    f.add(T("a moment later, Cara passes it on", 450, y + 240, 21, CARA, True, "middle"))
     f.y = y + 260
     s, h = D.phone(330, f.y, "Ben", ALL3, 240)
     f.add(s)
@@ -500,10 +527,10 @@ def ch03():
     band(f, [(MILK[0] + ", via Cara", ANA)], "It is the same card, with the same id, whatever way it came.")
     o["04-three-tests-2-through-cara"] = f.svg()
 
-    f = Frame("Test 3: Ana's signal comes back. Her phone sends + milk Ana#1 to Ben again", 3, db)
+    f = Frame("Test 3: later, Ana's phone tries Ben again. It sends + milk Ana#1 a second time", 3, db)
     f.y += 6
-    f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "New id. Ben's phone did not hold Ana#1."),
-                       ("+ milk Ana#1, from Ana", ANA, None, "ignored", GREY, "Ben's phone already holds Ana#1.")], card_w=300, res_w=130)
+    f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "An id Ben's phone had not seen yet."),
+                       ("+ milk Ana#1, from Ana", ANA, None, "ignored", GREY, "Ben's phone has seen Ana#1 already.")], card_w=300, res_w=130)
     f.y += 6
     s, h = D.phone(330, f.y, "Ben", ALL3, 240)
     f.add(s + D.tick(590, f.y + 100))

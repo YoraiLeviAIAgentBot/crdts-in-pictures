@@ -6,7 +6,7 @@ Status: written
 
 ![Title card: the id on every card. Who made the card, and its number.](pictures/02-the-id-0-title.svg)
 
-Two cards can say the same thing: "+ milk". The phone must still tell them apart. So every card carries an id.
+Two cards can say the same thing: "+ milk". The phone must still tell them apart. So every card that adds or changes an item carries an id.
 
 ## Who and number <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
@@ -16,10 +16,11 @@ Two cards can say the same thing: "+ milk". The phone must still tell them apart
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The **id** is "Ana#1": Ana's first card. Her next card is Ana#2. Ben's first card is Ben#1.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone makes a card, then it gives the card a new id. The id is the person's name and the next number.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone makes a card that adds or changes an item, then it gives the card a new id. The id is the person's name and the next number.
 
 🔖 Each person counts only their own cards. So Ana and Ben never need to talk to pick a number.
 No two cards share an id. If Ana adds milk a second time, that card is Ana#2, not Ana#1.
+A delete card is different. It has no id of its own. It names the id of the card it removes, as on [page 01](01-every-action-is-a-delta.md).
 
 Next: What does a phone do with the cards it gets?
 

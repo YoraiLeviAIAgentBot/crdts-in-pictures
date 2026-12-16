@@ -12,7 +12,7 @@ The plane lands. Ben leaves the tunnel. Every phone has a signal again.
 
 ![The signal comes back. Each phone shows bread and two question marks. Under them, three demands: the same list on every phone; nothing lost by accident; nobody in charge.](pictures/04-the-question-1-three-demands.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone shows bread and two empty rows with a question mark. Under them are three demands.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. What should each phone show now? The picture puts two question marks under bread on each phone. Under them are three demands.
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's outbox still holds "+ milk". Ben's outbox still holds "+ eggs". No phone has seen another phone's change.
 
@@ -22,7 +22,7 @@ The plane lands. Ben leaves the tunnel. Every phone has a signal again.
 
 1. ✅ **The same list on every phone.** Ana, Ben and Cara must all see one list in the end.
 2. 🥛 **Nothing is lost by accident.** Ana's milk and Ben's eggs both stay, unless someone deletes them on purpose.
-3. 🙅 **Nobody in charge.** No phone and no computer must say "yes" before you may edit. So you can edit on a plane.
+3. 🙅 **Nobody in charge.** No phone or computer has to say "yes" first, before you may edit. So you can edit on a plane.
 
 Keep these three in mind. Each idea in the next chapter meets some of them, and breaks others.
 

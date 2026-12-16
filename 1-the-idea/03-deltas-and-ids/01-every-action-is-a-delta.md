@@ -14,7 +14,7 @@ Way 1 sent the whole list, and milk was lost. Way 3 sends less: only what the pe
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana taps add milk. Ben sees milk and taps the trash can. Cara renames milk to oat milk. Each action makes one small card.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards: "+ milk Ana#1", "delete milk (names Ana#1)" and "rename milk to oat milk Cara#1". The delete goes out as a **delete card** ✉️, an envelope. It names the card it removes, Ana#1.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards: "+ milk Ana#1", "delete milk (names Ana#1)" and "rename milk to oat milk Cara#1". The delete goes out as a **delete card** ✉️, an envelope. It names the card it removes, Ana#1. The delete card has no id of its own.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person acts, then the phone writes one small card with only that change.
 

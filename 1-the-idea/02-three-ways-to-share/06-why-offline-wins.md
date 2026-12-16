@@ -24,7 +24,7 @@ Three ways, three results. Before we pick, look at where people use their phones
 |---|---|---|---|
 | <img src="../../assets/badges/newest-whole-wins.svg" height="24" alt="Newest whole list wins"> 1 Newest whole list wins | ✅ yes | ❌ no, milk is lost | ✅ nobody |
 | <img src="../../assets/badges/lock.svg" height="24" alt="A lock"> 2a A lock | ❌ no, she waits | ✅ yes | ❌ the server |
-| <img src="../../assets/badges/server-order.svg" height="24" alt="A server sets the order"> 2b A server sets the order | ✅ yes, but nobody sees it until she lands | ✅ yes | ❌ the server |
+| <img src="../../assets/badges/server-order.svg" height="24" alt="A server sets the order"> 2b A server sets the order | ✅ yes | ✅ yes | ❌ the server |
 | <img src="../../assets/badges/deltas.svg" height="24" alt="Deltas"> 3 Deltas | ✅ yes | ✅ yes | ✅ nobody |
 
 No way so far meets all three demands. Way 1 loses milk. Ways 2a and 2b need the server.
