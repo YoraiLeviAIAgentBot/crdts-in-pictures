@@ -53,7 +53,7 @@ A delete also leaves a mark in each phone. We come back to it on page [10 Delete
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards wait: "+ milk Ana#2" at 6:00, "delete milk Ben#2 (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards say different things about one item, then a tie rule must decide.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards say different things about one item, then a clash rule must decide.
 
 Ana says: add milk. Ben says: delete milk. The same item, two answers.
 
@@ -64,7 +64,7 @@ Ana made her card without seeing Ben's. Ben made his without seeing Ana's. Such 
 ![The signal comes back. Two milk cards reach Cara: + milk Ana#2 and Ben's delete card Ben#2. The app uses add wins. Cara's phone shows one milk row.](pictures/05-the-clash-5-one-milk-or-two.svg)
 
 Cara's phone shows milk. Now Ana's new milk card comes. Will Cara see milk once or twice? And what does Ben's delete do?
-To answer, we must pick a tie rule. This frame uses the rule **add wins**. Page 06 walks every rule through.
+To answer, we must pick a clash rule. This frame uses the rule **add wins**. Page 06 walks every rule through.
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Two milk cards reach Cara's phone. Her phone shows one milk row.
 

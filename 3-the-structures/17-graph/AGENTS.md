@@ -14,7 +14,7 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 
 ## Badges allowed here
 
-- The tie rules of this structure: add wins (a delete cancels only what its writer saw: Budget comes back with Ben's link); remove wins (the delete takes all links); keep both (mark the clash, a person picks).
+- The clash rules of this structure: add wins (a delete cancels only what its writer saw: Budget comes back with Ben's link); remove wins (the delete takes all links); keep both (mark the clash, a person picks).
 - The ways every structure chapter shows: newest whole list wins, a lock, a server sets the order, operations.
 - "Seen it? Skip" on the repeated pages 03, 04, 09 (and 10 when it has nothing new).
 
@@ -33,7 +33,7 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - Say "delete card" (an envelope) everywhere. Never "delete note".
 - Official terms: plain word first, then the official term next to it in the main text at its home page, then use either (root AGENTS.md, "The words we use"). "Grey row (a tombstone)" is named where the grey row is first drawn, never in small print only.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a clash rule.
 
 ## Plan for pages not written yet
 
@@ -92,7 +92,7 @@ What this page must show:
 
 What this page must show:
 
-- [ ] One section per tie rule (add wins (a delete cancels only what its writer saw: Budget comes back with Ben's link); remove wins (the delete takes all links); keep both (mark the clash, a person picks)).
+- [ ] One section per clash rule (add wins (a delete cancels only what its writer saw: Budget comes back with Ben's link); remove wins (the delete takes all links); keep both (mark the clash, a person picks)).
 - [ ] Each walk like Part 2 of the shopping list: frame 1 who has what; frame 2 the cards travel (with clocks); frame 3 what each phone does and why, told in words; frame 4 the end state on all phones.
 - [ ] Badge on every frame ("Operations > [rule]").
 - [ ] Rule line "If ..., then ...".

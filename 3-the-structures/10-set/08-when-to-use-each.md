@@ -113,7 +113,7 @@ This needs clocks that are right. If Ben's phone clock runs two hours fast, his 
 
 Pick only grows when nothing may ever be removed, like a log of who joined the list. Page 06 walks it through.
 
-Next: Is there a way with no tie rule at all?
+Next: Is there a way with no clash rule at all?
 
 ---
 

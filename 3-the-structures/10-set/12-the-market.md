@@ -20,11 +20,11 @@ Here are products and libraries that keep a set, like our shopping list. Each ro
 | Yjs (a library for shared editing) | Depends on what the team builds. | No set type. The shared types are Y.Map, Y.Array, Y.Text and XML types. A team builds a set on one of them. How: not checked. | Yes: "the fastest CRDT implementation" | [Yjs: shared types](https://docs.yjs.dev/api/shared-types), [Yjs docs](https://docs.yjs.dev/) | Read on the vendor's page |
 | Automerge (a library for shared documents) | Depends on what the team builds. | No set type. Maps, lists, text and counters. A team builds a set on a map or a list. How: not checked. | Yes: "Automerge is a Conflict-Free Replicated Data Type" | [Automerge: documents](https://automerge.org/docs/reference/documents/), [Automerge: hello](https://automerge.org/docs/hello/) | Read on the vendor's page |
 
-Short names in the table: **OR-Set** and **ORSWOT** are names for an add-wins set. **GSet** is an only-grows set. **LWW** means last writer wins. **CRDB** is Redis's name for one copy of its database.
+Short names in the table: **OR-Set** and **ORSWOT** are names for an add-wins set. **GSet** is an only-grows set. **LWW** means last writer wins. **CRDB** (conflict-free replicated database) is Redis's name for the whole database, with all its copies. Each copy is a CRDB instance.
 
 What the table shows:
 
-- If a product here has a set type with deletes, then it uses add wins: Redis, Riak and Akka's ORSet.
+- If a product here has a set type with deletes, then it uses add wins (Redis, Riak and Akka's ORSet) or last writer wins (Roshi).
 - If a list is stored as one value, then the newest whole list wins, and items can be lost (Ditto arrays).
 - If a store must keep only the latest decision per item, then it uses last writer wins (Roshi).
 - If a library has no set type (Yjs, Automerge), then the team picks the rule when it builds the set.

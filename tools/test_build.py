@@ -219,6 +219,28 @@ class Scenes(unittest.TestCase):
             with open(os.path.join(root, rel), encoding="utf-8") as f:
                 self.assertEqual(f.read(), text, rel + ": run python3 tools/make_scenes.py, then tools/build.py")
 
+    def test_path_pictures_read_alone(self):
+        """The 15-minute path: no picture points to another page or frame, and a frame circle shows the step number."""
+        import re
+        from scenes import path15
+        pics = path15.scenes()
+        self.assertGreaterEqual(len(pics), 7)
+        for rel, text in pics.items():
+            words = " ".join(re.findall(r"<text[^>]*>([^<]*)</text>", text))
+            self.assertIsNone(re.search(r"\b(page|chapter|frame) \d", words, re.I), rel + ": " + words)
+            step = re.search(r"05-the-15-minute-path-(\d)-", rel).group(1)
+            circle = re.search(r'<circle cx="38" cy="38" r="22" fill="[^"]+"/><text x="38" y="46"[^>]*>([^<]*)</text>', text)
+            if circle:
+                self.assertEqual(circle.group(1), step, rel)
+
+    def test_renumber_changes_only_the_frame_circle(self):
+        from components import draw
+        f = draw.Frame("test", 4, [])
+        f.add(draw.T("4", 100, 100))
+        out = draw.renumber(f.svg(), 9)
+        self.assertIn('text-anchor="middle">9</text>', out)
+        self.assertIn('>4</text>', out)
+
     def test_real_scenes_stay_readable_on_a_page(self):
         import re
         import make_scenes

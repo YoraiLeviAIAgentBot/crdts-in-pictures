@@ -41,7 +41,7 @@ The last column is for the lecture path: it links the page of chapter 10 Set tha
 | the mix clock: time of day plus a counter | **hybrid logical clock** (**HLC**) | [04.04 Other clocks](../1-the-idea/04-the-clock/04-other-clocks.md) | - |
 | a fixed order: count first, then id | **tie-break**; the one line is a **total order** | [04.05 A tie](../1-the-idea/04-the-clock/05-a-tie.md) | - |
 | keep what each person meant | **intention preservation** | [05.02 What each person meant](../1-the-idea/05-same-is-not-right/02-what-each-meant.md) | - |
-| tie rule | **conflict resolution rule**; "add-wins semantics" | [05.03 A rule is a choice](../1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md) | [10.02](../3-the-structures/10-set/02-all-the-options.md) |
+| clash rule: the rule that settles a clash (add wins, remove wins, last writer wins). Not the tie-break, which only orders equal counts | **conflict resolution rule**; "add-wins semantics" | [05.03 A rule is a choice](../1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md) | [10.02](../3-the-structures/10-set/02-all-the-options.md) |
 | a set with add wins | **add-wins set**, also **OR-Set** (observed-remove set) | [05.03 A rule is a choice](../1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md) | [10.06](../3-the-structures/10-set/06-each-rule.md) |
 | a set with remove wins | **remove-wins set** | [05.03 A rule is a choice](../1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md) | [10.06](../3-the-structures/10-set/06-each-rule.md) |
 | last writer wins on one value; on a set, item by item | **LWW register**; **LWW element set** | [05.03 A rule is a choice](../1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md) | [10.06](../3-the-structures/10-set/06-each-rule.md) |

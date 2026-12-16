@@ -142,7 +142,7 @@ def p10():
         f.add(D.icon("delete-card", x + 20, y + 4, 70)[0])
         f.add(D.chip(x + 20, y + 100, DEL, BEN, 20)[0])
         f.add(D.arrow(x + 30, y + 160, x + 360, y + 160, BEN, 4))
-        tx, th = D.lines("A message. It travels once, to every phone. Then it is gone.", x + 20, y + 176, 21, w - 40, BEN, True, 27)
+        tx, th = D.lines("A message: one card. The outbox sends it until every phone says got it. Then it is gone.", x + 20, y + 176, 21, w - 40, BEN, True, 27)
         f.add(tx)
         return 176 + th + 10
 
@@ -436,7 +436,7 @@ def p13():
 
     f = Frame("Say it back: the set in four lines", None, [])
     lines_ = ["Send only the change: a card with an id.", "Apply the cards the same way, in any order.",
-              "Choose the tie rule on purpose: whose wish wins.", "Keep a grey row per delete, until all phones saw it."]
+              "Choose the clash rule on purpose: whose wish wins.", "Keep a grey row per delete, until all phones saw it."]
     h = 70 + len(lines_) * 54 + 10
     f.add(f'<rect x="0" y="0" width="{f.w}" height="{h}" rx="16" fill="{RED}"/>' + T("Say it back:", 32, 46, 24, "#ffe3dc", True))
     for i, t in enumerate(lines_):

@@ -33,7 +33,7 @@ Three ways, three results. Before we pick, look at where people use their phones
 Way 1a loses milk. Ways 2a and 2b need the server.
 Way 1b keeps every add, but a plain merge undoes a delete ([page 02](02-newest-list-wins.md), frame 6). It needs a hidden row for each delete in every list.
 Way 3 has a ✅ in every column. It also sends less, so many apps use it. The rest of this book follows way 3. The next chapter shows how it works, step by step.
-Way 3 also needs a hidden row in one case: to stop a late copy of a deleted card. [Chapter 10, page 10](../../3-the-structures/10-set/10-deletes.md) shows it.
+Way 3 also needs a hidden row for each delete. Cards can arrive late and out of order, even a delete before its add. So each phone must remember which ids were deleted. [Chapter 10, page 10](../../3-the-structures/10-set/10-deletes.md) shows it.
 
 Next: How do phones combine changes without losing any?
 

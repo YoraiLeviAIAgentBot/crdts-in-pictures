@@ -17,9 +17,9 @@ On page 04, her signal came back next, in test 3. This time, Ben deletes milk fi
 
 ### 1. Two things: a delete card and a hidden row <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Left: the delete card, an envelope. It travels once, to every phone. Right: the hidden row, a grey row in Ben's phone. It stays.](pictures/10-deletes-1-two-things.svg)
+![Left: the delete card, an envelope. It is one card. The outbox sends it until every phone says "got it". Right: the hidden row, a grey row in Ben's phone. It stays.](pictures/10-deletes-1-two-things.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left: the delete card, an envelope. It travels once, to every phone. Right: the hidden row, a grey row in Ben's phone. It stays.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left: the delete card, an envelope. It is one card. The outbox sends it until every phone says "got it". Right: the hidden row, a grey row in Ben's phone. It stays.
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card says "delete milk Ben#2 (names Ana#1)". The grey row says "milk Ana#1 was deleted".
 
@@ -62,6 +62,8 @@ On page 04, test 3, this second copy came before any delete, and Ben's phone ign
 The amber boxes mark the row where the two endings differ: a grey row on the left, milk back on the right.
 Without the grey row, a deleted item comes back. Ben bought the milk. Nobody wanted it on the list again.
 
+Ben's phone has seen Ana#1. So why can it not drop the copy for that reason alone? A "has seen" list keeps only the highest number from each writer. That is enough only if cards arrive in order. They do not always: a delete can even come before its add ([page 13, edge case 3](13-edge-cases-and-recap.md)). Then the highest number cannot show which cards are still missing. And when whole lists merge, the list itself must say that milk was deleted ([page 07](07-side-by-side.md), way 1b, frame 2). So each phone keeps a record of each deleted id: the grey row.
+
 ### 5. Grey rows pile up <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
 ![Ben's phone shows only bread. It keeps four grey rows: milk, eggs, jam and butter. Each day, one more delete adds one more grey row.](pictures/10-deletes-5-pile-up.svg)
@@ -89,7 +91,7 @@ Here every phone confirmed all four deletes, so all four grey rows go. If a phon
 The official words for this frame:
 
 - A grey row is a **tombstone**. Cleanup is **garbage collection**.
-- "Which cards it has seen" is sent as a **version vector**: for each writer, the highest card number the phone has seen. [Part 1, chapter 04, page 04](../../1-the-idea/04-the-clock/04-other-clocks.md) shows one.
+- "Which cards it has seen" is sent as a **version vector**: for each writer, the highest card number the phone has seen. [Part 1, chapter 04, page 04](../../1-the-idea/04-the-clock/04-other-clocks.md) shows one. Here it is used only for the cleanup: it tells when no late copy can still come.
 - A delete that every phone has seen is **causally stable**. Only then can its tombstone go.
 
 What if one phone stays offline for a week? Then the grey rows must wait for it. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.

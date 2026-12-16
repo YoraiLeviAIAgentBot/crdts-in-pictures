@@ -11,7 +11,7 @@ This page shows every way at once, as a menu. The next pages walk through each o
 
 ## The tree <img src="../../assets/badges/all-the-options.svg" height="28" alt="All the options">
 
-![The tree of every option: 1 send the whole list, with 1a newest whole list wins or 1b merge the whole lists; 2 ask the server, with 2a a lock or 2b a server that sets the order; 3 operations, then a tie rule.](pictures/01-the-option-tree-1-the-tree.svg)
+![The tree of every option: 1 send the whole list, with 1a newest whole list wins or 1b merge the whole lists; 2 ask the server, with 2a a lock or 2b a server that sets the order; 3 operations, then a clash rule.](pictures/01-the-option-tree-1-the-tree.svg)
 
 There are three ways to share an edit. This book numbers them the same way everywhere.
 
@@ -23,8 +23,8 @@ There are three ways to share an edit. This book numbers them the same way every
    - **2b** <img src="../../assets/badges/server-order.svg" height="24" alt="A server sets the order"> **A server sets the order.** The server numbers every change. Every phone applies the changes in that order.
 3. <img src="../../assets/badges/deltas.svg" height="24" alt="Operations: send only the change"> **Operations.** Each phone sends only its change, as a small card. Each card is an **operation**: one change, sent as a message.
 
-Operations need one more choice. Sometimes two operations hit the same item. Then a **tie rule** decides.
-Each kind of data has its own tie rules. Part 3 shows them, for example for the shopping list in [chapter 10 Set](../../3-the-structures/10-set/02-all-the-options.md).
+Operations need one more choice. Sometimes two operations hit the same item. Then a **clash rule** decides.
+Each kind of data has its own clash rules. Part 3 shows them, for example for the shopping list in [chapter 10 Set](../../3-the-structures/10-set/02-all-the-options.md).
 
 ## Each way, and its effect on the list
 

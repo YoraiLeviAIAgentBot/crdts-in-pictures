@@ -9,6 +9,7 @@ Used by tools/make_scenes.py. Standard library only.
 """
 import json
 import math
+import re
 import os
 import sys
 
@@ -252,6 +253,14 @@ def strip(x, y, w, cards, text=None):
     return panel(x, y, w, h, "#bfe3dc", TEAL_FILL, sw=2, rx=12) + use("what-phones-send", x + 12, y + 14, 34, 34) + "".join(o) + tx, h
 
 
+def renumber(svg, n):
+    """The same picture with another number in its frame circle (the 15-minute path shows its step number there)."""
+    old = re.search(r'(<circle cx="38" cy="38" r="22" fill="[^"]+"/><text x="38" y="46"[^>]*>)(\d+)(</text>)', svg)
+    if not old:
+        raise ValueError("no frame circle to renumber")
+    return svg[:old.start(2)] + str(n) + svg[old.end(2):]
+
+
 class Frame:
     """One picture. Add parts with add(); `y` is where the next part goes. svg() closes it."""
 
@@ -260,7 +269,8 @@ class Frame:
         if n is not None or badges:
             x = 16
             if n is not None:
-                self.add(f'<circle cx="38" cy="38" r="22" fill="{INK}"/>' + T(str(n), 38, 46, 24, "#fff", True, "middle"))
+                npx = 24 if len(str(n)) < 3 else 19  # "2.1" fits the circle at 19 px
+                self.add(f'<circle cx="38" cy="38" r="22" fill="{INK}"/>' + T(str(n), 38, 45 if npx < 24 else 46, npx, "#fff", True, "middle"))
                 x = 72
             px = 20  # badge text; smaller (never below 18 px) when the badges would pass the right edge
             while px > 18 and x + sum(badge(b, 0, 0, px)[1] + 12 for b in badges) - 12 > w - 16:

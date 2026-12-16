@@ -64,7 +64,7 @@ The book teaches the words that people in the field really use. It does not hide
 | merge the whole lists (way 1b) | state-based; the merge is a join; full name state-based CRDT (also called CvRDT) | 02.02; full name 03.05 | phones send their whole state and merge it |
 | send only the changed part of the state | delta-state; full name delta-state CRDT | 02.02; full name 03.05 | state-based, but only the part that changed travels, and it is merged |
 | clash | two changes are concurrent: neither person had seen the other's; on one item this is a conflict | 04.04 | |
-| tie rule | conflict resolution rule; "add-wins semantics" | 05.03 (Set: 10.02) | the rule that settles a clash |
+| clash rule | conflict resolution rule; "add-wins semantics" | 05.03 (Set: 10.02) | the rule that settles a clash |
 | later time wins | last writer wins (LWW); LWW register, LWW element set | 04.02; 05.03 |
 | counter clock | Lamport clock | 04.04 | one more than the highest count seen |
 | "which cards it has seen", per writer; on an add card, "has seen" | version vector (Yjs: state vector) | 04.04 (on add cards: 05.03; Set: 10.06) | per writer, the highest number seen |

@@ -4,7 +4,7 @@
 
 This page is coming.
 
-Next: Is there a way with no tie rule at all?
+Next: Is there a way with no clash rule at all?
 
 ---
 

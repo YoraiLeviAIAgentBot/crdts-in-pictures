@@ -63,6 +63,19 @@ def place_row(f, items, y, w=220, gap=70):
 
 
 # ---------------------------------------------------------------- chapter 01
+def two_lists(step=None):
+    """01.03 frame 2. step: the 15-minute path draws it with its step number in the circle."""
+    f = Frame("Now the three phones show three different lists", step or 2, ["the-setup"])
+    h, xs = place_row(f, [("Ana", [("bread", N), ("milk", H)], True, [("+ milk", ANA)]),
+                          ("Ben", [("bread", N), ("eggs", H)], True, [("+ eggs", BEN)]),
+                          ("Cara", [("bread", N)], False, [])], f.y)
+    f.y += h + 14
+    f.add(D.panel(120, f.y, 660, 60, RED, "#fdecea", sw=3) + T("different lists: no two phones match", 450, f.y + 39, 24, RED, True, "middle"))
+    f.y += 76
+    band(f, [("Ana: bread, milk", ANA), ("Ben: bread, eggs", BEN), ("Cara: bread", CARA)], "Each copy changed on its own. Nobody has seen the other changes.")
+    return f.svg()
+
+
 def ch01():
     sb = ["the-setup"]
     o = {"README-0-title": D.title_card("Chapter 01: What goes wrong", "Three phones share one list. Then the signal goes.", sb),
@@ -110,15 +123,7 @@ def ch01():
     o["02-offline-is-normal-2-ana-edits"] = lone_edit("Ana", ANA, "milk", "plane", 2)
     o["03-two-edits-two-lists-1-ben-edits"] = lone_edit("Ben", BEN, "eggs", "offline", 1)
 
-    f = Frame("Now the three phones show three different lists", 2, sb)
-    h, xs = place_row(f, [("Ana", [("bread", N), ("milk", H)], True, [("+ milk", ANA)]),
-                          ("Ben", [("bread", N), ("eggs", H)], True, [("+ eggs", BEN)]),
-                          ("Cara", [("bread", N)], False, [])], f.y)
-    f.y += h + 14
-    f.add(D.panel(120, f.y, 660, 60, RED, "#fdecea", sw=3) + T("different lists: no two phones match", 450, f.y + 39, 24, RED, True, "middle"))
-    f.y += 76
-    band(f, [("Ana: bread, milk", ANA), ("Ben: bread, eggs", BEN), ("Cara: bread", CARA)], "Each copy changed on its own. Nobody has seen the other changes.")
-    o["03-two-edits-two-lists-2-different"] = f.svg()
+    o["03-two-edits-two-lists-2-different"] = two_lists()
 
     f = Frame("The signal comes back. What should every phone show? Three demands", 1, sb)
     rows = [("bread", N), ("?", Q), ("?", Q)]
@@ -149,7 +154,7 @@ TREE = [
     (1, "lock", "2a  A lock", "Ask the server first. Edit only after a yes."),
     (1, "server", "2b  A server sets the order", "The server numbers every change. Every phone follows."),
     (0, "operation-card", "3  Operations", "Send only the change, as a small card: an operation."),
-    (1, "clash", "then a tie rule", "If two operations hit one item, a fixed rule decides."),
+    (1, "clash", "then a clash rule", "If two operations hit one item, a fixed rule decides."),
 ]
 
 
@@ -187,21 +192,8 @@ def server_box(f, x, y, numbered):
         f.add(D.chip(px + 16, y + 32 + i * 42, f"#{i+1}  {t}", c, 20)[0])
 
 
-def ch02():
-    o = {"README-0-title": D.title_card("Chapter 02: Three ways to share", "Send the whole list, ask a server, or send only the change.",
-                                         ["newest-whole-wins", "merge-whole", "lock", "server-order", "deltas"]),
-         "01-the-option-tree-0-title": D.title_card("The option tree", "Every way to share an edit, before any detail.", ["all-the-options"]),
-         "02-newest-list-wins-0-title": D.title_card("Way 1: send the whole list", "1a: the newest list replaces the others. 1b: the lists are merged.", ["newest-whole-wins", "merge-whole"]),
-         "03-what-a-server-is-0-title": D.title_card("What a server is", "One computer in the middle that every phone can reach.", ["a-server"]),
-         "04-a-lock-0-title": D.title_card("Way 2a: a lock", "Ask the server first. Edit only after a yes.", ["lock"]),
-         "05-a-server-sets-the-order-0-title": D.title_card("Way 2b: a server sets the order", "The server numbers every change. Every phone follows.", ["server-order"]),
-         "06-why-offline-wins-0-title": D.title_card("Why offline wins", "People edit with no signal. The phones must cope.", ["offline-is-normal"])}
-
-    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations a tie rule", None, ["all-the-options"])
-    f.y += 6
-    tree(f)
-    o["01-the-option-tree-1-the-tree"] = f.svg()
-
+def effects(path=False):
+    """02.01, the five tiles. path=True: the 15-minute path, which drops the pointers to other pages."""
     f = Frame("The three ways, each with a tiny picture of its effect on the list")
     tw_, th = 420, 250
 
@@ -226,12 +218,15 @@ def ch02():
         m = D.chip(x + 40, y + 46, "bread, milk, eggs", GRN)[0]
         return a + T("+", x + wa + 12, y + 26, 26, INK, True) + b + T("=", x + 8, y + 72, 26, INK, True) + m
 
+    def ref(r):
+        return "" if path else ", " + r
+
     for i, (bid, draw, line) in enumerate((
-            ("newest-whole-wins", whole, "1a, page 02. The later list replaces the other. Milk is lost."),
-            ("merge-whole", merged, "1b, page 02. The lists are merged. Milk and eggs both stay."),
-            ("lock", lock, "2a, page 04. No answer from the server, so no edit offline."),
-            ("server-order", order, "2b, page 05. The server numbers the changes. It needs a signal."),
-            ("deltas", deltas, "3, chapter 03. Only the changes travel. Nothing is replaced."))):
+            ("newest-whole-wins", whole, "1a" + ref("page 02") + ". The later list replaces the other. Milk is lost."),
+            ("merge-whole", merged, "1b" + ref("page 02") + ". The lists are merged. Milk and eggs both stay."),
+            ("lock", lock, "2a" + ref("page 04") + ". No answer from the server, so no edit offline."),
+            ("server-order", order, "2b" + ref("page 05") + ". The server numbers the changes. It needs a signal."),
+            ("deltas", deltas, "3" + ref("chapter 03") + ". Only the changes travel. Nothing is replaced."))):
         x, y = 20 + (i % 2) * (tw_ + 20), f.y + (i // 2) * (th + 18)
         w_ = tw_ if i < 4 else 2 * tw_ + 20
         f.add(D.panel(x, y, w_, th, D.LIGHT, "#fff", sw=2))
@@ -239,7 +234,25 @@ def ch02():
         f.add(draw(x + 20, y + 72))
         f.add(D.lines(line, x + 20, y + th - 84, 20, w_ - 40, INK, True, 25)[0])
     f.y += 3 * (th + 18) - 18
-    o["01-the-option-tree-2-the-effects"] = f.svg()
+    return f.svg()
+
+
+def ch02():
+    o = {"README-0-title": D.title_card("Chapter 02: Three ways to share", "Send the whole list, ask a server, or send only the change.",
+                                         ["newest-whole-wins", "merge-whole", "lock", "server-order", "deltas"]),
+         "01-the-option-tree-0-title": D.title_card("The option tree", "Every way to share an edit, before any detail.", ["all-the-options"]),
+         "02-newest-list-wins-0-title": D.title_card("Way 1: send the whole list", "1a: the newest list replaces the others. 1b: the lists are merged.", ["newest-whole-wins", "merge-whole"]),
+         "03-what-a-server-is-0-title": D.title_card("What a server is", "One computer in the middle that every phone can reach.", ["a-server"]),
+         "04-a-lock-0-title": D.title_card("Way 2a: a lock", "Ask the server first. Edit only after a yes.", ["lock"]),
+         "05-a-server-sets-the-order-0-title": D.title_card("Way 2b: a server sets the order", "The server numbers every change. Every phone follows.", ["server-order"]),
+         "06-why-offline-wins-0-title": D.title_card("Why offline wins", "People edit with no signal. The phones must cope.", ["offline-is-normal"])}
+
+    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations a clash rule", None, ["all-the-options"])
+    f.y += 6
+    tree(f)
+    o["01-the-option-tree-1-the-tree"] = f.svg()
+
+    o["01-the-option-tree-2-the-effects"] = effects()
 
     # ---- way 1, three phones
     nb = ["newest-whole-wins"]
@@ -457,6 +470,20 @@ def ch02():
 
 
 # ---------------------------------------------------------------- chapter 03
+def twice(step=None):
+    """03.04 test 3. step: the 15-minute path draws it with its step number in the circle."""
+    f = Frame("Test 3: Ana's phone gets a signal again. Ben's \"got it\" never reached her, so her phone sends + milk Ana#1 a second time", step or 3, ["deltas"])
+    f.y += 6
+    f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "An id Ben's phone had not seen yet."),
+                       ("+ milk Ana#1, from Ana", ANA, None, "ignored", GREY, "Ben's phone has seen Ana#1 already.")], card_w=300, res_w=130)
+    f.y += 6
+    s, h = D.phone(330, f.y, "Ben", ALL3, 240)
+    f.add(s + D.tick(590, f.y + 100))
+    f.y += h + 10
+    caption(f, "Still one milk. Ben says \"got it\" again, and now Ana gets it.", GRN, 22)
+    return f.svg()
+
+
 def ch03():
     db = ["deltas"]
     o = {"README-0-title": D.title_card("Chapter 03: Operations and ids", "Send only the change. Every card has an id.", ["deltas", "same-on-all"]),
@@ -583,7 +610,7 @@ def ch03():
     def got_it(f, x, yy):
         f.add(D.chip(x, yy, "got it", GRN, 19)[0])
 
-    f = Frame("Test 2, step 1: Ben is still in the tunnel, with no signal. Ana's card reaches Cara, but not Ben", 2, db)
+    f = Frame("Test 2, step 1: Ben is still in the tunnel, with no signal. Ana's card reaches Cara, but not Ben", "2.1", db)
     y = f.y + 30
     people(f, y, "Ben")
     lost(f, 160, 740, y + 40, "does not arrive: Ben has no signal")
@@ -597,7 +624,7 @@ def ch03():
     band(f, [(MILK[0], ANA)], "No signal: Ben's phone cannot send, and nobody can send to it.")
     o["04-three-tests-2-through-cara-1-cara-gets-it"] = f.svg()
 
-    f = Frame("Test 2, step 2: Ana's phone loses its signal. Ben's phone gets a signal. Cara's phone sends the card on to Ben", 2, db)
+    f = Frame("Test 2, step 2: Ana's phone loses its signal. Ben's phone gets a signal. Cara's phone sends the card on to Ben", "2.2", db)
     y = f.y + 56
     people(f, y, "Ana")
     f.add(D.arrow(500, y + 180, 750, y + 90, GREY))
@@ -612,16 +639,7 @@ def ch03():
     band(f, [(MILK[0] + ", via Cara", ANA)], "The same card, the same id, whatever way it came. Ben's \"got it\" reached Cara, so it leaves her outbox.")
     o["04-three-tests-2-through-cara-2-cara-sends-it-on"] = f.svg()
 
-    f = Frame("Test 3: Ana's phone gets a signal again. Ben's \"got it\" never reached her, so her phone sends + milk Ana#1 a second time", 3, db)
-    f.y += 6
-    f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "An id Ben's phone had not seen yet."),
-                       ("+ milk Ana#1, from Ana", ANA, None, "ignored", GREY, "Ben's phone has seen Ana#1 already.")], card_w=300, res_w=130)
-    f.y += 6
-    s, h = D.phone(330, f.y, "Ben", ALL3, 240)
-    f.add(s + D.tick(590, f.y + 100))
-    f.y += h + 10
-    caption(f, "Still one milk. Ben says \"got it\" again, and now Ana gets it.", GRN, 22)
-    o["04-three-tests-3-twice"] = f.svg()
+    o["04-three-tests-3-twice"] = twice()
 
     f = Frame("Three phones, the same cards, the same list. This promise is called convergence", None, ["same-on-all"])
     h = D.phones_row(f, [(p, ALL3) for p in ("Ana", "Ben", "Cara")], f.y, 220, 70, holds_cards=[[MILK, EGGS]] * 3)

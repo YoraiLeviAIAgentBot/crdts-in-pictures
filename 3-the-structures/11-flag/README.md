@@ -13,7 +13,7 @@ Every structure chapter has the same 13 pages. Once you know the pattern, you ca
 - [01 The setup](01-the-setup.md): Three people share the "done" box on one to-do ("buy a gift"). Their phones go offline.
 - [02 All the options](02-all-the-options.md): Every way a team could solve it, drawn as a tree.
 - [05 The clash](05-the-clash.md): Two changes to the same item.
-- [06 Each rule, walked through](06-each-rule.md): Each tie rule, step by step, on every phone.
+- [06 Each rule, walked through](06-each-rule.md): Each clash rule, step by step, on every phone.
 - [07 Side by side](07-side-by-side.md): Rules that look alike, on the same edits.
 - [08 When to use each](08-when-to-use-each.md): One small scene per rule: where it fits.
 - [11 In real apps](11-in-real-apps.md): The same clash in apps you know.

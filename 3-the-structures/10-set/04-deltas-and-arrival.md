@@ -39,7 +39,7 @@ The first ideas send the whole list. Now each phone sends only **what the person
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's card goes to Ben. Ben's card goes to Ana. Both phones now show bread, milk and eggs.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Both phones hold the same two cards: "+ milk Ana#1" and "+ eggs Ben#1".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Both phones hold the same two cards: "+ milk Ana#1" and "+ eggs Ben#1". Ben's delete card of frame 1 comes later: pages [05](05-the-clash.md) and [10](10-deletes.md) follow it. Frames 3 to 6 follow only the two add cards.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it applies the change. Same cards, same list.
 

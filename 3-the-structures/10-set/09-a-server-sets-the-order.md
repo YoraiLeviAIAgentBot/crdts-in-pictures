@@ -11,7 +11,7 @@ Same as in every structure chapter: the server numbers the list edits, and every
 
 ![Title card: a server sets the order. One computer in the middle numbers every change. Every phone follows the numbers.](pictures/09-a-server-sets-the-order-0-title.svg)
 
-This is way 2b of the tree on page 02. There is no tie rule here. One computer in the middle, the **server**, puts the cards in a line. Every phone follows that line.
+This is way 2b of the tree on page 02. There is no clash rule here. One computer in the middle, the **server**, puts the cards in a line. Every phone follows that line.
 We take the same clash as on page 05: Ana adds milk again, Ben deletes milk, Cara adds jam.
 
 ### 1. Who has what <img src="../../assets/badges/server-order.svg" height="28" alt="A server sets the order">
@@ -45,7 +45,7 @@ We take the same clash as on page 05: Ana adds milk again, Ben deletes milk, Car
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the server runs a card, then it runs it on the list as the list is at that moment. It does not read the ids.
 
 What if Ana's card had come first? Then the add runs first and the delete runs last. Milk would end gone.
-The order of arrival decides, not a tie rule.
+The order of arrival decides, not a clash rule.
 
 ### 4. Every phone follows <img src="../../assets/badges/server-order.svg" height="28" alt="A server sets the order">
 
@@ -67,7 +67,7 @@ The order of arrival decides, not a tie rule.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a card has no number yet, then it does not count. A card gets its number only when the phone has a signal.
 
-A server keeps things simple: one line, one order, no tie rule. The price is the signal. Offline, an edit waits.
+A server keeps things simple: one line, one order, no clash rule. The price is the signal. Offline, an edit waits.
 When the numbers come in, a screen can jump. Ben deleted milk and saw it go. After card 2, milk is back on his screen.
 
 Next: Do deletes cause trouble here?

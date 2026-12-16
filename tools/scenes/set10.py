@@ -112,7 +112,7 @@ TREE = [
     (0, "server", "2  Ask the server", "One computer in the middle, the server, settles it:"),
     (1, "lock", "2a  A lock", "Ask the server first. Edit only after a yes."),
     (1, "server", "2b  A server sets the order", "The server numbers every change. Every phone follows."),
-    (0, "operation-card", "3  Operations", "Send only the change. If two operations clash, a tie rule decides:"),
+    (0, "operation-card", "3  Operations", "Send only the change. If two operations clash, a clash rule decides:"),
     (1, "add-wins", "Add wins", "A delete removes only what its writer saw."),
     (1, "remove-wins", "Remove wins", "A delete also removes adds made without knowing about it."),
     (1, "last-writer-wins", "Last writer wins", "For each item, the later change stays."),
@@ -122,7 +122,7 @@ TREE = [
 
 def p02():
     o = {"02-all-the-options-0-title": D.title_card("All the options", "Every way a team could solve it, as one tree.", ["all-the-options"])}
-    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations four tie rules", None, ["all-the-options"])
+    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations four clash rules", None, ["all-the-options"])
     f.y += 6
     f.add(T("How can three phones share an edit?", 24, f.y + 24, 24, INK, True))
     f.y += 44
@@ -188,7 +188,7 @@ def p02():
         ("merge-whole", merged, "1b. The whole lists are merged. Milk and eggs both stay."),
         ("lock", lock, "2a. No answer from the server, so no edit while offline."),
         ("server-order", server, "2b. The server numbers the changes. It needs a signal."),
-        ("deltas", deltas, "3. Only the changes travel. A tie rule settles a clash."),
+        ("deltas", deltas, "3. Only the changes travel. A clash rule settles a clash."),
     ])
 
     def tie(res):
@@ -206,7 +206,7 @@ def p02():
     def grows(x, y):
         return D.icon("trash", x, y, 50)[0] + D.cross(x + 4, y + 8, RED, 1.2) + T("no delete button", x + 64, y + 34, 22, RED, True)
 
-    tiles("02-all-the-options-3-tie-rules", "Under operations: the four tie rules, each with a tiny picture of its effect", [
+    tiles("02-all-the-options-3-clash-rules", "Under operations: the four clash rules, each with a tiny picture of its effect", [
         ("deltas--add-wins", tie(True), "Ana adds milk again, and Ben deletes milk. The milk stays."),
         ("deltas--remove-wins", tie(False), "Ana adds milk again, and Ben deletes milk. The milk goes."),
         ("deltas--last-writer-wins", lww, "Two changes on milk: the one with the later time stays."),
@@ -532,7 +532,7 @@ END_GONE = [("bread", N), ("eggs", N), ("jam", N), ("milk", G)]
 
 
 def p06():
-    o = {"06-each-rule-0-title": D.title_card("Each rule, walked through", "The same clash, settled by each tie rule, step by step.",
+    o = {"06-each-rule-0-title": D.title_card("Each rule, walked through", "The same clash, settled by each clash rule, step by step.",
                                              ["deltas--add-wins", "deltas--remove-wins", "deltas--last-writer-wins", "deltas--only-grows"])}
     for key, bid in (("add-wins", "deltas--add-wins"), ("remove-wins", "deltas--remove-wins"), ("last-writer-wins", "deltas--last-writer-wins")):
         o[f"06-each-rule-{key}-1-who-has-what"] = f_who(1, bid, "Offline, each phone has made one change: Ana added milk, Ben deleted milk, Cara added jam")

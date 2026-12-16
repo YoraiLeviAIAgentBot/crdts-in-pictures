@@ -265,7 +265,7 @@
  },
  {
   "id": "delete-card",
-  "meaning": "Delete card: an envelope that travels once",
+  "meaning": "Delete card: one envelope, sent until every phone says got it",
   "tile": "light",
   "new": true
  },

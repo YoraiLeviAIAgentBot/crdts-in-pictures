@@ -7,7 +7,7 @@ Status: written
 ![Title card: edge cases and recap. What can still go wrong on our list. Then say it back, and test yourself.](pictures/13-edge-cases-and-recap-0-title.svg)
 
 The rules hold in the normal case. Here are five cases at the edge, each on our shopping list. Then a recap, and three questions to test yourself.
-The cases come after the cleanup of page [10](10-deletes.md): the old grey rows are gone, and the list shows bread.
+Edge cases 1 to 4 come after the cleanup of page [10](10-deletes.md): the old grey rows are gone, and the list shows bread. Edge case 5 goes back to the butter of page [08](08-when-to-use-each.md).
 New cards go on counting, delete cards too: Ana#7 is tea. Ben#5 and Cara#3 are rice. Ben#6 is Ben's delete of rice, and Ben#7 is his rice again. Ben#8 is his delete of tea.
 
 ## Edge case 1: two people add the same thing <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
@@ -80,13 +80,13 @@ Butter stays on the list, and someone buys it a second time. Add wins and remove
 
 ## Say it back <img src="../../assets/badges/all-the-options.svg" height="28" alt="All the options">
 
-![Say it back: send only the change, a card with an id. Apply the cards the same way, in any order. Choose the tie rule on purpose: whose wish wins. Keep a grey row per delete, until all phones saw it.](pictures/13-edge-cases-and-recap-6-say-it-back.svg)
+![Say it back: send only the change, a card with an id. Apply the cards the same way, in any order. Choose the clash rule on purpose: whose wish wins. Keep a grey row per delete, until all phones saw it.](pictures/13-edge-cases-and-recap-6-say-it-back.svg)
 
 The set, in four lines:
 
 1. Send only the change: a card with an id.
 2. Apply the cards the same way, in any order.
-3. Choose the tie rule on purpose: whose wish wins.
+3. Choose the clash rule on purpose: whose wish wins.
 4. Keep a grey row per delete, until all phones saw it.
 
 ## Test yourself
@@ -97,7 +97,7 @@ Answer: Yes. Ben's delete card names only Ana#1, the milk he saw. Ana's new card
 
 **Question 2.** Why does a phone keep a grey row after a delete?
 
-Answer: So that a late copy of the deleted card is ignored. Without the grey row, the item comes back. See page [10](10-deletes.md).
+Answer: So that a late copy of the deleted card is ignored, and a delete that comes before its add still counts (edge case 3). The highest number seen from each writer is not enough: cards can arrive out of order, so that number cannot show gaps. A merge of whole lists needs the record too (page [07](07-side-by-side.md), way 1b, frame 2). Without the grey row, the item comes back. See page [10](10-deletes.md).
 
 **Question 3.** The app uses last writer wins. One phone's clock runs fast. What can go wrong?
 

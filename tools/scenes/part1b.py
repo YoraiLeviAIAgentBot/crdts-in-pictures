@@ -126,6 +126,26 @@ def end_row(f, rows3):
 
 
 # ---------------------------------------------------------------- chapter 04
+def counter_tie(step=None):
+    """04.04 frame 6. step: the 15-minute path, with its step number in the circle and no pointers to other pages."""
+    f = Frame("Case 2: Ana was offline and never saw Ben's delete card. Her card also gets 2. A tie", step or 6, ["deltas--last-writer-wins"])
+    f.y += 6
+    f.add(D.icon("ana", 24, f.y, 36)[0] + T("Ana's phone has seen only count 1. 1 + 1 = 2", 72, f.y + 25, 21, ANA, True))
+    f.y += 56
+    f.add(count_chip(72, f.y, A2, ANA, 2)[0])
+    f.y += 40
+    f.add(T("=", 150, f.y + 34, 44, AMB_TXT, True, "middle"))
+    f.y += 50
+    f.add(D.icon("ben", 24, f.y, 36)[0] + T("Ben's phone had also seen only count 1. 1 + 1 = 2" if step else "Ben's phone gave its card count 2, in frame 2", 72, f.y + 25, 21, BEN, True))
+    f.y += 50
+    f.add(count_chip(72, f.y, DEL, BEN, 2)[0])
+    f.y += 56
+    caption(f, "Neither phone saw the other card. The counter cannot say which came first.", AMB_TXT, 22, anchor="left")
+    band(f, [("count 2 = count 2", AMB_TXT)], "Two edits made offline, each without seeing the other, can get the same count."
+         + ("" if step else " Page 05 walks this tie to the end."))
+    return f.svg()
+
+
 def ch04():
     cb, lb, tb = ["the-clash"], ["deltas--last-writer-wins"], ["tie-break"]
     o = {"README-0-title": D.title_card("Chapter 04: The clock", "Two cards about the same milk. Which one counts?", ["the-clash", "deltas--last-writer-wins", "tie-break"]),
@@ -301,21 +321,7 @@ def ch04():
     verdict(f, "same list on every phone, and the right edit won", True)
     o["04-other-clocks-5-case1-the-end"] = f.svg()
 
-    f = Frame("Case 2: Ana was offline and never saw Ben's delete card. Her card also gets 2. A tie", 6, lb)
-    f.y += 6
-    f.add(D.icon("ana", 24, f.y, 36)[0] + T("Ana's phone has seen only count 1. 1 + 1 = 2", 72, f.y + 25, 21, ANA, True))
-    f.y += 56
-    f.add(count_chip(72, f.y, A2, ANA, 2)[0])
-    f.y += 40
-    f.add(T("=", 150, f.y + 34, 44, AMB_TXT, True, "middle"))
-    f.y += 50
-    f.add(D.icon("ben", 24, f.y, 36)[0] + T("Ben's phone gave its card count 2, in frame 2", 72, f.y + 25, 21, BEN, True))
-    f.y += 50
-    f.add(count_chip(72, f.y, DEL, BEN, 2)[0])
-    f.y += 56
-    caption(f, "Neither phone saw the other card. The counter cannot say which came first.", AMB_TXT, 22, anchor="left")
-    band(f, [("count 2 = count 2", AMB_TXT)], "Two edits made offline, each without seeing the other, can get the same count. Page 05 walks this tie to the end.")
-    o["04-other-clocks-6-case2-a-tie"] = f.svg()
+    o["04-other-clocks-6-case2-a-tie"] = counter_tie()
 
     # ---- 05 a tie (the case 2 tie of page 04)
     f = Frame("Page 04, case 2: Ana's card and Ben's card both have count 2. Neither is later", 1, tb)
@@ -371,6 +377,43 @@ def thought(x, y, w, h, col, text):
     s += f'<circle cx="{x+40}" cy="{y+h+12}" r="8" fill="#fff" stroke="{col}" stroke-width="3"/>'
     s += f'<circle cx="{x+28}" cy="{y+h+30}" r="5" fill="#fff" stroke="{col}" stroke-width="3"/>'
     return s + D.lines(text, x + w / 2, y + 8, 21, w - 28, col, True, 26, "middle")[0]
+
+
+def three_rules(path=False):
+    """05.03 frame 1. path=True: the 15-minute path, which has no page 01 and calls the has-seen list a version vector."""
+    f = Frame("The same three cards, settled by three rules. What each rule does with the two milk cards, and the end", None, [])
+    f.add(T("Every phone holds the three cards of step 6." if path else "Every phone holds the same three cards as on page 01.", 24, f.y + 24, 20, GREY, True))
+    f.y += 44
+    rules = (("deltas--add-wins", "The delete card removes only what it names.",
+              [("milk Ana#1", "removed", RED), ("milk Ana#2", "kept", GRN)], True),
+             ("deltas--remove-wins", ("A delete also removes every add whose version vector (has seen) does not include it." if path else
+                                     "A delete also removes every add whose has-seen list does not include it.") + " Ana#2 has seen Ben#1, not Ben#2.",
+              [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False),
+             ("deltas--last-writer-wins", "For milk, the later card decides: 7:00.",
+              [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False))
+    ph = D.phone_h(4)
+    for bid, line, dec, keep in rules:
+        f.add(D.panel(16, f.y, f.w - 32, ph + 66, D.LIGHT, "#fff", sw=2))
+        f.add(D.badge(bid, 30, f.y + 12, 20)[0])
+        ls, lh = D.lines(line, 30, f.y + 60, 21, 560, INK, True, 26)
+        f.add(ls)
+        yy = f.y + max(110, 60 + lh + 8)
+        for t, res, rc in dec:
+            if bid == "deltas--remove-wins" and t == "milk Ana#2":
+                cs, cw, ch = D.seen_card(30, yy, "+ " + t, "Ana#2, Ben#1", ANA)
+                f.add(cs + D.arrow(cw + 42, yy + 29, cw + 74, yy + 29, GREY, 3) + D.chip(cw + 86, yy + 12, res, rc, 20, 130)[0])
+                yy += ch + 12
+                continue
+            f.add(D.chip(30, yy, "+ " + t, ANA, 20, 170)[0] + D.arrow(212, yy + 17, 244, yy + 17, GREY, 3) + D.chip(256, yy, res, rc, 20, 130)[0])
+            yy += 46
+        f.add(T("jam kept", 30, yy + 26, 20, CARA, True))
+        rows = [("bread", N), ("eggs", N), ("jam", N), ("milk", H if keep else G)]
+        px, py = f.w - 32 - 240, f.y + 54
+        s, _ = D.phone(px, py, "Every", rows, 240, GREY, title="Every phone")
+        f.add(s + f'<rect x="{px+6}" y="{py+50+3*D.ROW_H-5}" width="228" height="{D.ROW_H+2}" rx="10" fill="none" stroke="{AMB}" stroke-width="4"/>')
+        f.y += ph + 80
+    caption(f, "The amber box marks the only row that differs: milk.", AMB_TXT, 21)
+    return f.svg()
 
 
 def ch05():
@@ -450,38 +493,7 @@ def ch05():
     o["02-what-each-meant-1-the-wishes"] = f.svg()
 
     # ---- 03 a rule is a choice
-    f = Frame("The same three cards, settled by three rules. What each rule does with the two milk cards, and the end", None, [])
-    f.add(T("Every phone holds the same three cards as on page 01.", 24, f.y + 24, 20, GREY, True))
-    f.y += 44
-    rules = (("deltas--add-wins", "The delete card removes only what it names.",
-              [("milk Ana#1", "removed", RED), ("milk Ana#2", "kept", GRN)], True),
-             ("deltas--remove-wins", "A delete also removes every add whose has-seen list does not include it. Ana#2 has seen Ben#1, not Ben#2.",
-              [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False),
-             ("deltas--last-writer-wins", "For milk, the later card decides: 7:00.",
-              [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False))
-    ph = D.phone_h(4)
-    for bid, line, dec, keep in rules:
-        f.add(D.panel(16, f.y, f.w - 32, ph + 66, D.LIGHT, "#fff", sw=2))
-        f.add(D.badge(bid, 30, f.y + 12, 20)[0])
-        ls, lh = D.lines(line, 30, f.y + 60, 21, 560, INK, True, 26)
-        f.add(ls)
-        yy = f.y + max(110, 60 + lh + 8)
-        for t, res, rc in dec:
-            if bid == "deltas--remove-wins" and t == "milk Ana#2":
-                cs, cw, ch = D.seen_card(30, yy, "+ " + t, "Ana#2, Ben#1", ANA)
-                f.add(cs + D.arrow(cw + 42, yy + 29, cw + 74, yy + 29, GREY, 3) + D.chip(cw + 86, yy + 12, res, rc, 20, 130)[0])
-                yy += ch + 12
-                continue
-            f.add(D.chip(30, yy, "+ " + t, ANA, 20, 170)[0] + D.arrow(212, yy + 17, 244, yy + 17, GREY, 3) + D.chip(256, yy, res, rc, 20, 130)[0])
-            yy += 46
-        f.add(T("jam kept", 30, yy + 26, 20, CARA, True))
-        rows = [("bread", N), ("eggs", N), ("jam", N), ("milk", H if keep else G)]
-        px, py = f.w - 32 - 240, f.y + 54
-        s, _ = D.phone(px, py, "Every", rows, 240, GREY, title="Every phone")
-        f.add(s + f'<rect x="{px+6}" y="{py+50+3*D.ROW_H-5}" width="228" height="{D.ROW_H+2}" rx="10" fill="none" stroke="{AMB}" stroke-width="4"/>')
-        f.y += ph + 80
-    caption(f, "The amber box marks the only row that differs: milk.", AMB_TXT, 21)
-    o["03-a-rule-is-a-choice-1-three-rules"] = f.svg()
+    o["03-a-rule-is-a-choice-1-three-rules"] = three_rules()
 
     f = Frame("The three endings side by side. Add wins keeps Ana's milk. The other two rules lose it", None, [])
     pw, gap = 240, 45

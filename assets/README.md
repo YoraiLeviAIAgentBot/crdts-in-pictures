@@ -52,7 +52,7 @@ Every icon of the book is one file in [icons/](icons/). Change one file, run the
 | <img src="icons/tree.svg" height="40" alt="Tree"> | `tree` | **Tree**: each thing sits inside one parent | from the lecture | [icon-legend.svg](pictures/icon-legend.svg) |
 | <img src="icons/graph.svg" height="40" alt="Graph"> | `graph` | **Graph**: things and the links between them | from the lecture | [icon-legend.svg](pictures/icon-legend.svg) |
 | <img src="icons/tombstone.svg" height="40" alt="Hidden row"> | `tombstone` | **Hidden row**: a deleted item, kept hidden (grey row) | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [hidden-row.svg](badges/hidden-row.svg) |
-| <img src="icons/delete-card.svg" height="40" alt="Delete card"> | `delete-card` | **Delete card**: an envelope that travels once | new for the book | [icon-legend.svg](pictures/icon-legend.svg) |
+| <img src="icons/delete-card.svg" height="40" alt="Delete card"> | `delete-card` | **Delete card**: one envelope, sent until every phone says got it | new for the book | [icon-legend.svg](pictures/icon-legend.svg) |
 | <img src="icons/operation-card.svg" height="40" alt="Operation"> | `operation-card` | **Operation**: one change, drawn as a small card | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [deltas.svg](badges/deltas.svg) |
 | <img src="icons/phone.svg" height="40" alt="A phone"> | `phone` | **A phone**: each one keeps its own copy | new for the book | [icon-legend.svg](pictures/icon-legend.svg) |
 | <img src="icons/clash.svg" height="40" alt="A clash"> | `clash` | **A clash**: two changes to one item, made without seeing each other | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [the-clash.svg](badges/the-clash.svg) |

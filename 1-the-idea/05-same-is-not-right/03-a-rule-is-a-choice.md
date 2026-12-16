@@ -43,7 +43,7 @@ Each rule has a name in papers and libraries:
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a team picks a rule, then it picks which wish wins when two cards clash.
 
-A tie rule is what papers call a **conflict resolution rule**. They say a set has "add-wins semantics" when its rule is add wins.
+A clash rule is what papers call a **conflict resolution rule**. It is not the tie-break of [04.05](../04-the-clock/05-a-tie.md): a tie-break only orders two cards with the same count. They say a set has "add-wins semantics" when its rule is add wins.
 
 The phones will agree whatever the rule. That part is solved. Which ending is right is not a question for the phones. It is a choice the team makes, on purpose, before anyone types.
 

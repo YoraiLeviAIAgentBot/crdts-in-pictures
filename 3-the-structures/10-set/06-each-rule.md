@@ -4,9 +4,9 @@
 
 Status: written
 
-![Title card: each rule, walked through. The same clash, settled by each tie rule, step by step.](pictures/06-each-rule-0-title.svg)
+![Title card: each rule, walked through. The same clash, settled by each clash rule, step by step.](pictures/06-each-rule-0-title.svg)
 
-Each section takes the clash of page 05 and settles it with one tie rule.
+Each section takes the clash of page 05 and settles it with one clash rule.
 Frames 1 and 2 are the same for every rule. The rule changes frames 3 and 4.
 
 ## Rule 1: add wins <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
