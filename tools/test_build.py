@@ -173,6 +173,14 @@ class OtherChecks(unittest.TestCase):
         self.page("README.md", "# Ch\n\nAbout 2 minutes at speaking speed.\n")
         self.assertEqual(reading_time.problems(self.root), [])
 
+    def test_reading_time_leaves_out_check_yourself(self):
+        from checks import reading_time
+        words = " ".join(["word"] * 150)
+        self.page("01-a.md", words + "\n\n## Check yourself\n\n" + words + "\n\nNext: more?\n")  # 1 minute, not 2
+        self.assertAlmostEqual(reading_time.minutes(os.path.join(self.root, "ch", "01-a.md")), 1.0 + 2 / 150)
+        self.page("01-a.md", words + "\n\n## Check yourself\n\n" + words + "\n\n## After\n\n" + words + "\n")
+        self.assertAlmostEqual(reading_time.minutes(os.path.join(self.root, "ch", "01-a.md")), 2.0 + 1 / 150)
+
 
 class RealBook(unittest.TestCase):
     def test_real_book_is_up_to_date(self):

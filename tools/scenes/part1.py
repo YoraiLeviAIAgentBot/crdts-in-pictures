@@ -471,7 +471,8 @@ def ch02():
 
 # ---------------------------------------------------------------- chapter 03
 def twice(step=None):
-    """03.04 test 3. step: the 15-minute path draws it with its step number in the circle."""
+    """03.04 test 3. step: the 15-minute path draws it with its step number in the circle,
+    and ends with Ana#1 still in Ana's outbox, so that its step 9 can send it again, late (as 10.10 tells it)."""
     f = Frame("Test 3: Ana's phone gets a signal again. Ben's \"got it\" never reached her, so her phone sends + milk Ana#1 a second time", step or 3, ["deltas"])
     f.y += 6
     f.y = D.decide(f, [("+ milk Ana#1, via Cara", ANA, None, "applied", GRN, "An id Ben's phone had not seen yet."),
@@ -480,7 +481,8 @@ def twice(step=None):
     s, h = D.phone(330, f.y, "Ben", ALL3, 240)
     f.add(s + D.tick(590, f.y + 100))
     f.y += h + 10
-    caption(f, "Still one milk. Ben says \"got it\" again, and now Ana gets it.", GRN, 22)
+    caption(f, "Still one milk. Ben says \"got it\" again, but Ana's signal drops first. Ana#1 stays in her outbox." if step
+            else "Still one milk. Ben says \"got it\" again, and now Ana gets it.", GRN, 22)
     return f.svg()
 
 

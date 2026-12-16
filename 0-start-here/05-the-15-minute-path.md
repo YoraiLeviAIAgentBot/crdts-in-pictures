@@ -7,7 +7,7 @@ Status: written
 This page tells the whole idea of the book in nine steps, with one story: Ana, Ben and Cara share one shopping list.
 Each step is one problem, one picture, and the official words that the problem brings. A link goes to the page that walks the step frame by frame.
 
-Reading time: about 15 minutes, at the speed of speech (150 words a minute, 10 seconds a picture). We counted the words on this page and in its pictures.
+Reading time: about 15 minutes, at the speed of speech (150 words a minute, 10 seconds a picture). We counted the nine steps and their pictures, not the questions at the end.
 
 ## 1. What goes wrong: the copies drift apart <img src="../assets/badges/the-setup.svg" height="28" alt="The setup">
 
@@ -31,6 +31,7 @@ Way 2: a **server**, one computer in the middle, settles the edits. With a lock 
 Way 3: each phone sends only its change, as a small card.
 
 Way 1b is **state-based**: the whole list is the **state**, and the merge is a **join**.
+A join keeps every item of both lists, in any order, and merging twice changes nothing.
 Each card of way 3 is an **operation**. The rest of this page follows way 3.
 A plain merge has one gap: a deleted item comes back. The fix is a grey row for each delete, kept inside the lists: [10.07 Side by side](../3-the-structures/10-set/07-side-by-side.md), way 1b, frame 2.
 
@@ -50,12 +51,13 @@ Walk it frame by frame: [03.02 The id on every card](../1-the-idea/03-deltas-and
 
 ## 4. Every card arrives, and counts once <img src="../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
-![Ana never heard Ben's got it, so her outbox sends the card again. Ben's phone has seen Ana#1 already, so it ignores the copy.](pictures/05-the-15-minute-path-4-the-same-card-twice.svg)
+![Ana never heard Ben's got it, so her outbox sends the card again. Ben's phone has seen Ana#1 already, so it ignores the copy. Ben says got it again, but Ana's signal drops first. So Ana#1 stays in her outbox.](pictures/05-the-15-minute-path-4-the-same-card-twice.svg)
 
 Ana's card reached Ben through Cara. Ana never heard Ben's "got it", so her outbox sends the card again. Ben's phone has seen Ana#1 already, so it ignores the copy.
+Ben says "got it" again, but Ana's signal drops first. So Ana#1 stays in her outbox.
 If a card comes twice, then the phone applies it once.
 
-A "got it" is an **acknowledgement** (**ack**). The outbox sends a card until every phone says "got it": this is **reliable broadcast**.
+A "got it" is an **acknowledgement** (**ack**). The outbox sends a card until every phone says "got it". So every card reaches every phone in the end: this promise is **reliable broadcast**.
 So a card can arrive more than once: **at-least-once delivery**.
 Twice is the same as once, because of the id: the apply is **idempotent**. A card applied twice can do harm: a counter would count it twice.
 The order does not matter either: milk then eggs gives the same list as eggs then milk. That is **commutative**.
@@ -70,7 +72,7 @@ All three phones hold the same two cards. All three show bread, milk and eggs.
 If phones hold the same cards, then they show the same list.
 
 This promise is **convergence**. Data built to keep it is a **CRDT** (Conflict-free Replicated Data Type).
-Way 3 is an **operation-based CRDT**. Way 1b is a **state-based CRDT**. A plain merge is enough for a list that only grows. With deletes, the lists need grey rows too (step 2).
+Way 3 is an **operation-based CRDT**. Way 1b is a **state-based CRDT**. With deletes, a plain merge needs grey rows too (step 2).
 
 Walk it frame by frame: [03.05 The promise has a name](../1-the-idea/03-deltas-and-ids/05-the-promise-has-a-name.md).
 
@@ -95,16 +97,18 @@ Clock 2 is a counter: each card gets one more than the highest count its phone h
 Clock 3 is a list: for each writer, the highest number the phone has seen. This is a **version vector**. Ana's card carries {Ana: 2, Ben: 1}. Ben's card carries {Ana: 1, Ben: 2}.
 If each list is higher in one place, then neither writer saw the other card: the cards are concurrent.
 
+If two counts are equal, then the lower id wins: names first, then numbers. This **tie-break** picks Ana#2 by name, not by time.
+
 Walk it frame by frame: [04.02 A time stamp](../1-the-idea/04-the-clock/02-time-stamps.md), [04.03 Wrong clocks](../1-the-idea/04-the-clock/03-wrong-clocks.md), [04.04 Other clocks](../1-the-idea/04-the-clock/04-other-clocks.md).
 
 ## 8. A rule is a choice <img src="../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins"> <img src="../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> <img src="../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
-![Add wins: the delete removes only what it names, Ana#1. Ana#2 stays, so milk stays. Remove wins: the delete also removes every add whose version vector does not include the delete. Milk goes. Last writer wins: 7:00 is later than 6:00. Milk goes.](pictures/05-the-15-minute-path-8-a-rule-is-a-choice.svg)
+![Add wins: the delete removes only what it names, Ana#1. Ana#2 stays, so milk stays. Remove wins: the delete also removes every milk add whose has-seen list does not include the delete. Milk goes. Jam stays. Last writer wins: 7:00 is later than 6:00. Milk goes.](pictures/05-the-15-minute-path-8-a-rule-is-a-choice.svg)
 
 Every phone holds the three cards of step 6. Each row of the picture is one rule.
 Ana's new card carries "has seen: Ana#2, Ben#1". That is its version vector of step 7, written as {Ana: 2, Ben: 1}.
 Add wins: the delete removes only what it names, Ana#1. Ana#2 stays, so milk stays.
-Remove wins: the delete also removes every add whose version vector does not include the delete. Milk goes.
+Remove wins: the delete also removes every milk add whose has-seen list does not include the delete. Milk goes. Jam stays.
 Last writer wins: 7:00 is later than 6:00. Milk goes.
 If every phone uses the same rule, then every phone ends on the same list. The team picks which wish wins.
 
@@ -116,7 +120,7 @@ Walk it frame by frame: [05.03 A rule is a choice](../1-the-idea/05-same-is-not-
 
 ![With a grey row milk Ana#1, Ben's phone knows that card was deleted. Without it, milk comes back.](pictures/05-the-15-minute-path-9-a-delete-leaves-a-mark.svg)
 
-Ben deleted milk Ana#1. Then a late copy of "+ milk Ana#1" comes from Ana's outbox.
+Ben deleted milk Ana#1 (step 6). The card is still in Ana's outbox (step 4). Her signal comes back, and it sends the card again, late.
 With a grey row "milk Ana#1", Ben's phone knows that card was deleted. Without it, milk comes back.
 If a late card is one that was deleted, then the grey row makes the phone ignore it.
 
@@ -131,6 +135,30 @@ Walk it frame by frame: [10.10 Deletes and hidden rows](../3-the-structures/10-s
 
 You know the main words of the field, in the order the problems bring them. Page [04 The words](04-the-words.md) lists them all.
 The book walks each step slowly. Read on with Part 1, or go to [chapter 10 Set](../3-the-structures/10-set/README.md) for the shopping list alone.
+
+## Check yourself
+
+These questions are not part of the 15 minutes. Answer each one, then read the answer.
+
+**Question 1.** Why does each card carry an id like Ana#1?
+
+Answer: So that every phone can tell the cards apart. A copy of a card has the same id, so the phone applies it once (step 4).
+
+**Question 2.** Ana's card comes twice. Why does that do no harm?
+
+Answer: The phone has seen that id already, so it ignores the copy. The apply is idempotent (step 4).
+
+**Question 3.** Why not let the card with the later time of day win?
+
+Answer: Phone clocks can be wrong. If a clock runs fast, then the wrong card wins (step 7).
+
+**Question 4.** Ana's card and Ben's delete both have count 2. Which one wins?
+
+Answer: Ana's card. The tie-break compares the ids: names first, then numbers. Ana#2 comes before Ben#2, so milk stays (step 7).
+
+**Question 5.** Why does a phone keep a grey row after a delete?
+
+Answer: A late copy of the deleted card can still come. The grey row makes the phone ignore it. Without it, milk comes back (step 9).
 
 Next: So what goes wrong when people share a list?
 

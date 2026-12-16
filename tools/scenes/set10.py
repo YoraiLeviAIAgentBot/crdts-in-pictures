@@ -116,13 +116,13 @@ TREE = [
     (1, "add-wins", "Add wins", "A delete removes only what its writer saw."),
     (1, "remove-wins", "Remove wins", "A delete also removes adds made without knowing about it."),
     (1, "last-writer-wins", "Last writer wins", "For each item, the later change stays."),
-    (1, "only-grows", "Only grows", "Nobody can delete. The list only gets longer."),
+    (1, "only-grows", "Or a set that only grows: no clash", "Nobody can delete, so no clash rule is needed."),
 ]
 
 
 def p02():
     o = {"02-all-the-options-0-title": D.title_card("All the options", "Every way a team could solve it, as one tree.", ["all-the-options"])}
-    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations four clash rules", None, ["all-the-options"])
+    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations three clash rules and a set with no clash", None, ["all-the-options"])
     f.y += 6
     f.add(T("How can three phones share an edit?", 24, f.y + 24, 24, INK, True))
     f.y += 44
@@ -206,11 +206,11 @@ def p02():
     def grows(x, y):
         return D.icon("trash", x, y, 50)[0] + D.cross(x + 4, y + 8, RED, 1.2) + T("no delete button", x + 64, y + 34, 22, RED, True)
 
-    tiles("02-all-the-options-3-clash-rules", "Under operations: the four clash rules, each with a tiny picture of its effect", [
+    tiles("02-all-the-options-3-clash-rules", "Under operations: the three clash rules, each with a tiny picture of its effect, and a set with no clash", [
         ("deltas--add-wins", tie(True), "Ana adds milk again, and Ben deletes milk. The milk stays."),
         ("deltas--remove-wins", tie(False), "Ana adds milk again, and Ben deletes milk. The milk goes."),
         ("deltas--last-writer-wins", lww, "Two changes on milk: the one with the later time stays."),
-        ("deltas--only-grows", grows, "Nobody can delete. Everything ever added stays."),
+        ("deltas--only-grows", grows, "No clash rule: nobody can delete, so nothing clashes. Everything added stays."),
     ])
     return o
 

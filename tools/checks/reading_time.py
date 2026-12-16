@@ -5,6 +5,7 @@ How a page is measured, at the speed of speech:
 - plus the words inside the <text> of each content picture (icons and badges are left out),
 - plus the alt text of a picture, if the page body does not already hold the same words.
 Minutes = words / 150 + pictures * 10 s. A page that says "This page is coming." counts 0.
+A section headed "## Check yourself" is extra, and the page says so: it is left out, up to the next "## " heading or "Next:" line.
 
 Where a time is stated:
 - A chapter or part README: "About N minutes at speaking speed" = all pages in its folder.
@@ -22,6 +23,7 @@ PIC_MD = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)[^)]*\)")
 IMG = re.compile(r"<img\b[^>]*>", re.I)
 SRC, ALT = re.compile(r'src\s*=\s*"([^"]*)"', re.I), re.compile(r'alt\s*=\s*"([^"]*)"', re.I)
 SMALL = ("/assets/icons/", "/assets/badges/")
+EXTRA = "## Check yourself"
 STATED = re.compile(r"(\d+) minutes at speaking speed")
 PATH_PAGES = ("README.md", os.path.join("0-start-here", "01-how-to-read.md"))
 SET = os.path.join("3-the-structures", "10-set")
@@ -57,9 +59,20 @@ def _body(md):
     return re.sub(r"https?://\S+", " ", t)
 
 
+def _drop_extra(md):
+    """Leave out each "## Check yourself" section: the reader may skip it, so it is not in the stated time."""
+    out, skip = [], False
+    for ln in md.splitlines():
+        if ln.startswith("## ") or ln.startswith("Next:"):
+            skip = ln.startswith(EXTRA)
+        if not skip:
+            out.append(ln)
+    return "\n".join(out)
+
+
 def minutes(path):
     """Minutes to read one page at speech speed."""
-    md = _read(path)
+    md = _drop_extra(_read(path))
     if re.search(r"^This page is coming\.\s*$", md, re.M):
         return 0.0
     body = _body(md)

@@ -386,8 +386,8 @@ def three_rules(path=False):
     f.y += 44
     rules = (("deltas--add-wins", "The delete card removes only what it names.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "kept", GRN)], True),
-             ("deltas--remove-wins", ("A delete also removes every add whose version vector (has seen) does not include it." if path else
-                                     "A delete also removes every add whose has-seen list does not include it.") + " Ana#2 has seen Ben#1, not Ben#2.",
+             ("deltas--remove-wins", ("A delete also removes every milk add whose version vector (has seen) does not include it." if path else
+                                     "A delete also removes every milk add whose has-seen list does not include it.") + " Ana#2 has seen Ben#1, not Ben#2.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False),
              ("deltas--last-writer-wins", "For milk, the later card decides: 7:00.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False))
