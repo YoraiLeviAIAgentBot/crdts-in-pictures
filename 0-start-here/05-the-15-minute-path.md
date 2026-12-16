@@ -13,7 +13,7 @@ Reading time: about 15 minutes, at the speed of speech (150 words a minute, 10 s
 
 ![Now no two phones match: Ana's shows bread and milk, Ben's shows bread and eggs, Cara's shows only bread.](pictures/05-the-15-minute-path-1-the-copies-drift-apart.svg)
 
-Ana is on a plane and adds milk. Ben is in a tunnel and adds eggs. Now no two phones match: Ana's shows bread and milk, Ben's shows bread and eggs, Cara's shows only bread.
+Ana is on a plane and adds milk. Ben is in a tunnel and adds eggs. Each edit waits in its phone's **outbox**, the cards the phone still has to send. Now no two phones match: Ana's shows bread and milk, Ben's shows bread and eggs, Cara's shows only bread.
 If phones edit while they are offline, then their lists drift apart.
 
 Each phone keeps its own copy of the list. One copy on one device is a **replica**.
@@ -97,7 +97,7 @@ Clock 2 is a counter: each card gets one more than the highest count its phone h
 Clock 3 is a list: for each writer, the highest number the phone has seen. This is a **version vector**. Ana's card carries {Ana: 2, Ben: 1}. Ben's card carries {Ana: 1, Ben: 2}.
 If each list is higher in one place, then neither writer saw the other card: the cards are concurrent.
 
-If two counts are equal, then the lower id wins: names first, then numbers. This **tie-break** picks Ana#2 by name, not by time.
+If two counts are equal, then the lower id comes first: names first, then numbers. This **tie-break** puts Ana#2 first, by name, not by time. It only gives every phone the same order. What that order means for milk is the team's rule, in step 8.
 
 Walk it frame by frame: [04.02 A time stamp](../1-the-idea/04-the-clock/02-time-stamps.md), [04.03 Wrong clocks](../1-the-idea/04-the-clock/03-wrong-clocks.md), [04.04 Other clocks](../1-the-idea/04-the-clock/04-other-clocks.md).
 
@@ -121,6 +121,7 @@ Walk it frame by frame: [05.03 A rule is a choice](../1-the-idea/05-same-is-not-
 ![With a grey row milk Ana#1, Ben's phone knows that card was deleted. Without it, milk comes back.](pictures/05-the-15-minute-path-9-a-delete-leaves-a-mark.svg)
 
 Ben deleted milk Ana#1 (step 6). The card is still in Ana's outbox (step 4). Her signal comes back, and it sends the card again, late.
+In step 4 Ben's phone knew Ana#1 because the card was on its list. The delete took the card off the list. So something else must remember the id.
 With a grey row "milk Ana#1", Ben's phone knows that card was deleted. Without it, milk comes back.
 If a late card is one that was deleted, then the grey row makes the phone ignore it.
 
@@ -152,9 +153,9 @@ Answer: The phone has seen that id already, so it ignores the copy. The apply is
 
 Answer: Phone clocks can be wrong. If a clock runs fast, then the wrong card wins (step 7).
 
-**Question 4.** Ana's card and Ben's delete both have count 2. Which one wins?
+**Question 4.** Ana's card and Ben's delete both have count 2. Which one does the tie-break put first?
 
-Answer: Ana's card. The tie-break compares the ids: names first, then numbers. Ana#2 comes before Ben#2, so milk stays (step 7).
+Answer: Ana's card. The tie-break compares the ids: names first, then numbers. Ana#2 comes before Ben#2 (step 7). Whether milk stays is then the team's rule (step 8).
 
 **Question 5.** Why does a phone keep a grey row after a delete?
 
