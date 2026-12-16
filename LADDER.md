@@ -154,7 +154,7 @@ Reference layer (9 pages):
   - [10.12 The market](3-the-structures/10-set/12-the-market.md): 5.3 min
   - [10.13 Edge cases and recap](3-the-structures/10-set/13-edge-cases-and-recap.md): 13.6 min
 
-**Reference: 96.5 min.**
+**Reference: 96.5 min**, plus the old four must-read pages (38.6 min) = 135.1 min.
 
 All 13 pages today: 135.1 min. The cut keeps 29 percent as must-read.
 
