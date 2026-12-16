@@ -6,7 +6,7 @@ Status: written
 
 ## Seen it? Skip <img src="../../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">
 
-Same as in every structure chapter: every add or delete is a delta. Every card has its own id: its writer's name and number. A delete card also names the ids it removes. In any order, through Cara, or twice, the phones end the same.
+Same as in every structure chapter: every add or delete is a delta. Every card has its own id: its writer's name and number. A delete card also names the ids it removes. A card waits in the outbox until every other phone said "got it". In any order, through Cara, or twice, the phones end the same.
 [Skip to 05 The clash](05-the-clash.md)
 
 ![Title card: deltas. A delta is a small card. It says only what one person did.](pictures/04-deltas-and-arrival-0-title.svg)
@@ -45,6 +45,13 @@ The first ideas send the whole list. Now each phone sends only **what the person
 
 Nothing is lost. Both of our wishes hold: the same list, and every change stays.
 
+🔖 **The outbox and "got it".** Each phone keeps its cards in an outbox. It keeps its own cards there, and the cards it got.
+If a phone gets a card, then it says "got it" to every phone it can reach.
+If a phone has not said "got it" for a card yet, then the outbox sends the card to that phone.
+If all the other phones have said "got it" for a card, then the card leaves the outbox.
+If a phone has no signal, then it cannot send, and nothing reaches it. Its cards wait in the outbox.
+The id tells a phone which card a "got it" is for. The tests below use these rules.
+
 
 ![Title card: arrival. Three tests: another order, another way, twice.](pictures/04-deltas-and-arrival-0-title-arrival.svg)
 
@@ -62,21 +69,21 @@ Cards travel in odd ways. Do the phones still agree? Three tests.
 
 ### 5. Test 2: through Cara <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
-![Ana's card goes to Cara first. Cara passes it on to Ben. Ben shows bread, milk and eggs.](pictures/04-deltas-and-arrival-5-through-cara.svg)
+![Step 1: Ben has no signal. Ana's card reaches only Cara. Step 2: Ana loses her signal, and Ben gets one. Cara passes the card on to Ben. Ben shows bread, milk and eggs. Ben's "got it" reaches Cara, but not Ana.](pictures/04-deltas-and-arrival-5-through-cara.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's card goes to Cara first. Cara passes it on to Ben. Ben shows bread, milk and eggs.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Step 1: Ben is in a tunnel, with no signal. Ana's card reaches only Cara. Step 2: Ana loses her signal, and Ben gets one. Cara passes the card on to Ben. Ben shows bread, milk and eggs.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben holds "+ milk Ana#1". It is the same card, whatever way it came.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben holds "+ milk Ana#1". It is the same card, whatever way it came. Ben's phone says "got it". Cara gets it, so the card leaves Cara's outbox. Ana has no signal, so she does not get it. The card stays in Ana's outbox.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a card comes by another way, then the phone shows the same list.
 
 ### 6. Test 3: the same card twice <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
-![The card "+ milk Ana#1" reaches Ben twice. Ben's list still shows one milk.](pictures/04-deltas-and-arrival-6-twice.svg)
+![Ana's signal comes back. Her outbox still holds + milk Ana#1, so it sends the card to Ben a second time. Ben's list still shows one milk. His "got it" reaches Ana now, and the card leaves her outbox.](pictures/04-deltas-and-arrival-6-twice.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The card "+ milk Ana#1" reaches Ben twice. Ben's list still shows one milk.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's signal comes back. She never got Ben's "got it" in test 2, so "+ milk Ana#1" is still in her outbox. It goes to Ben a second time. Ben's list still shows one milk.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's phone already holds Ana#1. It sees the same id and ignores the second copy.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The first copy came through Cara. The second copy has the same id, Ana#1. Ben's phone has seen it already, so it ignores the copy. It says "got it" again. This time Ana's phone gets it, and the card leaves her outbox.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a card comes twice, then the phone applies it once.
 

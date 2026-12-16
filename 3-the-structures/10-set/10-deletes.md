@@ -12,7 +12,8 @@ Same as in every structure chapter: a delete leaves a hidden grey row in each ph
 ![Title card: deletes and hidden rows. A delete leaves a hidden mark in every phone. Why it is there, and when it can go.](pictures/10-deletes-0-title.svg)
 
 On page 05, Ben deleted milk, and we said a delete leaves a mark. This page shows that mark.
-We start from page 05, frame 1: every phone shows bread, milk and eggs. There is one milk card, Ana#1. Ana has not added milk again.
+We go back to page [04](04-deltas-and-arrival.md), test 2. Ana's card "+ milk Ana#1" reached Ben through Cara. Ben's "got it" did not reach Ana: she had no signal. So Ana#1 is still in her outbox.
+On page 04, her signal came back next, in test 3. This time, Ben deletes milk first. There is one milk card, Ana#1. Ana has not added milk again.
 
 ### 1. Two things: a delete card and a hidden row <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
@@ -32,21 +33,21 @@ The delete card is a message. The grey row is a memory. They are easy to mix up,
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Before: Ben's phone shows bread, milk and eggs. He taps the trash can on milk. After: he sees bread and eggs. His phone keeps a grey row: milk Ana#1.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card "delete milk Ben#2 (names Ana#1)" goes to every phone. Each phone that gets it keeps the same grey row.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's phone writes the delete card "delete milk Ben#2 (names Ana#1)". Cara has a signal, so it reaches her, and her phone keeps the same grey row. Ana still has no signal, so the card cannot reach her. It waits in Ben's outbox.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an item is deleted, then the screen drops it, but the phone keeps a grey row for it.
 
 ### 3. A late card arrives <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Ana's signal comes back. Her outbox sends the card + milk Ana#1 to Ben again, late. Ben's phone shows bread and eggs, and keeps the grey row milk Ana#1. What does Ben's phone do with the card?](pictures/10-deletes-3-a-late-card.svg)
+![Ana's signal comes back. Her outbox sends the card + milk Ana#1 to Ben again, late. Ben's phone shows bread and eggs, and keeps the grey row milk Ana#1. Ben's outbox sends his delete card to Ana. What does Ben's phone do with the late card?](pictures/10-deletes-3-a-late-card.svg)
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's signal comes back. Her outbox sends the card "+ milk Ana#1" to Ben again, late. What does Ben's phone do with it?
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** On page 04, Ana's card reached Ben through Cara. Ben's phone said "got it". Ana had no signal, so his "got it" did not reach her. The card stayed in Ana's outbox. Then Ben deleted milk, in frame 2. Now Ana's signal is back, and her outbox sends Ana#1 to Ben again. It is the same card, with the same id.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** On page 04, test 2, Ben's "got it" for Ana#1 did not reach Ana. So the card is still in her outbox. Then Ben deleted milk, in frame 2. Now Ana's signal is back, and her outbox sends Ana#1 to Ben again. It is the same card, with the same id. At the same time, Ben's outbox sends his delete card to Ana.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone has not heard "got it" from every phone, then it sends the card again. So a deleted card can come back to a phone.
 
-On page 04, test 3, a phone ignored a card it already held. But Ben's phone no longer holds Ana#1: he deleted it. So what tells his phone to ignore it?
+On page 04, test 3, this second copy came before any delete, and Ben's phone ignored a card it already held. But Ben's phone no longer holds Ana#1: he deleted it. So what tells his phone to ignore it?
 
 ### 4. With and without the grey row <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
@@ -54,7 +55,7 @@ On page 04, test 3, a phone ignored a card it already held. But Ben's phone no l
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left, with the grey row: the late card is ignored, and milk stays gone. Right, without it: the late card is applied, and milk comes back.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Left: the grey row says Ana#1 was deleted, so the phone drops the card. Right: nothing says so, so the phone adds milk again.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Left: the grey row says Ana#1 was deleted, so the phone drops the card. It says "got it", and the card leaves Ana's outbox. Ana's phone gets the delete card and keeps the same grey row. Right: nothing says Ana#1 was deleted, so the phone adds milk again.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a late card names a deleted card, then the grey row makes the phone ignore it.
 

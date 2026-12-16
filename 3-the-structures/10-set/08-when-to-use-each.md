@@ -36,13 +36,13 @@ The first scene is the clash of page 05. The other scenes are new days on the sa
 
 A shared list also has a **members list**: the people who may see the list. A members list is a set of people.
 
-### 1. Three members <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 1. Four members <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
-![Ana's phone and Ben's phone show the members of the shopping list: Ana, the owner, Ben and Dan.](pictures/08-when-to-use-each-remove-wins-1-members.svg)
+![Ana's phone and Ben's phone show the members of the shopping list: Ana, the owner, Ben, Cara and Dan.](pictures/08-when-to-use-each-remove-wins-1-members.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's phone and Ben's phone show the members of the shopping list: Ana, the owner, Ben and Dan.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's phone and Ben's phone show the members of the shopping list: Ana, the owner, Ben, Cara and Dan.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Both phones hold the card that added Dan: "+ Dan Ana#3". It is Ana's third card.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana, Ben and Cara were members from the start. Both phones hold the card that added Dan: "+ Dan Ana#3". It is Ana's third card.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person is in the members list, then that person may see the list.
 

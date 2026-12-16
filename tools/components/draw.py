@@ -303,8 +303,9 @@ def phones_row(f, people, y, w=220, gap=None, x0=None, offline=False, holds_card
     return hmax
 
 
-def decide(f, rows, x=24, y=None, card_w=250, res_w=150):
-    """What each phone does with each card, and why. rows: (card text, colour, time, result, result colour, why)."""
+def decide(f, rows, x=24, y=None, card_w=250, res_w=150, why_below=False):
+    """What each phone does with each card, and why. rows: (card text, colour, time, result, result colour, why).
+    why_below=True puts the reason on its own line under the card, full width, for long cards."""
     y = f.y if y is None else y
     card_w = max([card_w] + [tchip(0, 0, r[0], r[1], r[2])[1] for r in rows])
     res_w = max([res_w] + [tw(r[3], 20) + 30 for r in rows])
@@ -314,6 +315,11 @@ def decide(f, rows, x=24, y=None, card_w=250, res_w=150):
         rx = x + card_w + 30
         f.add(arrow(rx - 14, y + 17, rx + 16, y + 17, GREY, 3))
         f.add(chip(rx + 24, y, res, rcol, 20, res_w)[0])
+        if why_below:
+            tx, th = lines(why, x + 20, y + 44, 20, f.w - x - 64, INK, True, 25)
+            f.add(tx)
+            y += 44 + th + 18
+            continue
         tx, th = lines(why, rx + res_w + 40, y - 2, 20, f.w - (rx + res_w + 40) - 20, INK, True, 25)
         f.add(tx)
         y += max(46, th + 14)

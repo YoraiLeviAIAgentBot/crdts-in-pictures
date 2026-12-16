@@ -455,7 +455,7 @@ def ch05():
     f.y += 44
     rules = (("deltas--add-wins", "The delete card removes only what it names.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "kept", GRN)], True),
-             ("deltas--remove-wins", "A delete of milk removes every milk card.",
+             ("deltas--remove-wins", "A delete removes the adds it names, and every add made without knowing about it. Ben never saw Ana#2.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False),
              ("deltas--last-writer-wins", "For milk, the later card decides: 7:00.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False))
@@ -463,8 +463,9 @@ def ch05():
     for bid, line, dec, keep in rules:
         f.add(D.panel(16, f.y, f.w - 32, ph + 66, D.LIGHT, "#fff", sw=2))
         f.add(D.badge(bid, 30, f.y + 12, 20)[0])
-        f.add(D.lines(line, 30, f.y + 60, 21, 560, INK, True, 26)[0])
-        yy = f.y + 110
+        ls, lh = D.lines(line, 30, f.y + 60, 21, 560, INK, True, 26)
+        f.add(ls)
+        yy = f.y + max(110, 60 + lh + 8)
         for t, res, rc in dec:
             f.add(D.chip(30, yy, "+ " + t, ANA, 20, 170)[0] + D.arrow(212, yy + 17, 244, yy + 17, GREY, 3) + D.chip(256, yy, res, rc, 20, 130)[0])
             yy += 46

@@ -59,11 +59,11 @@ The order of arrival decides, not a tie rule.
 
 ### 5. What it costs <img src="../../assets/badges/server-order.svg" height="28" alt="A server sets the order">
 
-![Ana is on a plane. She adds tea at 10:00. Her tea row is pale and marked waiting. Ben's phone does not show tea yet.](pictures/09-a-server-sets-the-order-5-the-cost.svg)
+![Days later, Ana is on a plane. She adds tea at 10:00. Her tea row is pale and marked waiting. Ben's phone does not show tea yet.](pictures/09-a-server-sets-the-order-5-the-cost.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana is on a plane. She adds tea at 10:00. Her tea row is pale and marked waiting. Ben's phone does not show tea yet.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Days later, Ana is on a plane. She adds tea at 10:00. Her tea row is pale and marked waiting. Ben's phone does not show tea yet.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card "+ tea Ana#6" waits in her outbox. It has no number yet.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card "+ tea Ana#6" waits in her outbox. It is her sixth card: it comes after her cards of page 08. It has no number from the server yet.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a card has no number yet, then it does not count. A card gets its number only when the phone has a signal.
 

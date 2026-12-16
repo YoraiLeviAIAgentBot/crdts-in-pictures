@@ -343,28 +343,53 @@ def p04():
     band(f, [("order: milk, eggs", ANA), ("order: eggs, milk", BEN)], "A phone keeps cards, not their order.")
     o["04-deltas-and-arrival-4-another-order"] = f.svg()
 
+    def people(f, y, off):
+        for nm, cx, cy in (("Ana", 110, y + 60), ("Cara", 450, y + 190), ("Ben", 790, y + 60)):
+            f.add(D.icon(nm.lower(), cx - 25, cy - 50, 50)[0] + T(nm, cx, cy + 32, 22, D.PEOPLE[nm], True, "middle"))
+            if nm == off:
+                f.add(D.use("offline", cx + 34, cy - 50, 40, 40) + T("no signal", cx, cy + 58, 20, RED, True, "middle"))
+
+    def lost(f, x1, x2, yy, label):
+        f.add(f'<line x1="{x1}" y1="{yy}" x2="{x2}" y2="{yy}" stroke="{GREY}" stroke-width="4" stroke-dasharray="10 8"/>')
+        f.add(D.cross((x1 + x2) / 2 - 15, yy - 16) + T(label, (x1 + x2) / 2, yy - 26, 20, RED, True, "middle"))
+
+    milk = "+ milk Ana#1"
     f = Frame("Test 2: Ana's card goes through Cara to Ben. Ben's list is the same", 5, db)
-    y = f.y + 10
-    for nm, cx, cy in (("Ana", 120, y + 60), ("Cara", 450, y + 170), ("Ben", 780, y + 60)):
-        f.add(D.icon(nm.lower(), cx - 22, cy - 50, 50)[0] + T(nm, cx, cy + 32, 22, D.PEOPLE[nm], True, "middle"))
-    f.add(D.arrow(160, y + 80, 410, y + 150, GREY) + D.arrow(490, y + 150, 740, y + 80, GREY))
-    f.add(D.chip(190, y + 150, "+ milk Ana#1", ANA)[0] + D.chip(560, y + 150, "+ milk Ana#1", ANA)[0])
-    f.add(T("Cara passes it on", 450, y + 240, 21, CARA, True, "middle"))
+    title(f, "Ben has no signal. Ana's card reaches only Cara", 1)
+    y = f.y + 30
+    people(f, y, "Ben")
+    lost(f, 160, 740, y + 40, "does not arrive: Ben has no signal")
+    f.add(D.arrow(150, y + 90, 400, y + 180, GREY) + D.chip(80, y + 150, milk, ANA)[0])
+    f.add(D.arrow(390, y + 150, 170, y + 80, GRN, 3) + D.chip(290, y + 92, "got it", GRN, 19)[0])
     f.y = y + 260
-    caption(f, "Ben shows bread, milk and eggs: the same as a direct card.", GRN, 22, anchor="middle")
-    band(f, [("+ milk Ana#1, via Cara", CARA)], "The card is the same card, whatever way it travels.")
+    caption(f, "Cara says \"got it\" to Ana. Ben has not, so Ana#1 stays in Ana's outbox and in Cara's.", INK, 21)
+    f.add(f'<line x1="24" y1="{f.y}" x2="{f.w-24}" y2="{f.y}" stroke="{D.LIGHT}" stroke-width="3" stroke-dasharray="8 6"/>')
+    f.y += 14
+    title(f, "Ana loses her signal. Ben gets one. Cara sends the card on", 2)
+    y = f.y + 56
+    people(f, y, "Ana")
+    f.add(D.arrow(500, y + 180, 750, y + 90, GREY) + D.chip(560, y + 160, milk, ANA)[0])
+    f.add(D.arrow(740, y + 50, 520, y + 150, GRN, 3) + D.chip(560, y + 74, "got it", GRN, 19)[0])
+    lost(f, 160, 740, y + 2, "\"got it\" does not reach Ana: she has no signal")
+    f.y = y + 250
+    s, h = D.phone(330, f.y, "Ben", end, 240)
+    f.add(s)
+    f.y += h + 10
+    band(f, [(milk + ", via Cara", CARA)], "The same card, whatever way it came. It leaves Cara's outbox. It stays in Ana's: she never got Ben's \"got it\".")
     o["04-deltas-and-arrival-5-through-cara"] = f.svg()
 
-    f = Frame("Test 3: the same card arrives twice. The list still shows one milk", 6, db)
-    y = f.y + 10
-    c1, w1 = D.chip(40, y, "+ milk Ana#1", ANA)
-    f.add(c1 + T("then", 54 + w1, y + 25, 21, GREY, True) + D.chip(114 + w1, y, "+ milk Ana#1", ANA)[0])
-    f.add(D.arrow(500, y + 17, 550, y + 17))
-    s, h = D.phone(566, y - 30, "Ben", end, 220)
-    f.add(s + D.tick(806, y + 60))
-    f.add(D.lines("Ben's phone already holds Ana#1. It ignores the second copy.", 40, y + 60, 22, 440, INK, True)[0])
-    f.y = y - 30 + h + 14
-    band(f, [("Ana#1", ANA), ("Ana#1 again: ignored", GREY)], "One id, one card. A repeat changes nothing.")
+    f = Frame("Test 3: Ana's signal comes back. Her outbox sends + milk Ana#1 to Ben a second time", 6, db)
+    f.y += 6
+    caption(f, "Ana's signal is back. Ana#1 is still in her outbox, so it goes to Ben a second time.", ANA, 21)
+    f.y += 8
+    f.y = D.decide(f, [(milk + ", via Cara", ANA, None, "applied", GRN, "Test 2. An id Ben's phone had not seen yet."),
+                       (milk + ", from Ana", ANA, None, "ignored", GREY, "Ben's phone holds Ana#1 already.")], card_w=300, res_w=130)
+    f.y += 6
+    s, h = D.phone(330, f.y, "Ben", end, 240)
+    f.add(s + D.tick(590, f.y + 100))
+    f.y += h + 10
+    caption(f, "Still one milk. Ben says \"got it\" again. Now Ana has a signal, so she gets it.", GRN, 22)
+    band(f, [("Ana#1", ANA), ("Ana#1 again: ignored", GREY)], "One id, one card. The card now leaves Ana's outbox.")
     o["04-deltas-and-arrival-6-twice"] = f.svg()
     return o
 
@@ -456,11 +481,13 @@ def f_travel(n, bid, t, cards=(A2, B1, C1), people=("Ana", "Ben", "Cara")):
     f = Frame(t, n, [bid])
     for who, c in zip(people, cards):
         f.add(D.icon(who.lower(), 30, f.y, 40)[0] + T(who + " sends", 80, f.y + 32, 22, D.PEOPLE[who], True))
-        f.add(D.tchip(215, f.y + 6, c[0], c[1], c[2])[0])
-        f.add(D.arrow(660, f.y + 23, 708, f.y + 23))
+        cs, _, ch = D.tchip_fit(215, f.y + 6, c[0], c[1], c[2], 20, 430)
+        f.add(cs)
+        my = f.y + 6 + ch / 2
+        f.add(D.arrow(660, my, 708, my))
         for k, p in enumerate(("Ana", "Ben", "Cara")):
-            f.add(f'<rect x="{722+k*44}" y="{f.y}" width="34" height="50" rx="7" fill="#fff" stroke="{D.PEOPLE[p]}" stroke-width="4"/>')
-        f.y += 64
+            f.add(f'<rect x="{722+k*44}" y="{my-25:.0f}" width="34" height="50" rx="7" fill="#fff" stroke="{D.PEOPLE[p]}" stroke-width="4"/>')
+        f.y += max(64, ch + 18)
     f.add(T("to every phone", 783, f.y + 12, 20, GREY, True, "middle"))
     f.y += 26
     band(f, list(cards), "Each card carries its id and the time it was made.")
@@ -699,16 +726,16 @@ def p08():
     o["08-when-to-use-each-add-wins-2-the-endings"] = f.svg()
 
     rb = ["deltas--remove-wins"]
-    mem = [("Ana (owner)", N), ("Ben", N), ("Dan", N)]
-    f = Frame("The list also has a members list: who may see the list. Ana, Ben and Dan are members", 1, rb)
+    mem = [("Ana (owner)", N), ("Ben", N), ("Cara", N), ("Dan", N)]
+    f = Frame("The list also has a members list: who may see the list. Ana, Ben, Cara and Dan are members", 1, rb)
     f.y += D.phones_row(f, [("Ana", mem), ("Ben", mem)], f.y, 260, 160, holds_cards=[[("+ Dan Ana#3", ANA)]] * 2) + 10
     band(f, [("+ Dan Ana#3", ANA)], "The members list is a set too: each person is in it or not.")
     o["08-when-to-use-each-remove-wins-1-members"] = f.svg()
 
     f = Frame("Ana, the owner, deletes Dan at 9:00. Dan may no longer see the list", 2, rb)
     y = f.y
-    s, h = D.phone(40, y, "Ana", [("Ana (owner)", N), ("Ben", N), ("Dan", X)], 260)
-    f.add(s + D.chip(318, y + 30, "Dan", GREY)[0] + D.arrow(358, y + 68, 398, y + 100, RED, 4) + D.icon("trash", 388, y + 96, 70)[0])
+    s, h = D.phone(40, y, "Ana", [("Ana (owner)", N), ("Ben", N), ("Cara", N), ("Dan", X)], 260)
+    f.add(s + D.chip(318, y + 72, "Dan", GREY)[0] + D.arrow(358, y + 110, 398, y + 142, RED, 4) + D.icon("trash", 388, y + 138, 70)[0])
     f.add(D.icon("delete-card", 480, y + 30, 44)[0] + T("Ana's delete card", 550, y + 60, 21, ANA, True))
     f.add(D.tchip_fit(480, y + 96, "delete Dan Ana#4 (names Ana#3)", ANA, "9:00", 19, f.w - 500)[0])
     f.y = y + h + 12
@@ -725,8 +752,8 @@ def p08():
     band(f, [("+ Dan Ben#3", BEN, "9:30")], "Ben never saw the delete. Ana's delete card does not name Ben#3.")
     o["08-when-to-use-each-remove-wins-3-ben-adds-dan"] = f.svg()
 
-    mem_out = [("Ana (owner)", N), ("Ben", N), ("Dan", G)]
-    mem_in = [("Ana (owner)", N), ("Ben", N), ("Dan", N)]
+    mem_out = [("Ana (owner)", N), ("Ben", N), ("Cara", N), ("Dan", G)]
+    mem_in = [("Ana (owner)", N), ("Ben", N), ("Cara", N), ("Dan", N)]
     f = Frame("The cards meet. Remove wins keeps Dan out. Add wins would let Dan back in: a leak", 4, rb)
     band(f, [("delete Dan Ana#4 (names Ana#3)", ANA, "9:00"), ("+ Dan Ben#3", BEN, "9:30")], "Same person, two answers. Is Dan in or out?")
     two_cols(f, ("Remove wins", RED, col_phone(mem_out, "Dan stays out. Safe: the owner's delete holds.", GRN)),
@@ -740,7 +767,7 @@ def p08():
     f.add(s)
     f.y += h + 10
     f.y = D.decide(f, [("+ butter Ben#4", BEN, "6:00", "older", RED, "Ben thought: we need butter."),
-                       ("delete butter Ana#5 (names Cara#2)", ANA, "7:00", "later", GRN, "Ana stands in the shop with the butter in her bag.")], card_w=280, res_w=110)
+                       ("delete butter Ana#5 (names Cara#2)", ANA, "7:00", "later", GRN, "Ana stands in the shop with the butter in her bag.")], card_w=280, res_w=110, why_below=True)
     band(f, [("+ butter Ben#4", BEN, "6:00"), ("delete butter Ana#5 (names Cara#2)", ANA, "7:00")],
          "Ana saw only the old card, Cara#2. Her delete card does not name Ben#4.")
     o["08-when-to-use-each-last-writer-wins-1-butter"] = f.svg()

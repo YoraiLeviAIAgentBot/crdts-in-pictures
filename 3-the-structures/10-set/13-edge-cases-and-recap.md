@@ -8,7 +8,7 @@ Status: written
 
 The rules hold in the normal case. Here are five cases at the edge, each on our shopping list. Then a recap, and three questions to test yourself.
 The cases come after the cleanup of page [10](10-deletes.md): the old grey rows are gone, and the list shows bread.
-New cards go on counting, delete cards too: Ana#6 is tea. Ben#5 and Cara#3 are rice. Ben#6 is Ben's delete of rice, and Ben#7 is his rice again. Ben#8 is his delete of tea.
+New cards go on counting, delete cards too: Ana#7 is tea. Ben#5 and Cara#3 are rice. Ben#6 is Ben's delete of rice, and Ben#7 is his rice again. Ben#8 is his delete of tea.
 
 ## Edge case 1: two people add the same thing <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
@@ -36,11 +36,11 @@ Why does remove wins keep it too? Remove wins removes the adds made without know
 
 ## Edge case 3: a delete card comes before its add <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Cara's phone shows bread and rice. It gets the delete card for tea first and keeps a grey row: tea Ana#6. Then the late card + tea Ana#6 arrives, and the phone ignores it.](pictures/13-edge-cases-and-recap-3-delete-comes-first.svg)
+![Cara's phone shows bread and rice. It gets the delete card for tea first and keeps a grey row: tea Ana#7. Then the late card + tea Ana#7 arrives, and the phone ignores it.](pictures/13-edge-cases-and-recap-3-delete-comes-first.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara's phone shows bread and rice: Ben's new rice, Ben#7, stayed. It gets the delete card for tea first. It keeps a grey row: tea Ana#6. Then the late card "+ tea Ana#6" arrives, and the phone ignores it.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara's phone shows bread and rice: Ben's new rice, Ben#7, stayed. It gets the delete card for tea first. It keeps a grey row: tea Ana#7. Then the late card "+ tea Ana#7" arrives, and the phone ignores it.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana added tea, "+ tea Ana#6". Ben saw it and deleted it: "delete tea Ben#8 (names Ana#6)". Ana's card reached Ben, but then Ana lost her signal. Her card waited in her outbox. Ben's delete card reached Cara first. Cara's phone also keeps the two grey rows of edge case 2: rice Ben#5 and rice Cara#3.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana added tea, "+ tea Ana#7". Ben saw it and deleted it: "delete tea Ben#8 (names Ana#7)". Ana's card reached Ben, but then Ana lost her signal. Her card waited in her outbox. Ben's delete card reached Cara first. Cara's phone also keeps the two grey rows of edge case 2: rice Ben#5 and rice Cara#3.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card names a card the phone has not seen, then the phone keeps the grey row anyway.
 
@@ -48,11 +48,11 @@ Without the grey row, tea would appear on Cara's phone only. Her list would diff
 
 ## Edge case 4: Cara is offline for a week <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Ana and Ben have seen the deletes. Cara has not confirmed yet. Ana's phone shows bread and rice, and keeps three grey rows: rice Ben#5, rice Cara#3 and tea Ana#6. They cannot go yet.](pictures/13-edge-cases-and-recap-4-cara-offline.svg)
+![Ana and Ben have seen the deletes. Cara has not confirmed yet. Ana's phone shows bread and rice, and keeps three grey rows: rice Ben#5, rice Cara#3 and tea Ana#7. They cannot go yet.](pictures/13-edge-cases-and-recap-4-cara-offline.svg)
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana and Ben have seen the deletes. Cara has not confirmed yet. Ana's phone shows bread and rice. It keeps three grey rows. They cannot go yet.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The deletes of edge cases 2 and 3 left three grey rows: rice Ben#5, rice Cara#3 and tea Ana#6. They wait on every phone. Cara's phone went offline before it confirmed them.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The deletes of edge cases 2 and 3 left three grey rows: rice Ben#5, rice Cara#3 and tea Ana#7. They wait on every phone. Cara's phone went offline before it confirmed them.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If one phone has not seen a delete, then the grey row waits on every phone.
 
