@@ -159,6 +159,20 @@ class OtherChecks(unittest.TestCase):
         self.page("05-c.md", "x")
         self.assertEqual(seen_it_skip.problems(self.root), [])
 
+    def test_reading_time_is_measured_and_checked(self):
+        from checks import reading_time
+        self.page("01-a.md", " ".join(["word"] * 300) + "\n")  # 2 minutes at 150 words a minute
+        self.page("02-b.md", "This page is coming.\n")  # counts zero
+        self.assertAlmostEqual(reading_time.minutes(os.path.join(self.root, "ch", "01-a.md")), 2.0)
+        self.page("README.md", "# Ch\n")
+        self.assertFalse(any("no line" in p for p in reading_time.problems(self.root)))  # a page is coming
+        self.page("02-b.md", "two words\n")
+        self.assertTrue(any("no line" in p for p in reading_time.problems(self.root)))
+        self.page("README.md", "# Ch\n\nAbout 9 minutes at speaking speed.\n")
+        self.assertTrue(any("says 9 minutes" in p for p in reading_time.problems(self.root)))
+        self.page("README.md", "# Ch\n\nAbout 2 minutes at speaking speed.\n")
+        self.assertEqual(reading_time.problems(self.root), [])
+
 
 class RealBook(unittest.TestCase):
     def test_real_book_is_up_to_date(self):
@@ -168,6 +182,10 @@ class RealBook(unittest.TestCase):
         from checks import links, seen_it_skip
         self.assertEqual(links.problems(build.default_root()), [])
         self.assertEqual(seen_it_skip.problems(build.default_root()), [])
+
+    def test_real_reading_times_match(self):
+        from checks import reading_time
+        self.assertEqual(reading_time.problems(build.default_root()), [])
 
     def test_every_real_icon_is_readable(self):
         d = os.path.join(build.default_root(), "assets", "icons")

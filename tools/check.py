@@ -6,7 +6,8 @@ It fails (exit 1) when a built picture:
 - differs from what tools/build.py would write now.
 It also runs every check in tools/checks/ (each module has a problems(root) function):
 - links.py: every relative link and picture in a page exists;
-- seen_it_skip.py: a "Seen it? Skip" badge has a summary line and a working jump link.
+- seen_it_skip.py: a "Seen it? Skip" badge has a summary line and a working jump link;
+- reading_time.py: every "N minutes at speaking speed" matches the measured time within 10 %.
 
 Run:  python3 tools/check.py            (from the book's root folder)
       python3 tools/check.py --root DIR (for tests)
@@ -19,9 +20,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build  # noqa: E402
-from checks import links, seen_it_skip  # noqa: E402
+from checks import links, reading_time, seen_it_skip  # noqa: E402
 
-CHECKS = [links, seen_it_skip]
+CHECKS = [links, seen_it_skip, reading_time]
 
 
 def _read(path):
@@ -64,7 +65,7 @@ def main(argv=None):
     if found:
         print(f"check failed: {len(found)} problem(s). Stale pictures: run python3 tools/build.py. Other problems: fix the page.")
         return 1
-    print("check passed: every built picture is up to date, every link works")
+    print("check passed: every built picture is up to date, every link works, every reading time matches")
     return 0
 
 

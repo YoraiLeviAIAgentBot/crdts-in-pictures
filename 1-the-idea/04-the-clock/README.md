@@ -6,6 +6,8 @@
 
 Until now, each card changed a different item. In this chapter, two cards change the same milk. The phones need one way to pick a card, and every phone must pick the same one. This chapter tries arrival order, then time stamps, then a counter clock, then a tie-break.
 
+About 40 minutes at speaking speed ([how we count](../../0-start-here/01-how-to-read.md#how-long-it-takes)).
+
 ## Pages
 
 - [01 A broken version: last to arrive wins](01-last-to-arrive.md): If arrival order decides, then each phone decides differently.

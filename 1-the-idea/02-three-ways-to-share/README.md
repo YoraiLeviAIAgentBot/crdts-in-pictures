@@ -6,6 +6,8 @@
 
 The signal is back. The phones must share their edits. This chapter walks every way a team could pick.
 
+About 33 minutes at speaking speed ([how we count](../../0-start-here/01-how-to-read.md#how-long-it-takes)).
+
 ## Pages
 
 - [01 The option tree](01-the-option-tree.md): the menu, before any detail.

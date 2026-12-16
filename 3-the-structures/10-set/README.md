@@ -12,6 +12,8 @@ The clash, in one picture: Ana adds milk, Ben deletes milk, Cara adds jam. Which
 
 Every structure chapter has the same 13 pages. Once you know the pattern, you can read fast.
 
+About 137 minutes at speaking speed ([how we count](../../0-start-here/01-how-to-read.md#how-long-it-takes)).
+
 ## New in this chapter
 
 - [01 The setup](01-the-setup.md): Three people share one shopping list ("bread"). Their phones go offline.

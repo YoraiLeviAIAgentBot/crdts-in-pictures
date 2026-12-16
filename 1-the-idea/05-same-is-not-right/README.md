@@ -6,6 +6,8 @@
 
 Chapter 04 made every phone agree. This chapter asks: agree on what? All phones can show the same list, and still lose what a person wanted.
 
+About 17 minutes at speaking speed ([how we count](../../0-start-here/01-how-to-read.md#how-long-it-takes)).
+
 ## Pages
 
 - [01 All phones agree on a wrong list](01-agree-but-wrong.md): If a rule looks only at the times, then all phones can agree and still lose Ana's wish.

@@ -22,11 +22,12 @@ Status: being written.
 
 ## Three ways to read
 
-In a hurry? Read [the 15-minute path](0-start-here/05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 15 minutes.
+In a hurry? Read [the 15-minute path](0-start-here/05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 15 minutes at speaking speed.
+We count at the speed of speech: 150 words a minute, plus 10 seconds for each picture ([how we count](0-start-here/01-how-to-read.md#how-long-it-takes)).
 
-1. **Lecture path.** Read [Part 0](0-start-here/README.md), then pages [01](3-the-structures/10-set/01-the-setup.md) to [08](3-the-structures/10-set/08-when-to-use-each.md) of chapter [10 Set](3-the-structures/10-set/README.md). Then read on to pages [09](3-the-structures/10-set/09-a-server-sets-the-order.md) to [13](3-the-structures/10-set/13-edge-cases-and-recap.md). All 13 pages of chapter 10 are written.
-2. **Full path.** Read front to back, from [Part 0](0-start-here/README.md) to [Part 5](5-choosing/README.md). Written now: Part 0, [Part 1](1-the-idea/README.md) chapters 01 to 05, and chapter 10 Set. Part 1 chapters 06 to 08 come next.
-3. **"I need one structure."** Read [Part 0](0-start-here/README.md), then your one [structure chapter](3-the-structures/README.md). Each structure chapter stands alone.
+1. **Lecture path.** Read [Part 0](0-start-here/README.md), then pages [01](3-the-structures/10-set/01-the-setup.md) to [08](3-the-structures/10-set/08-when-to-use-each.md) of chapter [10 Set](3-the-structures/10-set/README.md). Then read on to pages [09](3-the-structures/10-set/09-a-server-sets-the-order.md) to [13](3-the-structures/10-set/13-edge-cases-and-recap.md). All 13 pages of chapter 10 are written. About 170 minutes at speaking speed: 36 for Part 0, 83 for pages 01 to 08, 52 for pages 09 to 13.
+2. **Full path.** Read front to back, from [Part 0](0-start-here/README.md) to [Part 5](5-choosing/README.md). Written now: Part 0, [Part 1](1-the-idea/README.md) chapters 01 to 05, and chapter 10 Set. Part 1 chapters 06 to 08 come next. Written part: about 318 minutes at speaking speed.
+3. **"I need one structure."** Read [Part 0](0-start-here/README.md), then your one [structure chapter](3-the-structures/README.md). Each structure chapter stands alone. With chapter 10 Set, the one written now: about 173 minutes at speaking speed.
 
 ## Contents
 

@@ -6,6 +6,8 @@
 
 Way 3 sends only what each person did. This chapter shows the small cards, their ids, and three tests they pass.
 
+About 22 minutes at speaking speed ([how we count](../../0-start-here/01-how-to-read.md#how-long-it-takes)).
+
 ## Pages
 
 - [01 Every action is an operation](01-every-action-is-a-delta.md): an operation is only the change.

@@ -6,6 +6,8 @@
 
 Three people share one shopping list. Two of them lose the signal and edit. This chapter shows how their copies drift apart.
 
+About 11 minutes at speaking speed ([how we count](../../0-start-here/01-how-to-read.md#how-long-it-takes)).
+
 ## Pages
 
 - [01 One list, three phones](01-one-list-three-phones.md): each phone keeps its own copy.

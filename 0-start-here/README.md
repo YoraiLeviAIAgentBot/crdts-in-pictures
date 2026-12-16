@@ -4,6 +4,8 @@
 
 How do I read this book? Who are Ana, Ben and Cara? What do the icons mean? Which official words will I learn?
 
+About 36 minutes at speaking speed ([how we count](01-how-to-read.md#how-long-it-takes)).
+
 ## Pages
 
 - [01 How to read this book](01-how-to-read.md): One step of a story, with its three layers: what you see, what the phones hold and send, and the rule.

@@ -98,6 +98,7 @@ python3 tools/check.py
 python3 -m unittest tools/test_build.py
 ```
 
+- Reading times: each written chapter README and each reading path says "About N minutes at speaking speed" (150 words a minute, 10 seconds a picture). After a page change, `tools/check.py` says which time to update.
 - Commit the scene file and the built file together. The check on every push fails if a built file is out of date.
 - Never loosen a check to make it pass. Fix the page or the picture instead.
 - To add or change an icon, read [assets/AGENTS.md](assets/AGENTS.md).

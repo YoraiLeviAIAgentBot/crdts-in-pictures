@@ -34,14 +34,20 @@ Page [03 The picture key](03-the-picture-key.md) shows every icon and badge.
 
 ## Three ways to read
 
-In a hurry? Read [05 The 15-minute path](05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 15 minutes.
+In a hurry? Read [05 The 15-minute path](05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 15 minutes at speaking speed.
 
-1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. Then read on to pages 09 to 13. All 13 pages of chapter 10 are written.
-2. **Full path.** Read the book from the front to the back. Written now: Part 0, Part 1 chapters 01 to 05, and chapter 10 Set.
-3. **"I need one structure."** Read Part 0, then your one structure chapter. Each structure chapter stands alone.
+1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. Then read on to pages 09 to 13. All 13 pages of chapter 10 are written. About 170 minutes at speaking speed: 36 for Part 0, 83 for pages 01 to 08, 52 for pages 09 to 13.
+2. **Full path.** Read the book from the front to the back. Written now: Part 0, Part 1 chapters 01 to 05, and chapter 10 Set. Written part: about 318 minutes at speaking speed.
+3. **"I need one structure."** Read Part 0, then your one structure chapter. Each structure chapter stands alone. With chapter 10 Set, the one written now: about 173 minutes at speaking speed.
 
 The [contents](../README.md) has a link to every chapter.
 These parts are coming: Part 1 chapters 06 to 08, Part 2, chapters 11 to 17 of Part 3, Part 4 and Part 5. A page that is not written yet says "This page is coming."
+
+## How long it takes
+
+Each written chapter and each reading path says how long it takes to read.
+We count at the speed of speech: 150 words a minute, plus 10 seconds for each picture.
+We count the words on the page and the words in its pictures. A page that is coming counts zero.
 
 ## Pages you can skip
 
