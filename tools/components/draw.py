@@ -246,8 +246,11 @@ class Frame:
             if n is not None:
                 self.add(f'<circle cx="38" cy="38" r="22" fill="{INK}"/>' + T(str(n), 38, 46, 24, "#fff", True, "middle"))
                 x = 72
+            px = 20  # badge text; smaller (never below 18 px) when the badges would pass the right edge
+            while px > 18 and x + sum(badge(b, 0, 0, px)[1] + 12 for b in badges) - 12 > w - 16:
+                px -= 1
             for b in badges:
-                s, bw = badge(b, x, 18)
+                s, bw = badge(b, x, 18, px)
                 self.add(s)
                 x += bw + 12
             self.y = 76

@@ -254,7 +254,7 @@ def ch04():
     for line, col in (("It is one number. It never reads the time of day.", INK),
                       ("So it cannot run fast or slow, as a phone clock can on page 03.", GRN)):
         caption(f, line, col, 22)
-    band(f, [("count: highest seen + 1", INK)], "The phones compare counts as they compared times: the higher count wins.")
+    band(f, [("count: highest seen + 1", INK)], "The phones compare counts as they compared times: the higher count wins. This is a Lamport clock.")
     o["04-other-clocks-1-counter-clock"] = f.svg()
 
     f = Frame("Counter clock: Ben deletes milk. His card gets one more than the highest number his phone has seen", 2, lb)

@@ -10,7 +10,7 @@ The rules hold in the normal case. Here are five cases at the edge, each on our 
 The cases come after the cleanup of page [10](10-deletes.md): the old grey rows are gone, and the list shows bread.
 New cards go on counting, delete cards too: Ana#7 is tea. Ben#5 and Cara#3 are rice. Ben#6 is Ben's delete of rice, and Ben#7 is his rice again. Ben#8 is his delete of tea.
 
-## Edge case 1: two people add the same thing <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+## Edge case 1: two people add the same thing <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
 ![Ben and Cara both add rice at 9:00. Every phone shows one rice row.](pictures/13-edge-cases-and-recap-1-same-add.svg)
 
@@ -22,7 +22,7 @@ New cards go on counting, delete cards too: Ana#7 is tea. Ben#5 and Cara#3 are r
 
 A list that shows rice twice is a different kind of data, a bag. A page in [Part 4](../../4-more-kinds-of-data/18-more-kinds-of-data/02-bag.md) will show it. That page is coming.
 
-## Edge case 2: delete, then add again <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+## Edge case 2: delete, then add again <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
 ![Ben deletes rice at 9:30. His delete card names the two rice cards he saw. At 9:40 he adds rice again. Rice stays on every phone.](pictures/13-edge-cases-and-recap-2-delete-then-add.svg)
 
@@ -33,6 +33,8 @@ A list that shows rice twice is a different kind of data, a bag. A page in [Part
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person adds a thing after they saw its delete, then every rule keeps the new add.
 
 Why does remove wins keep it too? Remove wins removes the adds made without knowing about the delete. Ana's milk on page 06 was such an add. Ben knew about his own delete, so his new card is no clash.
+
+One textbook set does not allow this: the **two-phase set** (**2P-Set**). In a 2P-Set, a thing that was deleted can never be added again. There, Ben#7 would not bring rice back.
 
 ## Edge case 3: a delete card comes before its add <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
@@ -45,6 +47,8 @@ Why does remove wins keep it too? Remove wins removes the adds made without know
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card names a card the phone has not seen, then the phone keeps the grey row anyway.
 
 Without the grey row, tea would appear on Cara's phone only. Her list would differ from the others, and it would stay wrong.
+
+Another fix has a name: **causal delivery**. A phone holds back a card until it has every card that card depends on. Then Cara's phone would wait with Ben's delete until Ana's tea card comes. This chapter keeps the grey row instead.
 
 ## Edge case 4: Cara is offline for a week <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
@@ -59,7 +63,7 @@ Without the grey row, tea would appear on Cara's phone only. Her list would diff
 When Cara comes back, her phone gets the cards and confirms. Then the cleanup of page [10](10-deletes.md) runs.
 An app could stop waiting after a time limit. Then a very late phone could bring a deleted item back. Which apps do this: not checked.
 
-## Edge case 5: one phone's clock is wrong <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## Edge case 5: one phone's clock is wrong <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Ben adds butter at 6:00, but his clock runs two hours fast, so his card says 8:00. Ana deletes butter at 7:00. Last writer wins keeps butter.](pictures/13-edge-cases-and-recap-5-wrong-clock.svg)
 

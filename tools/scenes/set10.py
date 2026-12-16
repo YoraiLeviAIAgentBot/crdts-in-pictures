@@ -106,11 +106,13 @@ def p01():
 
 # ---------------------------------------------------------------- 02 All the options
 TREE = [
-    (0, "newest-whole-wins", "1  Newest whole list wins", "Send the whole list. The newest list replaces the others."),
+    (0, "set-list", "1  Send the whole list", "Each phone sends its whole list. Then one of two things:"),
+    (1, "newest-whole-wins", "1a  Newest whole list wins", "The newest list replaces the others."),
+    (1, "merge-whole", "1b  Merge the whole lists", "Keep every item of every list. Nothing is replaced."),
     (0, "server", "2  Ask the server", "One computer in the middle, the server, settles it:"),
     (1, "lock", "2a  A lock", "Ask the server first. Edit only after a yes."),
     (1, "server", "2b  A server sets the order", "The server numbers every change. Every phone follows."),
-    (0, "delta-card", "3  Deltas", "Send only the change. If two deltas clash, a tie rule decides:"),
+    (0, "operation-card", "3  Operations", "Send only the change. If two operations clash, a tie rule decides:"),
     (1, "add-wins", "Add wins", "A delete removes only what its writer saw."),
     (1, "remove-wins", "Remove wins", "A delete also removes adds made without knowing about it."),
     (1, "last-writer-wins", "Last writer wins", "For each item, the later change stays."),
@@ -120,7 +122,7 @@ TREE = [
 
 def p02():
     o = {"02-all-the-options-0-title": D.title_card("All the options", "Every way a team could solve it, as one tree.", ["all-the-options"])}
-    f = Frame("The tree of every option: three ways to share an edit, and under deltas four tie rules", None, ["all-the-options"])
+    f = Frame("The tree of every option: three ways to share an edit, with two kinds of way 1, and under operations four tie rules", None, ["all-the-options"])
     f.y += 6
     f.add(T("How can three phones share an edit?", 24, f.y + 24, 24, INK, True))
     f.y += 44
@@ -152,11 +154,12 @@ def p02():
         tw_, th = 420, 250
         for i, (bid, draw, line) in enumerate(items):
             x, y = 20 + (i % 2) * (tw_ + 20), f.y + (i // 2) * (th + 18)
-            f.add(D.panel(x, y, tw_, th, D.LIGHT, "#fff", sw=2))
+            w_ = 2 * tw_ + 20 if (len(items) % 2 and i == len(items) - 1) else tw_
+            f.add(D.panel(x, y, w_, th, D.LIGHT, "#fff", sw=2))
             f.add(D.badge(bid, x + 14, y + 14, 19)[0])
             f.add(draw(x + 20, y + 72))
-            f.add(D.lines(line, x + 20, y + th - 64, 20, tw_ - 40, INK, True, 25)[0])
-        f.y += 2 * (th + 18) - 18
+            f.add(D.lines(line, x + 20, y + th - 84, 20, w_ - 40, INK, True, 25)[0])
+        f.y += ((len(items) + 1) // 2) * (th + 18) - 18
         o[name] = f.svg()
 
     def whole(x, y):
@@ -172,13 +175,20 @@ def p02():
         return s + D.arrow(x + 150, y + 38, x + 200, y + 38) + D.icon("server", x + 214, y + 12, 40)[0]
 
     def deltas(x, y):
-        return D.chip(x, y, "+ milk Ana#1", ANA)[0] + D.chip(x, y + 42, "+ eggs Ben#1", BEN)[0] + T("only the change", x + 200, y + 50, 20, GREY, True)
+        return D.chip(x, y, "+ milk Ana#1", ANA)[0] + D.chip(x, y + 42, "+ eggs Ben#1", BEN)[0] + T("only the change", x + 224, y + 50, 20, GREY, True)
+
+    def merged(x, y):
+        a, wa = D.chip(x, y, "bread, milk", ANA)
+        b, wb = D.chip(x + wa + 40, y, "bread, eggs", BEN)
+        m = D.chip(x + 40, y + 46, "bread, milk, eggs", GRN)[0]
+        return a + T("+", x + wa + 12, y + 26, 26, INK, True) + b + T("=", x + 8, y + 72, 26, INK, True) + m
 
     tiles("02-all-the-options-2-three-ways", "The three ways to share, each with a tiny picture of its effect", [
-        ("newest-whole-wins", whole, "The later whole list replaces the other. Milk is lost."),
-        ("lock", lock, "No answer from the server, so no edit while offline."),
-        ("server-order", server, "The server numbers the changes. It needs a signal."),
-        ("deltas", deltas, "Only the changes travel. A tie rule settles a clash."),
+        ("newest-whole-wins", whole, "1a. The later whole list replaces the other. Milk is lost."),
+        ("merge-whole", merged, "1b. The whole lists are merged. Milk and eggs both stay."),
+        ("lock", lock, "2a. No answer from the server, so no edit while offline."),
+        ("server-order", server, "2b. The server numbers the changes. It needs a signal."),
+        ("deltas", deltas, "3. Only the changes travel. A tie rule settles a clash."),
     ])
 
     def tie(res):
@@ -196,7 +206,7 @@ def p02():
     def grows(x, y):
         return D.icon("trash", x, y, 50)[0] + D.cross(x + 4, y + 8, RED, 1.2) + T("no delete button", x + 64, y + 34, 22, RED, True)
 
-    tiles("02-all-the-options-3-tie-rules", "Under deltas: the four tie rules, each with a tiny picture of its effect", [
+    tiles("02-all-the-options-3-tie-rules", "Under operations: the four tie rules, each with a tiny picture of its effect", [
         ("deltas--add-wins", tie(True), "Ana adds milk again, and Ben deletes milk. The milk stays."),
         ("deltas--remove-wins", tie(False), "Ana adds milk again, and Ben deletes milk. The milk goes."),
         ("deltas--last-writer-wins", lww, "Two changes on milk: the one with the later time stays."),
@@ -277,7 +287,7 @@ def p03():
 
 # ---------------------------------------------------------------- 04 Deltas and arrival
 def p04():
-    o = {"04-deltas-and-arrival-0-title": D.title_card("Deltas: send only the change", "A delta is a small card. It says only what one person did.", ["deltas"]),
+    o = {"04-deltas-and-arrival-0-title": D.title_card("Operations: send only the change", "An operation is a small card. It says only what one person did.", ["deltas"]),
          "04-deltas-and-arrival-0-title-arrival": D.title_card("Arrival: three tests", "Do the phones agree if cards come in another order, by another way, or twice?", ["deltas"])}
     db = ["deltas"]
     f = Frame("Every action becomes a small card: add milk, add eggs, and later delete milk", 1, db)
@@ -452,7 +462,7 @@ def p05():
     f.add(D.tchip(40, y, "+ milk Ana#2", ANA, "6:00")[0])
     f.add(D.icon("delete-card", 24, y + 48, 36)[0] + D.tchip(72, y + 50, DEL, BEN, "7:00")[0])
     f.y = y + 104
-    f.y = D.decide(f, [("milk Ana#1", ANA, None, "removed", RED, "Ben's delete card names it. It becomes a grey row."),
+    f.y = D.decide(f, [("milk Ana#1", ANA, None, "removed", RED, "Ben's delete card names it. It becomes a grey row (a tombstone)."),
                        ("+ milk Ana#2", ANA, "6:00", "kept", GRN, "Ben's delete card does not name it. Ben never saw it.")])
     y = f.y + 4
     s, h = D.phone(40, y, "Cara", START + [("jam", N)], 250)

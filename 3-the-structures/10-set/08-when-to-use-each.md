@@ -9,9 +9,9 @@ Status: written
 Each rule keeps a different wish. Here is one small scene per rule, where that wish is the right one.
 The first scene is the clash of page 05. The other scenes are new days on the same list. The ids keep counting, so each id names one card only.
 
-## Add wins: nobody's item vanishes by accident <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+## Add wins: nobody's item vanishes by accident <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
-### 1. Two wishes about milk <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+### 1. Two wishes about milk <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
 ![At 6:00 Ana plans a cake and needs more milk, so she adds milk again. At 7:00 Ben buys the milk he saw, Ana#1, and deletes milk.](pictures/08-when-to-use-each-add-wins-1-two-wishes.svg)
 
@@ -21,7 +21,7 @@ The first scene is the clash of page 05. The other scenes are new days on the sa
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If Ben deletes the milk he bought, then his card names only that milk card, Ana#1.
 
-### 2. The endings <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+### 2. The endings <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
 ![Left, add wins: milk stays, and someone buys milk for the cake. Right, if remove won: milk is gone, and nobody buys milk for the cake.](pictures/08-when-to-use-each-add-wins-2-the-endings.svg)
 
@@ -32,11 +32,11 @@ The first scene is the clash of page 05. The other scenes are new days on the sa
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If losing an item is the worse mistake, then pick add wins.
 
 
-## Remove wins: a delete must hold <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+## Remove wins: a delete must hold <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 A shared list also has a **members list**: the people who may see the list. A members list is a set of people.
 
-### 1. Four members <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 1. Four members <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 ![Ana's phone and Ben's phone show the members of the shopping list: Ana, the owner, Ben, Cara and Dan.](pictures/08-when-to-use-each-remove-wins-1-members.svg)
 
@@ -46,7 +46,7 @@ A shared list also has a **members list**: the people who may see the list. A me
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person is in the members list, then that person may see the list.
 
-### 2. The owner deletes Dan, at 9:00 <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 2. The owner deletes Dan, at 9:00 <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 ![Ana, the owner, deletes Dan. Dan goes into the trash can. Dan may no longer see the list.](pictures/08-when-to-use-each-remove-wins-2-owner-removes.svg)
 
@@ -56,7 +56,7 @@ A shared list also has a **members list**: the people who may see the list. A me
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the owner deletes a person, then the delete card names the cards the owner saw.
 
-### 3. Ben gives Dan a task, at 9:30 <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 3. Ben gives Dan a task, at 9:30 <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 ![Ben is offline. He still sees Dan in the members list. He gives Dan a task: buy eggs.](pictures/08-when-to-use-each-remove-wins-3-ben-adds-dan.svg)
 
@@ -68,7 +68,7 @@ A shared list also has a **members list**: the people who may see the list. A me
 
 Ben never saw the delete. So Ana's delete card does not name Ben#3.
 
-### 4. The cards meet <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 4. The cards meet <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 ![Left, remove wins: Dan stays out of the list. Right, if add won: Dan is back in, and he can see the list again.](pictures/08-when-to-use-each-remove-wins-4-cards-meet.svg)
 
@@ -82,9 +82,9 @@ With add wins, Ben's new card would let Dan back in. Nobody wanted that. It is a
 Last writer wins would let Dan back in too: Ben's card at 9:30 is later than the delete at 9:00.
 
 
-## Last writer wins: the latest decision counts <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## Last writer wins: the latest decision counts <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
-### 1. Butter <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 1. Butter <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Butter is on the list. At 6:00 Ben, offline, adds butter again. At 7:00 Ana buys butter and deletes it.](pictures/08-when-to-use-each-last-writer-wins-1-butter.svg)
 
@@ -96,7 +96,7 @@ Last writer wins would let Dan back in too: Ben's card at 9:30 is later than the
 
 Ana saw only the old card, Cara#2. Her delete card does not name Ben#4.
 
-### 2. The endings <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 2. The endings <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Left, last writer wins: butter is gone, because Ana bought it. Right, if add won: butter stays, and someone buys it a second time.](pictures/08-when-to-use-each-last-writer-wins-2-the-endings.svg)
 

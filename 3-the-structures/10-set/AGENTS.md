@@ -8,7 +8,7 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - The people: Ana, Ben, Cara.
 - First edits: Ana adds milk, Ben adds eggs.
 - Opening guess: "What should all three phones show?"
-- Deltas: "+ milk Ana#1", "delete milk Ben#2 (names Ana#1)". Every card has its own id (the writer's name and next number), also a delete card. A delete card also names the ids it removes. Ben#2 is Ben's delete of milk.
+- Operations: "+ milk Ana#1", "delete milk Ben#2 (names Ana#1)". Every card has its own id (the writer's name and next number), also a delete card. A delete card also names the ids it removes. Ben#2 is Ben's delete of milk.
 - The clash: Ana, offline at home, plans a cake and adds milk again (Ana#2, 6:00). Ben, offline in the shop, buys the milk he saw and deletes it (names Ana#1, 7:00). Cara adds jam (Cara#1, 8:00).
 - Cara's question (page 05, frame 5): one milk row or two? Told with the real cards only: Ana#2 and Ben's delete Ben#2 reach Cara, under add wins. Cara makes no milk card. Her only card on the clash day is Cara#1, jam. Two people adding the same thing is edge case 1 of page 13 (rice).
 - Ids mean one card on every page. Ana#1 is always Ana's first milk. Later cards go on counting, delete cards too: Ana#3 and Ben#3 add Dan and Ana#4 deletes Dan; Cara#2 (added the day before the butter scene, after the clash day) and Ben#4 add butter and Ana#5 deletes butter (page 08); Ana#6 is tea on the plane, days after page 08 (page 09); Ana#7 is tea after the cleanup (page 13); Ben#5 and Cara#3 are rice, Ben#6 deletes rice, Ben#7 is Ben's rice again, Ben#8 deletes tea (page 13).
@@ -21,7 +21,7 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 ## Badges allowed here
 
 - The tie rules of this structure: add wins; remove wins; last writer wins, per item.
-- The ways every structure chapter shows: newest whole list wins, a lock, a server sets the order, deltas.
+- The ways every structure chapter shows: newest whole list wins, a lock, a server sets the order, operations.
 - "Seen it? Skip" on the repeated pages 03, 04, 09 (and 10 when it has nothing new).
 
 ## What NOT to include
@@ -37,9 +37,9 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - The setup icon is three people around one thing (`three-people`), never a crossed-out cloud.
 - A clash, a tie-break and a hidden row each have their own icon: `clash`, `lowest-id-wins`, `tombstone`.
 - Say "delete card" (an envelope) everywhere. Never "delete note".
-- The word "tombstone" appears only in small print, once, after the reader understands the grey row.
+- Official terms: plain word first, then the official term next to it in the main text at its home page, then use either (root AGENTS.md, "The words we use"). "Grey row (a tombstone)" is named where the grey row is first drawn, never in small print only.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a tie rule.
 
 ## Plan for pages not written yet
 

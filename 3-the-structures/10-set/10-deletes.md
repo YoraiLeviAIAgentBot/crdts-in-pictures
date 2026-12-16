@@ -86,9 +86,13 @@ A shopping list sees many deletes: you buy a thing, you delete it. After a year,
 
 Here every phone confirmed all four deletes, so all four grey rows go. If a phone had not confirmed one delete yet, then only that grey row would stay.
 
-What if one phone stays offline for a week? Then the grey rows must wait for it. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.
+The official words for this frame:
 
-<sub>Small print: a grey row is also called a **tombstone**. The data on one phone is also called a **replica**.</sub>
+- A grey row is a **tombstone**. Cleanup is **garbage collection**.
+- "Which cards it has seen" is sent as a **version vector**: for each writer, the highest card number the phone has seen. [Part 1, chapter 04, page 04](../../1-the-idea/04-the-clock/04-other-clocks.md) shows one.
+- A delete that every phone has seen is **causally stable**. Only then can its tombstone go.
+
+What if one phone stays offline for a week? Then the grey rows must wait for it. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.
 
 Next: Who uses one shopping list ("bread") in real apps?
 

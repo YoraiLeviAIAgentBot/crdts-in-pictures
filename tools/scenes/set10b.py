@@ -247,7 +247,7 @@ def p10():
     s, h = D.phone(630, y - 10, "Ben", [("bread", N)], 240)
     f.add(s + T("0 grey rows", 750, y - 10 + h + 26, 21, GRN, True, "middle"))
     f.y = y + max(h + 30, 66 + 4 * 40 + 10)
-    caption(f, "Every phone has seen all four deletes, and has no older card left to send. So no late copy can still come.", INK, 21)
+    caption(f, "Every phone has seen all four deletes, and has no older card left to send. So no late copy can still come. This cleanup is garbage collection.", INK, 21)
     band(f, [("saw it: Ana, Ben, Cara", GRN), ("grey rows: all four removed", GREY_ROW)], "Each phone tells the others two things: the cards it has seen, and that its outbox holds no older card.")
     o["10-deletes-6-cleanup"] = f.svg()
     return o
@@ -259,7 +259,7 @@ def p11():
                                                 ["deltas--add-wins", "newest-whole-wins", "deltas--last-writer-wins"])}
     ab = ["deltas--add-wins"]
     f = Frame("A shared shopping-list app, offline: Ana adds milk again, Ben deletes the milk he bought", 1, ab)
-    mapping(f, "set-list", "A made-up app. Each line is one item of our list. It sends deltas and uses add wins.")
+    mapping(f, "set-list", "A made-up app. Each line is one item of our list. It sends operations and uses add wins.")
     f.y += apps_row(f, [("Ana", [("bread", N), ("milk", H), ("eggs", N)]), ("Ben", [("bread", N), ("eggs", N), ("milk", G)])], f.y,
                     offline=True, notes=["Ana taps + milk at 6:00, for a cake.", "Ben taps the trash can on milk at 7:00."]) + 6
     band(f, [A2, B1])
