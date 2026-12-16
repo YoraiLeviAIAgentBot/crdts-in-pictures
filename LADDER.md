@@ -98,9 +98,10 @@ Budget for the core: 207 minutes (3.5 hours).
 
 - Problem: A late card brings back a deleted item. A delete must leave a mark.
 - Official words: tombstone, causal delivery, causal stability, garbage collection
-- Pages: none yet
-- Measured: **0 min** (missing)
-- Note: MISSING: new page needed. Chapter 07 is not written. Today the only written teaching of tombstones is the Set chapter page 10.10 (12.2 min, in the reference layer below).
+- Pages, in reading order:
+  - [07.00 Deletes come back, in about 10 minutes](1-the-idea/07-deletes-leave-a-mark/00-core.md): 10.8 min
+- Measured: **10.8 min**
+- Note: One core page, written. It reuses four pictures of Set page 10.10. The other pages of chapter 07 are still "coming"; they would join the reference layer. Set page 10.10 (12.2 min) stays in the reference layer.
 
 ### Rung 8. The catalogue: the structures
 
@@ -170,13 +171,13 @@ Finding: the plan budgeted 12 minutes per structure. The four pages measure 38.6
 | 4. Send the whole state, and merge | 0.0 (missing) |
 | 5. Which change came first? | 38.3 |
 | 6. Two concurrent changes need a rule | 15.6 |
-| 7. Deletes come back | 0.0 (missing) |
+| 7. Deletes come back | 10.8 |
 | 8. The catalogue: the structures | 38.6 |
 | 9. Not a CRDT, and how to choose | 0.0 (missing) |
-| **Core, measured** | **174.4** |
+| **Core, measured** | **185.2** |
 | Budget for the core | 207 |
 | Reference layer (Set only) | 96.5 |
 
-The measured core is 174.4 minutes against the 207-minute budget. It is not a complete core: rungs 4, 7 and 9 have no pages, rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
+The measured core is 185.2 minutes against the 207-minute budget. It is not a complete core: rungs 4 and 9 have no pages, rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
 
 [⬅️ Previous: The book](README.md) | [📖 Contents](README.md) | [Next ➡️ Part 0: Start here](0-start-here/README.md)
