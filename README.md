@@ -1,3 +1,5 @@
+> Draft for review: [the ladder organization (option B)](LADDER.md). Not part of the book yet.
+
 # The CRDT book (working title)
 
 A picture book about how apps keep shared data in step when people edit at the same time, even offline.
