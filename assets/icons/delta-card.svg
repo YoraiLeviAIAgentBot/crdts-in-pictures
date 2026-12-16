@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
-<title>Delta: only the change, drawn as a small card</title>
-<!-- Icon id: delta-card. Source: drawn new for the book. Edit this file, then run: python3 tools/build.py -->
-<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#ffffff"/>
-<g class="icon"><rect x="6" y="12" width="74" height="32" rx="16" fill="#2f9e44"/><path d="M22 28 H38 M30 20 V36" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><path d="M48 28 H68" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></g>
-</svg>
