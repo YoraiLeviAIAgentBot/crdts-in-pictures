@@ -66,9 +66,10 @@ Budget for the core: 207 minutes (3.5 hours).
 
 - Problem: Send the whole state and merge it, or send only the changed part.
 - Official words: state-based CRDT, merge (join), associative, delta-state CRDT
-- Pages: none yet
-- Measured: **0 min** (missing)
-- Note: MISSING: new page needed. Partly covered: page 02.02 (way 1b, merge the whole lists, counted in rung 2) and the definitions in 03.05 (counted in rung 3). Nothing teaches merge as a join, the three laws side by side, or delta-state as its own idea. The 15-minute path (step 4 and 5) has a short version.
+- Pages, in reading order:
+  - [03b.00 Send the whole list, and merge, in about 8 minutes](1-the-idea/03b-send-the-whole-state/00-core.md): 8.8 min
+- Measured: **8.8 min**
+- Note: One core page, written. It tells way 1b step by step on Ana, Ben and Cara, shows the three merge laws on the same lists, names the weak point (a deleted item comes back; tombstones, 2P-Set, OR-Set state) and the cost (the whole state travels; delta-state CRDT). It reuses two pictures of page 02.02. Page 02.02 stays in rung 2.
 
 ### Rung 5. Which change came first?
 
@@ -168,16 +169,16 @@ Finding: the plan budgeted 12 minutes per structure. The four pages measure 38.6
 | 1. Copies drift apart | 9.9 |
 | 2. Simple fixes, and what they cost | 31.4 |
 | 3. Send only the change | 20.9 |
-| 4. Send the whole state, and merge | 0.0 (missing) |
+| 4. Send the whole state, and merge | 8.8 |
 | 5. Which change came first? | 38.3 |
 | 6. Two concurrent changes need a rule | 15.6 |
 | 7. Deletes come back | 10.8 |
 | 8. The catalogue: the structures | 12.0 |
 | 9. Not a CRDT, and how to choose | 0.0 (missing) |
-| **Core, measured** | **158.6** |
+| **Core, measured** | **167.4** |
 | Budget for the core | 207 |
 | Reference layer (Set only) | 135.1 |
 
-The measured core is 158.6 minutes against the 207-minute budget. It is not a complete core: rungs 4 and 9 have no pages, rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
+The measured core is 167.4 minutes against the 207-minute budget. It is not a complete core: rung 9 has no page, rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
 
 [⬅️ Previous: The book](README.md) | [📖 Contents](README.md) | [Next ➡️ Part 0: Start here](0-start-here/README.md)
