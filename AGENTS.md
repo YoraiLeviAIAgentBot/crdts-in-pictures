@@ -59,7 +59,8 @@ They must never have to guess what a word, an icon or a step means.
 - **Width:** about 900 px, so labels stay readable on a phone.
 - **Text:** the story text goes in the Markdown under the picture, not inside the picture. Labels in a picture are short.
 - **Alt text:** every picture's alt text is the "what you see" line of that step.
-- **Animation:** the static frame strip comes first. An animated version may follow, folded under `<details><summary>Watch it move</summary>`. Use SMIL or CSS in the SVG, never scripts. About 3 seconds a frame, the frame number visible, a pause on the end state.
+- **Never fold content:** no `<details>` sections. Everything stays open, so the reader can scan and search the page.
+- **Animation:** the static frame strip comes first. An animated version may follow, shown open below the strip. Use SMIL or CSS in the SVG, never scripts. About 3 seconds a frame, the frame number visible, a pause on the end state.
 - **Names:** `pictures/NN-page-name-step.svg`, for example `05-the-clash-1-who-has-what.svg`.
 
 ## Build and check
