@@ -1,15 +1,76 @@
 # 10.05 The clash
 
-Status: not written yet.
+Status: written
 
-## What this page must show
+![Title card: the clash. Two changes hit the same item: milk. One adds it, one deletes it.](pictures/05-the-clash-0-title.svg)
 
-- [ ] Frames: the clash on one shopping list ("bread"): Ben deletes milk (he saw Ana#1); Ana, offline, adds milk again (Ana#2), each card drawn with its id and time.
-- [ ] Cara's own clashing change where it adds value (Cara also adds milk (Cara#1): one milk or two?).
-- [ ] If a delete is involved: the trash can shows exactly what the deleter SAW, and one line "we come back to deletes on page 09".
+So far each person changed a different thing. Now two people change the same thing: milk.
+We start again from a list with three things on it.
+
+### 1. Who has what <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
+
+![All three phones show bread, milk and eggs. Then all three phones go offline.](pictures/05-the-clash-1-who-has-what.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones show bread, milk and eggs. Then all three phones go offline.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds Ana's old card for milk: "+ milk Ana#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If all phones hold the same cards, then they show the same list.
+
+### 2. Ana adds milk again, at 6:00 <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
+
+![Ana is in the shop, offline. She forgot that milk was on the list. She adds milk. Her screen still shows one milk row.](pictures/05-the-clash-2-ana-adds-again.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana is in the shop, offline. She forgot that milk was on the list. She adds milk. Her screen still shows one milk row.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Behind the row, Ana's phone now holds two cards for milk: the old Ana#1 and the new Ana#2, made at 6:00.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person adds a thing, then the phone makes a new card with a new id. This holds even for a thing already in the list.
+
+A set holds each thing once, so the screen shows one milk. The phone still keeps both cards.
+
+### 3. Ben deletes milk, at 7:00 <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
+
+![Ben is at home, offline. He taps the trash can on milk. Milk goes into the trash can and leaves his screen.](pictures/05-the-clash-3-ben-deletes.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben is at home, offline. He taps the trash can on milk. Milk goes into the trash can and leaves his screen.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ben's phone writes a delete card: "delete milk Ana#1", at 7:00. It names only the card Ben saw, Ana#1.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person deletes a thing, then the delete card names the cards that person saw.
+
+Ben never saw Ana#2. It is still in Ana's outbox. So his delete card cannot name it.
+
+A delete also leaves a mark in each phone. We come back to that on page [10 Deletes and hidden rows](10-deletes.md).
+
+### 4. Cara adds jam, at 8:00. The clash <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
+
+![Cara adds jam. Now the three phones show three different lists.](pictures/05-the-clash-4-the-clash.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara adds jam. Now the three phones show three different lists.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards wait: "+ milk Ana#2" at 6:00, "delete milk Ana#1" at 7:00, "+ jam Cara#1" at 8:00.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards say different things about one item, then a tie rule must decide.
+
+Ana says: add milk. Ben says: delete milk. The same item, two answers. Jam is not part of the clash: nobody else touched jam.
+
+### 5. Cara's own question: one milk or two? <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
+
+![What if Cara had added milk, and not jam? After the cards meet, Cara's phone shows one milk row.](pictures/05-the-clash-5-one-milk-or-two.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** What if Cara had added milk, and not jam? After the cards meet, Cara's phone shows one milk row.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Her phone holds two add cards for milk: Ana#2 and Cara#1.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two people add the same thing, then a set shows it once and keeps both cards.
+
+Two adds of the same thing are not a clash. Only an add and a delete clash. A list that shows milk twice is a different kind of data, a bag. [Part 4](../../4-more-kinds-of-data/18-more-kinds-of-data/02-bag.md) shows it.
+
+
+In the rest of this chapter, Cara adds jam, as in frame 4.
 
 Next: How does each rule settle it?
-
 
 ---
 

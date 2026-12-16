@@ -8,8 +8,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Rebuild every picture
-        run: python3 tools/build.py
+      - name: Rewrite the scene files, then rebuild every picture
+        run: python3 tools/make_scenes.py && python3 tools/build.py
       - name: Fail if the rebuild changed a file (someone forgot to build)
         run: git diff --exit-code
       - name: Run the checks

@@ -1,5 +1,7 @@
 # Components
 
-Shared drawing parts for the scene files: phone, card, envelope, grey row, clock, server, time line, frame strip, side by side, part card, badge, tree.
+Shared drawing parts for the scene files, in [draw.py](draw.py): phone, card (a chip), card with a clock, the "holds" box, time line,
+the teal band (what the phones hold and send), badge, frame (number + badge), title card, phones side by side, the decision rows.
 
-Status: not written yet. See [../AGENTS.md](../AGENTS.md) for how to add one.
+Each part returns SVG text. Icons are named by id (`#icon-<id>`), never copied, so a change to one icon file reaches every picture.
+The scenes in [../scenes/](../scenes/) use these parts. See [../AGENTS.md](../AGENTS.md) for how to add one.

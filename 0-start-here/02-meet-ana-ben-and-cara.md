@@ -1,13 +1,41 @@
 # 02 Meet Ana, Ben and Cara
 
-Status: not written yet.
+Status: written
 
-## What this page must show
+Every story in this book has the same three people.
 
-- [ ] Three people, each with a colour and a phone.
-- [ ] Each phone keeps its own copy.
-- [ ] Phones go offline (plane, tunnel, lift).
-- [ ] Cara is the third editor; she often has her own clashing change.
+![Ana in blue, Ben in purple and Cara in teal. Each has a phone that shows the list: bread](pictures/02-meet-ana-ben-and-cara-1-three-people.svg)
+
+- **Ana** is always blue.
+- **Ben** is always purple.
+- **Cara** is always teal.
+
+A card has the colour of the person who made it. So a blue card is always Ana's change.
+
+## Each phone keeps its own copy
+
+Ana, Ben and Cara share one shopping list. But there is no one list in the sky.
+Each phone keeps its own copy of the list. When Ana changes her copy, Ben's copy does not change yet.
+Ben sees Ana's change only when a card from her phone reaches his phone.
+
+## Phones go offline
+
+A phone often has no signal. Then it cannot send or get cards.
+
+![Three ways to be offline: on a plane, in a tunnel, in a lift](pictures/02-meet-ana-ben-and-cara-2-offline.svg)
+
+- On a plane, a phone is offline for hours.
+- In a tunnel, a phone has no signal at all.
+- In a lift, the signal is weak, so changes wait.
+
+An offline phone can still change its own copy. The change waits in the phone's outbox.
+When the signal comes back, the phone sends the card.
+
+## Cara, the third person
+
+Often only Ana and Ben edit, and Cara only gets their cards.
+Sometimes Cara makes her own change at the same time. Then three changes meet, not two.
+A story says when Cara joins.
 
 Next: What do the icons mean?
 

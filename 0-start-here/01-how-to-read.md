@@ -1,12 +1,57 @@
 # 01 How to read this book
 
-Status: not written yet.
+Status: written
 
-## What this page must show
+This book tells stories. In each story, three people share one thing on their phones.
+You follow the story step by step. Each step is one picture with a few lines of text under it.
 
-- [ ] A picture of one step with its three layers labelled: what you see (the screens), what the phones hold and send (the cards), the rule (one line, "If ..., then ...").
-- [ ] The three reading paths.
-- [ ] Where the word "CRDT" comes.
+## One step has three layers
+
+Here is one step from a story. The numbers on the left of the picture mark the three layers.
+
+![One step: Ana's phone shows bread and milk, Ben's phone shows bread and eggs](pictures/01-how-to-read-1-one-step.svg)
+
+Read every step in this order:
+
+<img src="../assets/icons/what-you-see.svg" height="22" alt="What you see"> **1. What you see.** The screens of the phones. This is what the people see.
+
+<img src="../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **2. What the phones hold and send.** The small cards behind the screen. The teal band in each picture shows them.
+
+<img src="../assets/icons/the-rule.svg" height="22" alt="The rule"> **3. The rule.** One line that says what the phone does. A rule always has this shape: "If ..., then ...".
+
+You can read only layer 1 and still follow the story. Layers 2 and 3 tell you why it happens.
+
+## The marks on each step
+
+- **The frame number** (the black circle) gives the order of the steps. Frame 2 comes after frame 1.
+- **The badge** (the dark box with an icon) names the way or the rule this step belongs to. It is also next to the heading.
+- When a badge has two levels, it shows both: "Deltas > Add wins" means "the rule Add wins, inside the way Deltas".
+- A row in **amber** is new. A row with a **red dashed line** is gone.
+
+Page [03 The picture key](03-the-picture-key.md) shows every icon and badge.
+
+## Three ways to read
+
+1. **Lecture path, about 40 minutes.** Read Part 0, then chapters 01 to 07, then chapter 10 Set only.
+2. **Full path.** Read the book from the front to the back.
+3. **"I need one structure."** Read Part 0, then chapters 01 to 03, then your one structure chapter. Each structure chapter stands alone.
+
+The [contents](../README.md) has a link to every chapter.
+
+## Pages you can skip
+
+A structure chapter repeats some pages of the other structure chapters. Those pages carry this badge:
+
+- <img src="../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">
+
+Under the badge, one line sums up the page. A link jumps to the next page you must read.
+
+## Where the word "CRDT" comes
+
+You do not need the word "CRDT" before chapter 03. There, it gets its name.
+Until then, we say what the phones do in plain words.
+
+At the end of each page, one line names the question that the next page answers.
 
 Next: Who are the people in the stories?
 

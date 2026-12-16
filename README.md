@@ -6,7 +6,7 @@ It is for people who are not engineers, and for juniors. You can read it after a
 Each idea is a short story with Ana, Ben and Cara, three people who share one thing on their phones.
 "CRDT" is the name of one family of answers. You meet the word in chapter 03. You do not need it before.
 
-Status: skeleton. The folders, the page list and the icons are in place. The pages are not written yet.
+Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written. The other pages are planned, not written yet.
 
 ## What is inside
 

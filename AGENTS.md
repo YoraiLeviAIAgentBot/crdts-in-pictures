@@ -65,10 +65,12 @@ They must never have to guess what a word, an icon or a step means.
 ## Build and check
 
 - Edit the scene file in `pictures/src/`, never the built SVG in `pictures/`. A built file says so in its first line.
+- Most scenes are written by Python in `tools/scenes/` (one file per part or chapter), with the parts in `tools/components/draw.py`. For those, change the Python and run `python3 tools/make_scenes.py`. Never edit their scene files by hand.
 - Icons are named by id: `<use href="#icon-add-wins" x=".." y=".." width=".." height=".."/>`. The build copies each icon into the picture, because GitHub does not load other files from inside a picture.
 - After a change, run:
 
 ```
+python3 tools/make_scenes.py
 python3 tools/build.py
 python3 tools/check.py
 python3 -m unittest tools/test_build.py

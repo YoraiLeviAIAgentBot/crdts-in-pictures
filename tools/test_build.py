@@ -179,5 +179,35 @@ class RealBook(unittest.TestCase):
             self.assertTrue(body.strip(), n)
 
 
+class Scenes(unittest.TestCase):
+    """The drawn pages: scene files written by tools/make_scenes.py from tools/scenes/."""
+
+    def test_component_frame_builds_with_its_icons(self):
+        from components import draw
+        f = draw.Frame("test", 1, ["deltas--add-wins"])
+        s, h = draw.phone(20, f.y, "Ana", [("milk", "h"), ("eggs", "g")])
+        f.add(s)
+        f.y += h
+        out = build.inline_icons(build.default_root(), f.svg(), "test")
+        self.assertIn('<symbol id="icon-add-wins"', out)
+        self.assertIn(">Ana's phone<", out)
+
+    def test_real_scenes_match_make_scenes(self):
+        import make_scenes
+        root = build.default_root()
+        for rel, text in make_scenes.all_scenes().items():
+            with open(os.path.join(root, rel), encoding="utf-8") as f:
+                self.assertEqual(f.read(), text, rel + ": run python3 tools/make_scenes.py, then tools/build.py")
+
+    def test_real_scenes_stay_readable_on_a_page(self):
+        import re
+        import make_scenes
+        for rel, text in make_scenes.all_scenes().items():
+            w = int(re.search(r'<svg [^>]*width="(\d+)"', text).group(1))
+            self.assertLessEqual(w, 900, rel)  # GitHub shows about 830 px; wider pictures shrink their text
+            sizes = [float(x) for x in re.findall(r'font-size="([\d.]+)"', text)]
+            self.assertGreaterEqual(min(sizes), 18, rel)
+
+
 if __name__ == "__main__":
     unittest.main()

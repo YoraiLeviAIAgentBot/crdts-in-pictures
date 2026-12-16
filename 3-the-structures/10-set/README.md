@@ -4,7 +4,9 @@ Set: each thing is in the list or not.
 
 Where you meet it: a shopping list, a list of members, tags on a photo.
 
-Preview picture (the clash): not drawn yet.
+The clash, in one picture: Ana adds milk, Ben deletes milk, Cara adds jam. Which one wins?
+
+![Three phones with three different lists: Ana says add milk, Ben says delete milk](pictures/05-the-clash-4-the-clash.svg)
 
 Every structure chapter has the same 13 pages. Once you know the pattern, you can read fast.
 

@@ -1,16 +1,183 @@
 # 10.06 Each rule, walked through
 
-Status: not written yet.
+Status: written
 
-## What this page must show
+![Title card: each rule, walked through. The same clash, settled by each tie rule, step by step.](pictures/06-each-rule-0-title.svg)
 
-- [ ] One section per tie rule (add wins; remove wins; last writer wins, per item).
-- [ ] Each walk like Part 2 of the shopping list: frame 1 who has what; frame 2 the cards travel (with clocks); frame 3 what each phone does and why, told in words; frame 4 the end state on all phones.
-- [ ] Badge on every frame ("Deltas > [rule]").
-- [ ] Rule line "If ..., then ...".
+Each section takes the clash of page 05 and settles it with one tie rule.
+Frames 1 and 2 are the same for every rule. The rule changes frames 3 and 4.
+
+## Rule 1: add wins <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+
+Add wins reads the delete card word for word. It removes only what Ben saw.
+
+The rule in one line: If a delete and an add clash, then the delete removes only the cards it names.
+
+### 1. Who has what <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+
+![All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.](pictures/06-each-rule-add-wins-1-who-has-what.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ana#1", Cara "+ jam Cara#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones hold different cards, then they show different lists.
+
+### 2. The cards travel <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+
+![The signal comes back. Each phone sends its new card to every phone.](pictures/06-each-rule-add-wins-2-cards-travel.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone sends its new card to every phone.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk Ana#1" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its id.
+
+### 3. Each phone decides <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+
+![Each phone looks at the delete card. It names milk Ana#1. Each phone removes Ana#1 and keeps Ana#2 and jam.](pictures/06-each-rule-add-wins-3-each-phone-decides.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone looks at the delete card. It names milk Ana#1. Each phone removes Ana#1 and keeps Ana#2 and jam.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Removed: milk Ana#1. Kept: "+ milk Ana#2" and "+ jam Cara#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card does not name a card, then that card stays.
+
+Why does Ana#2 stay? Ben never saw it. His delete card cannot name a card he never saw.
+
+### 4. The end <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+
+![Every phone shows bread, eggs, jam and milk. Milk stays on every phone.](pictures/06-each-rule-add-wins-4-the-end.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs, jam and milk. Milk stays on every phone.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: milk Ana#2 and jam Cara#1. Ana#1 is gone, as Ben asked.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete removes only what its sender saw, then nothing Ana added is lost.
+
+## Rule 2: remove wins <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+
+Remove wins reads the delete card as "no milk". It removes every milk card, also the ones Ben never saw.
+
+The rule in one line: If a delete and an add clash, then the delete removes every card of that thing.
+
+### 1. Who has what <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+
+![All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.](pictures/06-each-rule-remove-wins-1-who-has-what.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ana#1", Cara "+ jam Cara#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones hold different cards, then they show different lists.
+
+### 2. The cards travel <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+
+![The signal comes back. Each phone sends its new card to every phone.](pictures/06-each-rule-remove-wins-2-cards-travel.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone sends its new card to every phone.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk Ana#1" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its id.
+
+### 3. Each phone decides <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+
+![Each phone looks at the delete card. It says: delete milk. Each phone removes every milk card. Jam stays.](pictures/06-each-rule-remove-wins-3-each-phone-decides.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone looks at the delete card. It says: delete milk. Each phone removes every milk card. Jam stays.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Removed: milk Ana#1 and "+ milk Ana#2". Kept: "+ jam Cara#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card names a thing, then every add of that thing goes. The time does not matter.
+
+Ben never saw Ana#2. Remove wins removes it anyway.
+
+### 4. The end <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+
+![Every phone shows bread, eggs and jam. Milk is gone on every phone, also Ana's new milk.](pictures/06-each-rule-remove-wins-4-the-end.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs and jam. Milk is gone on every phone, also Ana's new milk.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: jam Cara#1, and no milk card.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete removes every add of a thing, then Ana's new milk is lost too.
+
+## Rule 3: last writer wins <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+
+Last writer wins does not read the ids. For each item, it compares the times of the cards.
+
+The rule in one line: If two cards change the same item, then the card with the later time decides.
+
+### 1. Who has what <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+
+![All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.](pictures/06-each-rule-last-writer-wins-1-who-has-what.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones are offline. Ana's phone shows bread, milk and eggs. Ben's phone shows bread and eggs. Cara's phone shows bread, milk, eggs and jam.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone holds one new card: Ana "+ milk Ana#2", Ben "delete milk Ana#1", Cara "+ jam Cara#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones hold different cards, then they show different lists.
+
+### 2. The cards travel <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+
+![The signal comes back. Each phone sends its new card to every phone.](pictures/06-each-rule-last-writer-wins-2-cards-travel.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Each phone sends its new card to every phone.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards travel: "+ milk Ana#2" at 6:00, "delete milk Ana#1" at 7:00, "+ jam Cara#1" at 8:00. Each card carries its id and its time.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its time.
+
+### 3. Each phone decides <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+
+![Each phone puts the cards on a time line. Two cards touch milk: Ana's at 6:00 and Ben's at 7:00.](pictures/06-each-rule-last-writer-wins-3-each-phone-decides.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone puts the cards on a time line. Two cards touch milk: Ana's at 6:00 and Ben's at 7:00.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** For milk, Ben's delete at 7:00 wins. Ana's add at 6:00 loses. Jam has one card only, so it stays.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards touch one item, then the later card decides. Here the later card is a delete, so milk goes.
+
+### 4. The end <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+
+![Every phone shows bread, eggs and jam. Milk is gone: Ben's delete at 7:00 was later.](pictures/06-each-rule-last-writer-wins-4-the-end.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs and jam. Milk is gone: Ben's delete at 7:00 was later.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: jam Cara#1, and no milk card.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the later edit decides, then other times give another ending. Page 07 shows it.
+
+## Rule 4: only grows <img src="../../assets/badges/deltas--only-grows.svg" height="28" alt="Deltas > Only grows">
+
+Only grows takes the delete away. Then there is no clash to settle.
+
+The rule in one line: If nobody can delete, then nothing can clash.
+
+### 1. No trash can <img src="../../assets/badges/deltas--only-grows.svg" height="28" alt="Deltas > Only grows">
+
+![Ben's phone shows bread, milk and eggs. It has no trash can. Ben cannot delete milk.](pictures/06-each-rule-only-grows-1-no-trash-can.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben's phone shows bread, milk and eggs. It has no trash can. Ben cannot delete milk.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Only add cards exist: "+ milk Ana#2" and "+ jam Cara#1". Ben sends nothing.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a list only grows, then a phone can only add.
+
+### 2. The end <img src="../../assets/badges/deltas--only-grows.svg" height="28" alt="Deltas > Only grows">
+
+![The two add cards travel. Every phone shows bread, milk, eggs and jam.](pictures/06-each-rule-only-grows-2-the-end.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The two add cards travel. Every phone shows bread, milk, eggs and jam.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same add cards.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If nothing can be deleted, then nothing is lost. But the list only gets longer.
+
+Only grows fits things that must never go, like a log of who joined.
 
 Next: Two rules look alike. How do they differ?
-
 
 ---
 
