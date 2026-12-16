@@ -43,7 +43,7 @@ A set holds each thing once, so the screen shows one milk. The phone still keeps
 
 Ben never saw Ana#2. It is still in Ana's outbox. So his delete card cannot name it.
 
-A delete also leaves a mark in each phone. Page [10 Deletes and hidden rows](10-deletes.md) will show it. That page is coming.
+A delete also leaves a mark in each phone. We come back to it on page [10 Deletes and hidden rows](10-deletes.md).
 
 ### 4. Cara adds jam, at 8:00. The clash <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
 

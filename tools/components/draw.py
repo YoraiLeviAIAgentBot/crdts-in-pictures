@@ -137,7 +137,7 @@ def phone_h(n, foot=False):
 def phone(x, y, who, rows, w=220, col=None, offline=False, title=None):
     """A phone screen: what the person SEES. rows: (text, style). Styles:
     n normal; h new (amber); g gone (red dashed, the text in red); x struck through; d grey, disabled (spinner);
-    q not known yet (grey dotted outline, grey text).
+    q not known yet (grey dotted outline, grey text); t hidden row (grey fill, dashed, grey text, the tombstone icon).
     Returns (svg, height)."""
     col = col or PEOPLE.get(who, GREY)
     h = phone_h(len(rows), offline)
@@ -146,12 +146,14 @@ def phone(x, y, who, rows, w=220, col=None, offline=False, title=None):
     s += T(title or (who + "'s phone"), x + w / 2, y + 29, 21, "#fff", True, "middle")
     for i, (t, st) in enumerate(rows):
         yy = y + 50 + i * ROW_H
-        fill = {"h": AMB_FILL, "g": "#fff", "x": "#fbe3e0", "d": "#e3e5e8", "q": "#fff"}.get(st, ROW_FILL)
-        stroke = {"h": AMB, "g": RED, "x": RED, "d": "#aeb3ba", "q": GREY_ROW}.get(st, LIGHT)
-        dash = {"g": ' stroke-dasharray="6 4"', "q": ' stroke-dasharray="2 5"'}.get(st, "")
+        fill = {"h": AMB_FILL, "g": "#fff", "x": "#fbe3e0", "d": "#e3e5e8", "q": "#fff", "t": "#f1f2f4"}.get(st, ROW_FILL)
+        stroke = {"h": AMB, "g": RED, "x": RED, "d": "#aeb3ba", "q": GREY_ROW, "t": "#a9aeb6"}.get(st, LIGHT)
+        dash = {"g": ' stroke-dasharray="6 4"', "q": ' stroke-dasharray="2 5"', "t": ' stroke-dasharray="5 4"'}.get(st, "")
         s += f'<rect x="{x+12}" y="{yy}" width="{w-24}" height="{ROW_H-8}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2.5"{dash}/>'
-        tc = RED if st in "gx" else (GREY if st in "dq" else INK)
+        tc = RED if st in "gx" else (GREY if st in "dq" else (GREY_ROW if st == "t" else INK))
         s += T(t, x + 24, yy + 25, 21, tc, st in "hb")
+        if st == "t":
+            s += use("tombstone", x + w - 46, yy + 5, 24, 24)
         if st == "x":
             s += f'<line x1="{x+20}" y1="{yy+17}" x2="{x+w-20}" y2="{yy+17}" stroke="{RED}" stroke-width="3"/>'
         if st == "d":

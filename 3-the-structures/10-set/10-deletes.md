@@ -1,9 +1,94 @@
 # 10.10 Deletes and hidden rows
 
-This page is coming.
+[⬅️ Previous: 09 A server sets the order](09-a-server-sets-the-order.md) | [📖 Contents](README.md) | [Next ➡️ 11 In real apps](11-in-real-apps.md)
+
+Status: written
+
+## Seen it? Skip <img src="../../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">
+
+Same as in every structure chapter: a delete leaves a hidden grey row in each phone. It stops a late card. It goes once every phone saw the delete.
+[Skip to 11 In real apps](11-in-real-apps.md)
+
+![Title card: deletes and hidden rows. A delete leaves a hidden mark in every phone. Why it is there, and when it can go.](pictures/10-deletes-0-title.svg)
+
+On page 05, Ben deleted milk, and we said a delete leaves a mark. This page shows that mark.
+We start from page 05, frame 1: every phone shows bread, milk and eggs. There is one milk card, Ana#1. Ana has not added milk again.
+
+### 1. Two things: a delete card and a hidden row <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
+
+![Left: the delete card, an envelope. It travels once, to every phone. Right: the hidden row, a grey row in Ben's phone. It stays.](pictures/10-deletes-1-two-things.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left: the delete card, an envelope. It travels once, to every phone. Right: the hidden row, a grey row in Ben's phone. It stays.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card says "delete milk (names Ana#1)". The grey row says "milk Ana#1 was deleted".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a delete card, then it keeps a grey row for each card the delete names.
+
+The delete card is a message. The grey row is a memory. They are easy to mix up, so the pictures draw them differently.
+
+### 2. Ben deletes milk <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
+
+![Before: Ben's phone shows bread, milk and eggs. He taps the trash can on milk. After: he sees bread and eggs. His phone keeps a grey row: milk Ana#1.](pictures/10-deletes-2-ben-deletes-milk.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Before: Ben's phone shows bread, milk and eggs. He taps the trash can on milk. After: he sees bread and eggs. His phone keeps a grey row: milk Ana#1.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The delete card "delete milk (names Ana#1)" goes to every phone. Each phone that gets it keeps the same grey row.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an item is deleted, then the screen drops it, but the phone keeps a grey row for it.
+
+### 3. A late card arrives <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
+
+![A second copy of the card + milk Ana#1 comes out of Cara's outbox, late. It reaches Ben's phone. What does Ben's phone do with it?](pictures/10-deletes-3-a-late-card.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** A second copy of the card "+ milk Ana#1" comes out of Cara's outbox, late. It reaches Ben's phone. What does Ben's phone do with it?
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** On page 04, Cara passed Ana's card on to Ben. One copy got stuck in her outbox. It is the same card, with the same id, Ana#1.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If cards can come late, by another way, or twice, then a deleted card can come back to a phone.
+
+On page 04, test 3, a phone ignored a card it already held. But Ben's phone no longer holds Ana#1: he deleted it. So what tells his phone to ignore it?
+
+### 4. With and without the grey row <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
+
+![Left, with the grey row: the late card is ignored, and milk stays gone. Right, without it: the late card is applied, and milk comes back.](pictures/10-deletes-4-with-and-without.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left, with the grey row: the late card is ignored, and milk stays gone. Right, without it: the late card is applied, and milk comes back.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Left: the grey row says Ana#1 was deleted, so the phone drops the card. Right: nothing says so, so the phone adds milk again.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a late card names a deleted card, then the grey row makes the phone ignore it.
+
+The amber boxes mark the row where the two endings differ: a grey row on the left, milk back on the right.
+Without the grey row, a deleted item comes back. Ben bought the milk. Nobody wanted it on the list again.
+
+### 5. Grey rows pile up <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
+
+![Ben's phone shows only bread. It keeps four grey rows: milk, eggs, jam and butter. Each day, one more delete adds one more grey row.](pictures/10-deletes-5-pile-up.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben's phone shows only bread. It keeps four grey rows: milk, eggs, jam and butter. Each day, one more delete adds one more grey row.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Four grey rows: milk Ana#1, eggs Ben#1, jam Cara#1, butter Cara#3. Every phone keeps the same four.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every delete leaves a grey row, then the list gets shorter, but the phone's data grows.
+
+A shopping list sees many deletes: you buy a thing, you delete it. After a year, the grey rows can be far more than the items you see.
+
+### 6. Cleanup <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
+
+![Ana, Ben and Cara each confirm: saw it, nothing older left to send. The grey row milk Ana#1 goes into the trash can. Ben's phone has 0 grey rows.](pictures/10-deletes-6-cleanup.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana, Ben and Cara each confirm: saw it, nothing older left to send. The grey row milk Ana#1 goes into the trash can. Ben's phone has 0 grey rows.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone tells the others which cards it has seen, and that its outbox holds no older card. Then no late copy of Ana#1 can still come.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone has seen the delete and sent its older cards, then the grey row can go.
+
+What if one phone stays offline for a week? Then the grey rows must wait for it. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.
+
+<sub>Small print: a grey row is also called a **tombstone**. The data on one phone is also called a **replica**.</sub>
 
 Next: Who uses one shopping list ("bread") in real apps?
 
 ---
 
-[Previous: 09 A server sets the order](09-a-server-sets-the-order.md) | [Contents](README.md) | [Next: 11 In real apps](11-in-real-apps.md)
+[⬅️ Previous: 09 A server sets the order](09-a-server-sets-the-order.md) | [📖 Contents](README.md) | [Next ➡️ 11 In real apps](11-in-real-apps.md)

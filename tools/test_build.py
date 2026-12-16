@@ -192,6 +192,16 @@ class Scenes(unittest.TestCase):
         self.assertIn('<symbol id="icon-add-wins"', out)
         self.assertIn(">Ana's phone<", out)
 
+    def test_hidden_row_gets_the_tombstone_icon(self):
+        from components import draw
+        f = draw.Frame("test", 1, [])
+        s, h = draw.phone(20, f.y, "Ben", [("bread", "n"), ("milk Ana#1", "t")])
+        f.add(s)
+        f.y += h
+        out = build.inline_icons(build.default_root(), f.svg(), "test")
+        self.assertIn('<symbol id="icon-tombstone"', out)
+        self.assertIn('stroke-dasharray="5 4"', out)
+
     def test_real_scenes_match_make_scenes(self):
         import make_scenes
         root = build.default_root()

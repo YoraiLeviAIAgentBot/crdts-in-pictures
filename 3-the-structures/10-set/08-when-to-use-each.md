@@ -106,7 +106,7 @@ Ana saw only the old card, Cara#3. Her delete card does not name Ben#3.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the latest decision is the truest one, then pick last writer wins.
 
-This needs clocks that are right. If Ben's phone clock runs an hour fast, his add looks later and wins. Page [13 Edge cases](13-edge-cases-and-recap.md) will show it. That page is coming.
+This needs clocks that are right. If Ben's phone clock runs two hours fast, his add says 8:00 and wins. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.
 
 
 ## Only grows
