@@ -124,7 +124,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
 
     </details>
 - **[Part 3. The eight structures](3-the-structures/README.md)**
-  - [Chapter 10. ](3-the-structures/10-set/README.md)
+  - [Chapter 10. Set](3-the-structures/10-set/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/10-set/01-the-setup.md)
@@ -142,7 +142,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/10-set/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 11. ](3-the-structures/11-flag/README.md)
+  - [Chapter 11. Flag](3-the-structures/11-flag/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/11-flag/01-the-setup.md)
@@ -160,7 +160,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/11-flag/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 12. ](3-the-structures/12-register/README.md)
+  - [Chapter 12. Register](3-the-structures/12-register/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/12-register/01-the-setup.md)
@@ -178,7 +178,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/12-register/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 13. ](3-the-structures/13-counter/README.md)
+  - [Chapter 13. Counter](3-the-structures/13-counter/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/13-counter/01-the-setup.md)
@@ -196,7 +196,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/13-counter/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 14. ](3-the-structures/14-map/README.md)
+  - [Chapter 14. Map](3-the-structures/14-map/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/14-map/01-the-setup.md)
@@ -214,7 +214,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/14-map/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 15. ](3-the-structures/15-text/README.md)
+  - [Chapter 15. Text](3-the-structures/15-text/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/15-text/01-the-setup.md)
@@ -232,7 +232,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/15-text/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 16. ](3-the-structures/16-tree/README.md)
+  - [Chapter 16. Tree](3-the-structures/16-tree/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/16-tree/01-the-setup.md)
@@ -250,7 +250,7 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
     - [13 Edge cases and recap](3-the-structures/16-tree/13-edge-cases-and-recap.md)
 
     </details>
-  - [Chapter 17. ](3-the-structures/17-graph/README.md)
+  - [Chapter 17. Graph](3-the-structures/17-graph/README.md)
     <details><summary>Pages</summary>
 
     - [01 The setup](3-the-structures/17-graph/01-the-setup.md)
@@ -334,6 +334,11 @@ Status: skeleton. The folders, the page list and the icons are in place. The pag
 - Each page is Markdown. Each picture is an SVG file, built from a scene file by `tools/build.py`.
 - Every icon is one file in [assets/icons](assets/README.md). Change one icon, run the build, and every picture with that icon changes.
 - Sources are links at the place where a fact is used.
+
+## Licence
+
+- The text and the pictures are under [Creative Commons Attribution 4.0](LICENSE) (CC BY 4.0). You may copy, change and share them, also for money. Name this book as the source and link to the licence.
+- The build tools in [tools/](tools/) are under the [MIT licence](tools/LICENSE).
 
 
 ---

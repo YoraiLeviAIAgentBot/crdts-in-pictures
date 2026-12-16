@@ -15,4 +15,4 @@ Next: What could a team do?
 
 ---
 
-[Previous: Chapter 11: ](README.md) | [Contents](README.md) | [Next: 02 All the options](02-all-the-options.md)
+[Previous: Chapter 11: Flag](README.md) | [Contents](README.md) | [Next: 02 All the options](02-all-the-options.md)

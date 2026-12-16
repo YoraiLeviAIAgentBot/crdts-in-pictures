@@ -13,4 +13,4 @@ Next: (to the next structure chapter)
 
 ---
 
-[Previous: 12 The market](12-the-market.md) | [Contents](README.md) | [Next: Chapter 13: ](../13-counter/README.md)
+[Previous: 12 The market](12-the-market.md) | [Contents](README.md) | [Next: Chapter 13: Counter](../13-counter/README.md)

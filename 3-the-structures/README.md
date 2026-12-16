@@ -6,14 +6,14 @@ For each kind of data: what it is, every rule, an example per rule, the apps tha
 
 Every structure chapter has the same 13 pages. Once you know the pattern, you can read fast.
 
-- [Chapter 10: ](10-set/README.md): a list of things, where order does not matter
-- [Chapter 11: ](11-flag/README.md): one on/off box
-- [Chapter 12: ](12-register/README.md): one value
-- [Chapter 13: ](13-counter/README.md): one number that goes up and down
-- [Chapter 14: ](14-map/README.md): a card of named boxes
-- [Chapter 15: ](15-text/README.md): a row of letters
-- [Chapter 16: ](16-tree/README.md): folders inside folders
-- [Chapter 17: ](17-graph/README.md): things joined by links
+- [Chapter 10: Set](10-set/README.md): a list of things, where order does not matter
+- [Chapter 11: Flag](11-flag/README.md): one on/off box
+- [Chapter 12: Register](12-register/README.md): one value
+- [Chapter 13: Counter](13-counter/README.md): one number that goes up and down
+- [Chapter 14: Map](14-map/README.md): a card of named boxes
+- [Chapter 15: Text](15-text/README.md): a row of letters
+- [Chapter 16: Tree](16-tree/README.md): folders inside folders
+- [Chapter 17: Graph](17-graph/README.md): things joined by links
 
 ## The 13 pages of every structure chapter
 
@@ -38,4 +38,4 @@ The question this part leaves: Are there more kinds than these eight?
 
 ---
 
-[Previous: 06 The strip outside CRDTs](../2-the-map/09-every-shape-and-rule/06-outside-crdts.md) | [Contents](../README.md) | [Next: Chapter 10: ](10-set/README.md)
+[Previous: 06 The strip outside CRDTs](../2-the-map/09-every-shape-and-rule/06-outside-crdts.md) | [Contents](../README.md) | [Next: Chapter 10: Set](10-set/README.md)

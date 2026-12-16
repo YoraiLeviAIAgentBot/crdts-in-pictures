@@ -33,7 +33,7 @@ They must never have to guess what a word, an icon or a step means.
 15. **Say "not found" or "not checked"** when that is the truth. Never guess.
 16. **Explain, never promise.** Do not write "the smarter way" unless the same step shows why.
 17. **The last line names the next question.** Every page ends with "Next: ..." and the question the next page answers, then the footer "Previous | Contents | Next".
-18. **No project-internal words.** No names of people who made the book, no task numbers, no file names of drafts, no "note 12", no team slang. Write "the user" or "a team", never a real person, unless a source names them in public.
+18. **No project-internal words.** No names of people who made the book, no task numbers, no file names of drafts, no pointers to private notes, no team slang. Write "the user" or "a team", never a real person, unless a source names them in public.
 
 ### One example per rule (before and after)
 
