@@ -34,11 +34,12 @@ Page [03 The picture key](03-the-picture-key.md) shows every icon and badge.
 
 ## Three ways to read
 
-1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. These pages are written. The other chapters are coming.
-2. **Full path.** Read the book from the front to the back.
+1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. Then read on to pages 09 to 13. All 13 pages of chapter 10 are written.
+2. **Full path.** Read the book from the front to the back. Written now: Part 0, Part 1 chapters 01 to 05, and chapter 10 Set.
 3. **"I need one structure."** Read Part 0, then your one structure chapter. Each structure chapter stands alone.
 
 The [contents](../README.md) has a link to every chapter.
+These parts are coming: Part 1 chapters 06 to 08, Part 2, chapters 11 to 17 of Part 3, Part 4 and Part 5. A page that is not written yet says "This page is coming."
 
 ## Pages you can skip
 
@@ -50,7 +51,7 @@ Under the badge, one line sums up the page. A link jumps to the next page you mu
 
 ## Where the word "CRDT" comes
 
-You do not need the word "CRDT" at the start. It gets its name on page 04 of chapter 10 Set.
+You do not need the word "CRDT" at the start. It gets its name on page 05 of chapter 03 in Part 1. If you start with chapter 10 Set, it gets its name on page 04.
 Until then, we say what the phones do in plain words.
 
 At the end of each page, one line names the question that the next page answers.

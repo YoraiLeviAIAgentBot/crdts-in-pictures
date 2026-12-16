@@ -4,9 +4,12 @@ A picture book about how apps keep shared data in step when people edit at the s
 
 It is for people who are not engineers, and for juniors. You can read it after a lecture, or on your own.
 Each idea is a short story with Ana, Ben and Cara, three people who share one thing on their phones.
-"CRDT" is the name of one family of answers. You meet the word on page 04 of chapter 10 Set. You do not need it before.
+"CRDT" is the name of one family of answers. You meet the word on page 05 of chapter 03 (Part 1), or on page 04 of chapter 10 Set if you start there. You do not need it before.
 
-Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written. The other pages are coming.
+Status: being written.
+
+- Written now: Part 0; Part 1, chapters 01 to 05; chapter 10 (Set), pages 01 to 13.
+- Coming: Part 1, chapters 06 to 08; Part 2; chapters 11 to 17 of Part 3; Part 4; Part 5. Each of these pages says "This page is coming."
 
 ## What is inside
 
@@ -18,8 +21,8 @@ Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written
 
 ## Three ways to read
 
-1. **Lecture path.** Read [Part 0](0-start-here/README.md), then pages [01](3-the-structures/10-set/01-the-setup.md) to [08](3-the-structures/10-set/08-when-to-use-each.md) of chapter [10 Set](3-the-structures/10-set/README.md). These pages are written. The other chapters are coming.
-2. **Full path.** Read front to back, from [Part 0](0-start-here/README.md) to [Part 5](5-choosing/README.md).
+1. **Lecture path.** Read [Part 0](0-start-here/README.md), then pages [01](3-the-structures/10-set/01-the-setup.md) to [08](3-the-structures/10-set/08-when-to-use-each.md) of chapter [10 Set](3-the-structures/10-set/README.md). Then read on to pages [09](3-the-structures/10-set/09-a-server-sets-the-order.md) to [13](3-the-structures/10-set/13-edge-cases-and-recap.md). All 13 pages of chapter 10 are written.
+2. **Full path.** Read front to back, from [Part 0](0-start-here/README.md) to [Part 5](5-choosing/README.md). Written now: Part 0, [Part 1](1-the-idea/README.md) chapters 01 to 05, and chapter 10 Set. Part 1 chapters 06 to 08 come next.
 3. **"I need one structure."** Read [Part 0](0-start-here/README.md), then your one [structure chapter](3-the-structures/README.md). Each structure chapter stands alone.
 
 ## Contents

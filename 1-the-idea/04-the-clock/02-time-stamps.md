@@ -35,9 +35,9 @@ This time is a **time stamp** 🕓. Way 1 in [chapter 02](../02-three-ways-to-sh
 
 ### 3. Each phone compares the times <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
 
-![On each phone, the delete card at 7:00 beats the add card at 6:00. Milk goes on all three phones.](pictures/02-time-stamps-3-each-phone-decides.svg)
+![On each phone, the delete card at 7:00 beats the add card at 6:00. Milk leaves all three phones.](pictures/02-time-stamps-3-each-phone-decides.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** On each phone, the delete card at 7:00 beats the add card at 6:00. Milk goes on all three phones.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** On each phone, the delete card at 7:00 beats the add card at 6:00. Milk leaves all three phones.
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's phone got the delete card last, and 7:00 is later. Ben's phone got Ana's card last, but its time, 6:00, is earlier. Cara's phone decides like Ben's.
 

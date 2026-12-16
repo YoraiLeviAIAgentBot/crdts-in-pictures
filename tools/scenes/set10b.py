@@ -1,7 +1,7 @@
 """Scenes of chapter 10 (Set), pages 09 to 13: one picture per frame.
 
 Same story and ids as tools/scenes/set10.py (pages 01 to 08). New cards here go on counting:
-Ana#6 is tea (page 09 and page 13), Ben#5 and Cara#4 are rice, Ben#6 deletes rice, Ben#7 is Ben's rice again, Ben#8 deletes tea (page 13).
+Cara#2 is butter (page 08). Ana#6 is tea (page 09 and page 13), Ben#5 and Cara#3 are rice, Ben#6 deletes rice, Ben#7 is Ben's rice again, Ben#8 deletes tea (page 13).
 A hidden row is a phone row of style "t": grey, dashed, with the tombstone icon.
 The app scenes of page 11 are sketches of app screens: no logos.
 scenes() returns {name: svg text}; tools/make_scenes.py writes them to 3-the-structures/10-set/pictures/src/.
@@ -170,10 +170,10 @@ def p10():
     band(f, [(DEL, BEN)], "The delete card goes out to every phone. Each phone that gets it keeps the same grey row.")
     o["10-deletes-2-ben-deletes-milk"] = f.svg()
 
-    f = Frame("A late card arrives: a second copy of + milk Ana#1. It was stuck in Cara's outbox", 3, HB)
+    f = Frame("Ana's signal comes back. Her outbox sends + milk Ana#1 to Ben again, late", 3, HB)
     y = f.y + 10
-    person(f, "Cara", 70, y + 40, 50)
-    f.add(T("Cara's outbox", 96, y + 120, 21, CARA, True, "middle"))
+    person(f, "Ana", 70, y + 40, 50)
+    f.add(T("Ana's outbox", 96, y + 120, 21, ANA, True, "middle"))
     f.add(D.chip(170, y + 50, "+ milk Ana#1", ANA)[0])
     f.add(D.arrow(350, y + 67, 470, y + 67, ANA, 4))
     f.add(T("late", 410, y + 100, 21, GREY, True, "middle"))
@@ -181,7 +181,7 @@ def p10():
     f.add(s)
     f.y = y + h + 16
     question(f, "What does Ben's phone do with it?")
-    band(f, [("+ milk Ana#1, again", ANA)], "Cara passed Ana's card on, as on page 04. Her copy was slow. It is the same card, with the same id.")
+    band(f, [("+ milk Ana#1, again", ANA)], "Ben's got it never reached Ana: she had no signal. So the card stayed in her outbox. Same card, same id.")
     o["10-deletes-3-a-late-card"] = f.svg()
 
     f = Frame("The same late card on two phones: with the grey row, and without it", 4, HB)
@@ -213,7 +213,7 @@ def p10():
 
     f = Frame("Grey rows pile up: every delete leaves one, in every phone", 5, HB)
     y = f.y
-    s, h = D.phone(24, y, "Ben", [("bread", N), ("milk Ana#1", HID), ("eggs Ben#1", HID), ("jam Cara#1", HID), ("butter Cara#3", HID)], 280)
+    s, h = D.phone(24, y, "Ben", [("bread", N), ("milk Ana#1", HID), ("eggs Ben#1", HID), ("jam Cara#1", HID), ("butter Cara#2", HID)], 280)
     f.add(s)
     f.add(D.lines("The screen shows one item. The phone keeps four grey rows.", 24, y + h + 4, 20, 300, GREY, True, 25)[0])
     bx, by = 380, y + 20
@@ -229,20 +229,22 @@ def p10():
     band(f, [("4 deletes = 4 grey rows", GREY_ROW)], "The grey rows cost memory on every phone, and time to send.")
     o["10-deletes-5-pile-up"] = f.svg()
 
-    f = Frame("Cleanup: every phone confirms it saw the delete. Then the grey row can go", 6, HB)
+    f = Frame("Cleanup: every phone confirms it saw the four deletes. Then the four grey rows can go", 6, HB)
     y = f.y + 6
     for i, who in enumerate(("Ana", "Ben", "Cara")):
         x = 40 + i * 110
         person(f, who, x, y, 44)
         f.add(D.tick(x + 6, y + 70) + T("saw it", x + 22, y + 120, 20, GRN, True, "middle"))
     f.add(D.arrow(360, y + 50, 410, y + 50, GRN, 4))
-    f.add(D.icon("trash", 420, y + 10, 60)[0] + D.chip(400, y + 84, "milk Ana#1", GREY_ROW, 19)[0])
+    f.add(D.icon("trash", 440, y - 4, 60)[0])
+    for k, g in enumerate(("milk Ana#1", "eggs Ben#1", "jam Cara#1", "butter Cara#2")):
+        f.add(D.chip(392, y + 66 + k * 40, g, GREY_ROW, 18, 164)[0])
     f.add(D.arrow(560, y + 50, 610, y + 50, GRN, 4))
     s, h = D.phone(630, y - 10, "Ben", [("bread", N)], 240)
     f.add(s + T("0 grey rows", 750, y - 10 + h + 26, 21, GRN, True, "middle"))
-    f.y = y + max(h + 30, 140)
-    caption(f, "Every phone has seen the delete, and has no old card left to send. So no late copy of Ana#1 can still come.", INK, 21)
-    band(f, [("saw it: Ana, Ben, Cara", GRN), ("grey row: removed", GREY_ROW)], "Each phone tells the others two things: the cards it has seen, and that its outbox holds no older card.")
+    f.y = y + max(h + 30, 66 + 4 * 40 + 10)
+    caption(f, "Every phone has seen all four deletes, and has no older card left to send. So no late copy can still come.", INK, 21)
+    band(f, [("saw it: Ana, Ben, Cara", GRN), ("grey rows: all four removed", GREY_ROW)], "Each phone tells the others two things: the cards it has seen, and that its outbox holds no older card.")
     o["10-deletes-6-cleanup"] = f.svg()
     return o
 
@@ -335,13 +337,13 @@ def p13():
     db = ["deltas"]
     f = Frame("Edge case 1: Ben and Cara both add rice. A set shows rice once", 1, db)
     y = f.y + 10
-    f.add(D.tchip(30, y, "+ rice Ben#5", BEN, "9:00")[0] + D.tchip(30, y + 50, "+ rice Cara#4", CARA, "9:00")[0])
+    f.add(D.tchip(30, y, "+ rice Ben#5", BEN, "9:00")[0] + D.tchip(30, y + 50, "+ rice Cara#3", CARA, "9:00")[0])
     f.add(D.arrow(300, y + 42, 380, y + 42))
     s, h = D.phone(400, y - 20, "Every", [("bread", N), ("rice", H)], 240, GREY, title="Every phone")
     f.add(s + D.tick(670, y + 30) + T("one rice row", 740, y + 100, 21, GRN, True, "middle"))
     f.y = y - 20 + h + 14
     caption(f, "A set holds each thing once. Behind the one row, the phone keeps both cards. A bag would show two rows.", INK, 21)
-    band(f, [("+ rice Ben#5", BEN), ("+ rice Cara#4", CARA)], "Two adds of one thing are not a clash. Nothing to settle.")
+    band(f, [("+ rice Ben#5", BEN), ("+ rice Cara#3", CARA)], "Two adds of one thing are not a clash. Nothing to settle.")
     o["13-edge-cases-and-recap-1-same-add"] = f.svg()
 
     f = Frame("Edge case 2: Ben deletes rice, then adds it again. His new card stays on every phone", 2, db)
@@ -350,11 +352,11 @@ def p13():
         yy = y + i * 110
         f.add(f'<circle cx="38" cy="{yy+14}" r="14" fill="{INK}"/>' + T(str(n), 38, yy + 21, 18, "#fff", True, "middle"))
         f.add(T(t, 62, yy + 22, 21, BEN, True))
-        f.add(D.tchip(62, yy + 40, "delete rice Ben#6 (names Ben#5, Cara#4)" if n == 1 else "+ rice Ben#7", BEN, "9:30" if n == 1 else "9:40", 19)[0])
+        f.add(D.tchip(62, yy + 40, "delete rice Ben#6 (names Ben#5, Cara#3)" if n == 1 else "+ rice Ben#7", BEN, "9:30" if n == 1 else "9:40", 19)[0])
     f.y = y + 220
     caption(f, "Ben#7 is a new card. The delete card does not name it. Ben made it after he saw his own delete.", INK, 21)
     caption(f, "So every rule keeps it: add wins, remove wins and last writer wins.", GRN, 21)
-    band(f, [("removed: Ben#5, Cara#4", RED), ("kept: + rice Ben#7", GRN)],
+    band(f, [("removed: Ben#5, Cara#3", RED), ("kept: + rice Ben#7", GRN)],
          "Remove wins removes only adds made without knowing about the delete. Ben knew.")
     o["13-edge-cases-and-recap-2-delete-then-add"] = f.svg()
 
@@ -365,7 +367,7 @@ def p13():
     f.add(T("2  then, late, the add card", 24, y + 122, 21, ANA, True))
     f.add(D.chip(80, y + 140, "+ tea Ana#6", ANA, 19)[0])
     f.add(D.arrow(300, y + 157, 330, y + 157, GREY, 3) + T("ignored", 340, y + 164, 21, GRN, True))
-    s, h = D.phone(500, y, "Cara", [("bread", N), ("tea Ana#6", HID)], 260)
+    s, h = D.phone(500, y, "Cara", [("bread", N), ("rice", N), ("rice Ben#5", HID), ("rice Cara#3", HID), ("tea Ana#6", HID)], 260)
     f.add(s)
     f.add(D.lines("Cara never saw tea. Her phone still keeps the grey row. So the late add is ignored.", 500, y + h + 4, 20, 380, GREY, True, 25)[0])
     f.y = y + max(h + 90, 200) + 20
@@ -381,7 +383,7 @@ def p13():
             f.add(D.tick(x + 6, y + 70) + T("saw it", x + 22, y + 120, 20, GRN, True, "middle"))
         else:
             f.add(D.use("offline", x - 4, y + 60, 50, 42) + T("not yet", x + 22, y + 120, 20, RED, True, "middle"))
-    s, h = D.phone(430, y - 10, "Ana", [("bread", N), ("milk Ana#1", HID), ("eggs Ben#1", HID), ("jam Cara#1", HID)], 260)
+    s, h = D.phone(430, y - 10, "Ana", [("bread", N), ("rice", N), ("rice Ben#5", HID), ("rice Cara#3", HID), ("tea Ana#6", HID)], 260)
     f.add(s)
     f.add(T("cannot go yet", 560, y - 10 + h + 26, 21, RED, True, "middle"))
     f.y = y + h + 40
@@ -396,7 +398,7 @@ def p13():
     f.add(s)
     f.y += h + 10
     f.y = D.decide(f, [("+ butter Ben#4", BEN, "8:00", "wins", RED, "It really was 6:00. His wrong clock wrote 8:00."),
-                       ("delete butter Ana#5 (names Cara#3)", ANA, "7:00", "loses", RED, "Ana bought butter. Her delete looks older.")], card_w=330, res_w=100)
+                       ("delete butter Ana#5 (names Cara#2)", ANA, "7:00", "loses", RED, "Ana bought butter. Her delete looks older.")], card_w=330, res_w=100)
     s, h = D.phone(24, f.y, "Every", [("bread", N), ("butter", H)], 240, GREY, title="Every phone")
     f.add(s)
     f.add(D.lines("Butter stays on the list. Someone buys it a second time.", 300, f.y + 40, 22, 560, RED, True)[0])

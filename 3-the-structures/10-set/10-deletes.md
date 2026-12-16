@@ -38,13 +38,13 @@ The delete card is a message. The grey row is a memory. They are easy to mix up,
 
 ### 3. A late card arrives <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![A second copy of the card + milk Ana#1 comes out of Cara's outbox, late. It reaches Ben's phone. What does Ben's phone do with it?](pictures/10-deletes-3-a-late-card.svg)
+![Ana's signal comes back. Her outbox sends the card + milk Ana#1 to Ben again, late. Ben's phone shows bread and eggs, and keeps the grey row milk Ana#1. What does Ben's phone do with the card?](pictures/10-deletes-3-a-late-card.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** A second copy of the card "+ milk Ana#1" comes out of Cara's outbox, late. It reaches Ben's phone. What does Ben's phone do with it?
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana's signal comes back. Her outbox sends the card "+ milk Ana#1" to Ben again, late. What does Ben's phone do with it?
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** On page 04, Cara passed Ana's card on to Ben. One copy got stuck in her outbox. It is the same card, with the same id, Ana#1.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** On page 04, Ana's card reached Ben through Cara. Ben's phone said "got it". Ana had no signal, so his "got it" did not reach her. The card stayed in Ana's outbox. Then Ben deleted milk, in frame 2. Now Ana's signal is back, and her outbox sends Ana#1 to Ben again. It is the same card, with the same id.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If cards can come late, by another way, or twice, then a deleted card can come back to a phone.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone has not heard "got it" from every phone, then it sends the card again. So a deleted card can come back to a phone.
 
 On page 04, test 3, a phone ignored a card it already held. But Ben's phone no longer holds Ana#1: he deleted it. So what tells his phone to ignore it?
 
@@ -67,7 +67,7 @@ Without the grey row, a deleted item comes back. Ben bought the milk. Nobody wan
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben's phone shows only bread. It keeps four grey rows: milk, eggs, jam and butter. Each day, one more delete adds one more grey row.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Four grey rows: milk Ana#1, eggs Ben#1, jam Cara#1, butter Cara#3. Every phone keeps the same four.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Four grey rows: milk Ana#1, eggs Ben#1, jam Cara#1, butter Cara#2. Every phone keeps the same four.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every delete leaves a grey row, then the list gets shorter, but the phone's data grows.
 
@@ -75,13 +75,15 @@ A shopping list sees many deletes: you buy a thing, you delete it. After a year,
 
 ### 6. Cleanup <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Ana, Ben and Cara each confirm: saw it, nothing older left to send. The grey row milk Ana#1 goes into the trash can. Ben's phone has 0 grey rows.](pictures/10-deletes-6-cleanup.svg)
+![Ana, Ben and Cara each confirm: saw all four deletes, nothing older left to send. The four grey rows milk Ana#1, eggs Ben#1, jam Cara#1 and butter Cara#2 go into the trash can. Ben's phone has 0 grey rows.](pictures/10-deletes-6-cleanup.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana, Ben and Cara each confirm: saw it, nothing older left to send. The grey row milk Ana#1 goes into the trash can. Ben's phone has 0 grey rows.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana, Ben and Cara each confirm: saw all four deletes, nothing older left to send. The four grey rows go into the trash can. Ben's phone has 0 grey rows.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone tells the others which cards it has seen, and that its outbox holds no older card. Then no late copy of Ana#1 can still come.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone tells the others which cards it has seen, and that its outbox holds no older card. Then no late copy of milk Ana#1, eggs Ben#1, jam Cara#1 or butter Cara#2 can still come. So all four grey rows go, on every phone.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone has seen the delete and sent its older cards, then the grey row can go.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone has seen a delete and sent its older cards, then the grey row of that delete can go.
+
+Here every phone confirmed all four deletes, so all four grey rows go. If a phone had not confirmed one delete yet, then only that grey row would stay.
 
 What if one phone stays offline for a week? Then the grey rows must wait for it. Page [13 Edge cases](13-edge-cases-and-recap.md) shows it.
 

@@ -53,15 +53,17 @@ Why does Ana#2 stay? Ben never saw it. His delete card cannot name a card he nev
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs, jam and milk. Milk stays on every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: milk Ana#2 and jam Cara#1. Ana#1 is gone, as Ben asked.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same three cards: "+ eggs Ben#1", "+ milk Ana#2" and "+ jam Cara#1". Ana#1 is gone, as Ben asked. Each phone keeps one grey row: milk Ana#1 was deleted.
+
+The delete card Ben#2 is not kept. Each phone applied it. It left the outboxes when every phone said "got it". The grey row is what stays. Page [10](10-deletes.md) shows why.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete removes only what its writer saw, then nothing Ana added is lost.
 
 ## Rule 2: remove wins <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
-Remove wins reads the delete card as "no milk". It removes every milk card, also the ones Ben never saw.
+Remove wins reads the delete card as "no milk". It removes the cards it names. It also removes every milk add made without knowing about the delete.
 
-The rule in one line: If a delete and an add clash, then the delete removes every card of that thing.
+The rule in one line: If an add was made without knowing about a delete, then the delete removes it too.
 
 ### 1. Who has what <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
@@ -85,15 +87,16 @@ The rule in one line: If a delete and an add clash, then the delete removes ever
 
 ### 3. Each phone decides <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
-![Each phone looks at the delete card. It says: delete milk. Each phone removes every milk card. Jam stays.](pictures/06-each-rule-remove-wins-3-each-phone-decides.svg)
+![Each phone looks at the delete card. It says: delete milk. Each phone removes Ana#1 and Ana#2. Jam stays.](pictures/06-each-rule-remove-wins-3-each-phone-decides.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone looks at the delete card. It says: delete milk. Each phone removes every milk card. Jam stays.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone looks at the delete card. It says: delete milk. Each phone removes Ana#1 and Ana#2. Jam stays.
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Removed: milk Ana#1 and "+ milk Ana#2". Kept: "+ jam Cara#1".
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card names a thing, then every add of that thing goes. The time does not matter.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an add of the same thing was made without knowing about the delete, then it goes too.
 
-Ben never saw Ana#2. Remove wins removes it anyway.
+Ana made Ana#2 at 6:00, offline. She did not know about Ben's delete. So remove wins removes Ana#2 too.
+An add made after its writer saw the delete is not removed. Page [13, edge case 2](13-edge-cases-and-recap.md) shows one: Ben deletes rice, then adds it again.
 
 ### 4. The end <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
@@ -101,9 +104,11 @@ Ben never saw Ana#2. Remove wins removes it anyway.
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs and jam. Milk is gone on every phone, also Ana's new milk.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: jam Cara#1, and no milk card.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same two cards: "+ eggs Ben#1" and "+ jam Cara#1". No milk card is left. Each phone keeps two grey rows: milk Ana#1 and milk Ana#2 were deleted.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete removes every add of a thing, then Ana's new milk is lost too.
+The delete card Ben#2 is not kept. Each phone applied it. It left the outboxes when every phone said "got it".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete also removes the adds made without knowing about it, then Ana's new milk is lost too.
 
 ## Rule 3: last writer wins <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
 
@@ -147,7 +152,9 @@ The rule in one line: If two cards change the same item, then the card with the 
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone shows bread, eggs and jam. Milk is gone: Ben's delete at 7:00 was later.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same cards: jam Cara#1, and no milk card.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same two cards: "+ eggs Ben#1" and "+ jam Cara#1". No milk card is left. For milk, each phone keeps one grey row with the time of the delete: milk was deleted at 7:00. A late milk card with an earlier time still loses to it.
+
+The delete card Ben#2 is not kept. Each phone applied it. It left the outboxes when every phone said "got it".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the later edit decides, then other times give another ending. Page 07 shows it.
 

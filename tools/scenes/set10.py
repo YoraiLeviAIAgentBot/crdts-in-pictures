@@ -3,8 +3,8 @@
 The story: Ana, Ben and Cara share one shopping list ("bread"). Times: Ana 6:00, Ben 7:00, Cara 8:00.
 Ids mean one card on every page: Ana#1 Ana's first milk, Ben#1 Ben's eggs, Ana#2 Ana's second milk, Cara#1 jam.
 Every card has its own id, also a delete card: Ben#2 is Ben's delete of milk.
-Later cards go on counting: Cara#2 is Cara's what-if milk (page 05); Ana#3 and Ben#3 add Dan, Ana#4 deletes Dan;
-Cara#3 and Ben#4 add butter, Ana#5 deletes butter (page 08).
+Later cards go on counting: Ana#3 and Ben#3 add Dan, Ana#4 deletes Dan;
+Cara#2 and Ben#4 add butter, Ana#5 deletes butter (page 08). Cara has no other card on the clash day: Cara#1 is her jam.
 A delete card is written "delete milk Ben#2 (names Ana#1)": its own id, then the ids of the cards it removes.
 scenes() returns {name: svg text}; tools/make_scenes.py writes them to 3-the-structures/10-set/pictures/src/.
 """
@@ -112,7 +112,7 @@ TREE = [
     (1, "server", "2b  A server sets the order", "The server numbers every change. Every phone follows."),
     (0, "delta-card", "3  Deltas", "Send only the change. If two deltas clash, a tie rule decides:"),
     (1, "add-wins", "Add wins", "A delete removes only what its writer saw."),
-    (1, "remove-wins", "Remove wins", "A delete removes every add of that thing."),
+    (1, "remove-wins", "Remove wins", "A delete also removes adds made without knowing about it."),
     (1, "last-writer-wins", "Last writer wins", "For each item, the later change stays."),
     (1, "only-grows", "Only grows", "Nobody can delete. The list only gets longer."),
 ]
@@ -420,15 +420,22 @@ def p05():
     band(f, [A2, B1, C1], "Three cards wait in three outboxes. Two of them are about milk.")
     o["05-the-clash-4-the-clash"] = f.svg()
 
-    f = Frame("Cara's question: what if Cara also adds milk, after her jam? One milk row or two?", 5, cb)
-    y = f.y + 10
-    f.add(D.tchip(40, y, "+ milk Ana#2", ANA, "6:00")[0] + D.tchip(40, y + 50, "+ milk Cara#2", CARA, "8:30")[0])
-    f.add(D.arrow(320, y + 42, 400, y + 42))
-    s, h = D.phone(420, y - 20, "Cara", START + [("jam", N)], 240)
-    f.add(s + D.tick(690, y + 50) + T("one milk row", 760, y + 110, 22, GRN, True, "middle"))
-    f.y = y - 20 + h + 14
-    caption(f, "A set holds each thing once. Behind the one row, the phone keeps both cards.", INK, 22)
-    band(f, [("+ milk Ana#2", ANA), ("+ milk Cara#2", CARA)], "Two adds of the same thing are not a clash. Only an add and a delete clash.")
+    f = Frame("Cara's question: one milk row or two? Here the app uses the rule add wins", 5, cb)
+    y = f.y + 4
+    f.add(T("The signal comes back. Two milk cards reach Cara:", 24, y + 22, 22, INK, True))
+    y += 40
+    f.add(D.tchip(40, y, "+ milk Ana#2", ANA, "6:00")[0])
+    f.add(D.icon("delete-card", 24, y + 48, 36)[0] + D.tchip(72, y + 50, DEL, BEN, "7:00")[0])
+    f.y = y + 104
+    f.y = D.decide(f, [("milk Ana#1", ANA, None, "removed", RED, "Ben's delete card names it. It becomes a grey row."),
+                       ("+ milk Ana#2", ANA, "6:00", "kept", GRN, "Ben's delete card does not name it. Ben never saw it.")])
+    y = f.y + 4
+    s, h = D.phone(40, y, "Cara", START + [("jam", N)], 250)
+    f.add(s + D.tick(320, y + 92))
+    f.add(D.lines("Cara's phone shows one milk row. Behind it is one add card: Ana#2.", 380, y + 40, 22, 480, GRN, True)[0])
+    f.add(D.lines("Before the delete came, two add cards stood behind the one row: Ana#1 and Ana#2.", 380, y + 130, 21, 480, INK, True)[0])
+    f.y = y + h + 14
+    band(f, [A2, B1], "Two adds of the same thing are not a clash. Only an add and a delete clash.")
     o["05-the-clash-5-one-milk-or-two"] = f.svg()
     return o
 
@@ -460,10 +467,25 @@ def f_travel(n, bid, t, cards=(A2, B1, C1), people=("Ana", "Ben", "Cara")):
     return f.svg()
 
 
-def f_end(n, bid, t, rows, kept, lost, msg, col, lost_label="Lost:"):
+def f_end(n, bid, t, rows, kept, lost, msg, col, lost_label="Lost:", grey=None):
     f = Frame(t, n, [bid])
     f.y += D.phones_row(f, [("Ana", rows), ("Ben", rows), ("Cara", rows)], f.y, 250, 40) + 12
-    kept_lost(f, kept, lost, lost_label)
+    if grey is None:
+        kept_lost(f, kept, lost, lost_label)
+    else:
+        kept_lost(f, kept, [])
+        if lost:
+            kept_lost(f, [], lost, lost_label)
+        x = 24
+        gl = "Grey row:" if len(grey) == 1 else "Grey rows:"
+        f.add(T(gl, x, f.y + 25, 22, GREY, True))
+        x += D.tw(gl, 22) + 14
+        for g in grey:
+            s, w = D.chip(x, f.y, g, D.GREY_ROW)
+            f.add(s)
+            x += w + 10
+        f.y += 48
+        caption(f, "The delete card Ben#2 is not kept. Each phone applied it. It left the outboxes when every phone said got it.", INK, 20)
     caption(f, msg, col, 23)
     return f.svg()
 
@@ -487,18 +509,20 @@ def p06():
     band(f, [("removed: milk Ana#1", RED), ("kept: + milk Ana#2", GRN), ("kept: + jam Cara#1", GRN)])
     o["06-each-rule-add-wins-3-each-phone-decides"] = f.svg()
     o["06-each-rule-add-wins-4-the-end"] = f_end(4, "deltas--add-wins", "Every phone shows bread, eggs, jam and milk. Nothing Ana added is lost",
-                                                END_KEEP, ["milk Ana#2", "jam"], ["milk Ana#1"], "Milk stays on every phone. Nothing Ana added is lost.", GRN,
-                                                "Removed, as Ben asked:")
+                                                END_KEEP, ["+ eggs Ben#1", "+ milk Ana#2", "+ jam Cara#1"], ["milk Ana#1"], "Milk stays on every phone. Nothing Ana added is lost.", GRN,
+                                                "Removed, as Ben asked:", grey=["milk Ana#1"])
 
-    f = Frame("Remove wins: a delete of milk removes every milk card, also the one Ben never saw", 3, ["deltas--remove-wins"])
+    f = Frame("Remove wins: the delete also removes every milk add made without knowing about it", 3, ["deltas--remove-wins"])
     f.add(D.icon("delete-card", 24, f.y, 40)[0] + T("The delete card says: delete milk", 96, f.y + 30, 22, BEN, True))
     f.y += 56
     f.y = D.decide(f, [("milk Ana#1", ANA, None, "removed", RED, "Ben saw this card. His delete card names it, so it goes."),
-                       ("+ milk Ana#2", ANA, "6:00", "removed", RED, "Ben never saw it. Remove wins removes it anyway. The time does not matter."), JAM])
-    band(f, [("removed: every milk card", RED), ("kept: + jam Cara#1", GRN)])
+                       ("+ milk Ana#2", ANA, "6:00", "removed", RED, "Ana made it without knowing about the delete. So remove wins removes it too."), JAM])
+    band(f, [("removed: milk Ana#1, + milk Ana#2", RED), ("kept: + jam Cara#1", GRN)],
+         "An add made after its writer saw the delete would stay. Page 13 shows one.")
     o["06-each-rule-remove-wins-3-each-phone-decides"] = f.svg()
     o["06-each-rule-remove-wins-4-the-end"] = f_end(4, "deltas--remove-wins", "Every phone shows bread, eggs and jam. Milk is gone, also Ana's new milk",
-                                                   END_GONE, ["jam"], ["milk Ana#2"], "Milk is gone on every phone. Ana's new milk is lost.", RED)
+                                                   END_GONE, ["+ eggs Ben#1", "+ jam Cara#1"], ["milk Ana#1", "milk Ana#2"], "Milk is gone on every phone. Ana's new milk is lost.", RED,
+                                                   "Removed:", grey=["milk Ana#1", "milk Ana#2"])
 
     f = Frame("Last writer wins: two cards touch milk. The later one, Ben's at 7:00, decides", 3, ["deltas--last-writer-wins"])
     s, h = D.timeline(24, f.y, f.w - 48, 5, 9, [("Ana", ANA, 6), ("Ben", BEN, 7), ("Cara", CARA, 8)])
@@ -510,7 +534,8 @@ def p06():
     band(f, [("milk: 7:00 wins", BEN), ("jam: kept", CARA)], "The rule looks at the item, milk, and at the times. It does not look at the ids.")
     o["06-each-rule-last-writer-wins-3-each-phone-decides"] = f.svg()
     o["06-each-rule-last-writer-wins-4-the-end"] = f_end(4, "deltas--last-writer-wins", "Every phone shows bread, eggs and jam. Milk is gone: Ben's 7:00 delete was later",
-                                                        END_GONE, ["jam"], ["milk Ana#2"], "Milk is gone: the later edit, Ben's at 7:00, decides.", RED)
+                                                        END_GONE, ["+ eggs Ben#1", "+ jam Cara#1"], ["milk Ana#1", "milk Ana#2"], "Milk is gone: the later edit, Ben's at 7:00, decides.", RED,
+                                                        "Removed:", grey=["milk, deleted at 7:00"])
 
     gb = ["deltas--only-grows"]
     f = Frame("Only grows: Ben's phone has no trash can. He can only add", 1, gb)
@@ -620,8 +645,8 @@ def p07():
     f = Frame("Each rule decides about milk: remove wins ignores the time, last writer wins follows it", 2, rb)
     y = f.y
     two_cols(f, ("Remove wins", RED, col_rows([
-        (DEL, BEN, "7:00", "wins", GRN, "A delete removes every milk card."),
-        ("+ milk Ana#2", ANA, "9:00", "removed", RED, "Removed, though it is later. The time does not matter.")])),
+        (DEL, BEN, "7:00", "wins", GRN, "It removes every milk add made without knowing about it."),
+        ("+ milk Ana#2", ANA, "9:00", "removed", RED, "Removed, though it is later. Ana, offline, did not know about the delete.")])),
         ("Last writer wins", D.CARA, col_rows([
             (DEL, BEN, "7:00", "loses", RED, "7:00 is before 9:00."),
             ("+ milk Ana#2", ANA, "9:00", "wins", GRN, "9:00 is later. Milk stays.")])))
@@ -715,9 +740,9 @@ def p08():
     f.add(s)
     f.y += h + 10
     f.y = D.decide(f, [("+ butter Ben#4", BEN, "6:00", "older", RED, "Ben thought: we need butter."),
-                       ("delete butter Ana#5 (names Cara#3)", ANA, "7:00", "later", GRN, "Ana stands in the shop with the butter in her bag.")], card_w=280, res_w=110)
-    band(f, [("+ butter Ben#4", BEN, "6:00"), ("delete butter Ana#5 (names Cara#3)", ANA, "7:00")],
-         "Ana saw only the old card, Cara#3. Her delete card does not name Ben#4.")
+                       ("delete butter Ana#5 (names Cara#2)", ANA, "7:00", "later", GRN, "Ana stands in the shop with the butter in her bag.")], card_w=280, res_w=110)
+    band(f, [("+ butter Ben#4", BEN, "6:00"), ("delete butter Ana#5 (names Cara#2)", ANA, "7:00")],
+         "Ana saw only the old card, Cara#2. Her delete card does not name Ben#4.")
     o["08-when-to-use-each-last-writer-wins-1-butter"] = f.svg()
 
     f = Frame("The latest decision counts: with last writer wins butter goes. Add wins keeps it, and they buy it twice", 2, lb)

@@ -90,11 +90,11 @@ Last writer wins would let Dan back in too: Ben's card at 9:30 is later than the
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Butter is on the list. At 6:00 Ben, offline, adds butter again. At 7:00 Ana buys butter and deletes it.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Two cards: "+ butter Ben#4" at 6:00 and "delete butter Ana#5 (names Cara#3)" at 7:00. Cara added the old butter card, Cara#3, last week. Ana's delete card is her fifth card, Ana#5.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Two cards: "+ butter Ben#4" at 6:00 and "delete butter Ana#5 (names Cara#2)" at 7:00. Cara added the old butter card the day before. It was her second card, Cara#2, after her jam. Ana's delete card is her fifth card, Ana#5.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards touch butter, then last writer wins picks the later one, Ana's at 7:00.
 
-Ana saw only the old card, Cara#3. Her delete card does not name Ben#4.
+Ana saw only the old card, Cara#2. Her delete card does not name Ben#4.
 
 ### 2. The endings <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
 

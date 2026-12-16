@@ -66,9 +66,9 @@ On page 06, both rules ended the same: milk gone. Now one thing changes. The car
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Left, remove wins: milk is gone, though Ana added it last. Right, last writer wins: milk stays, because 9:00 is later than 7:00.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Left: the delete card removes every milk card. Right: for milk, Ana's 9:00 card wins. Jam stays on both.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Left: the delete removes every milk add made without knowing about it, also Ana's 9:00 card. Ana was offline and did not know about the delete. Right: for milk, Ana's 9:00 card wins. Jam stays on both.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the rule is remove wins, then the time does not matter. If it is last writer wins, then the time decides.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the rule is remove wins, then the time does not matter: only who knew about the delete. If it is last writer wins, then the time decides.
 
 
 ## Recap: every option and its ending <img src="../../assets/badges/all-the-options.svg" height="28" alt="All the options">

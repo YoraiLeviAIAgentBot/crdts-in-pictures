@@ -20,7 +20,7 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone uses the same rule, then every phone ends on the same list.
 
 - **Add wins** reads the delete card word for word. It removes only Ana#1, the milk Ben saw. Ana#2 stays. Milk stays.
-- **Remove wins** reads the delete card as "no milk". It removes every milk card, also Ana#2, which Ben never saw. Milk goes.
+- **Remove wins** reads the delete card as "no milk". It removes the milk card it names. It also removes every milk add made without knowing about the delete: Ana#2, which Ben never saw. Milk goes.
 - **Last writer wins** compares the times for milk. Ben's delete at 7:00 is later than Ana's add at 6:00. Milk goes.
 
 ## The three endings, side by side <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins"> <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">

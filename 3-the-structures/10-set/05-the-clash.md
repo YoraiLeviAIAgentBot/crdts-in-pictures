@@ -59,18 +59,20 @@ Ana says: add milk. Ben says: delete milk. The same item, two answers. Jam is no
 
 ### 5. Cara's own question: one milk or two? <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
 
-![What if Cara also adds milk, after her jam? After the cards meet, Cara's phone shows one milk row.](pictures/05-the-clash-5-one-milk-or-two.svg)
+![The signal comes back. Two milk cards reach Cara: + milk Ana#2 and Ben's delete card Ben#2. The app uses add wins. Cara's phone shows one milk row.](pictures/05-the-clash-5-one-milk-or-two.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** What if Cara also adds milk, at 8:30, after her jam? After the cards meet, Cara's phone shows one milk row.
+Cara's phone shows milk. Now Ana's new milk card comes. Will Cara see milk once or twice? And what does Ben's delete do?
+To answer, we must pick a tie rule. This frame uses the rule **add wins**. Page 06 walks every rule through.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Her phone holds two new add cards for milk: Ana#2 and Cara#2. Cara#2 is her second card. Her jam was Cara#1.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal comes back. Two milk cards reach Cara's phone. Her phone shows one milk row.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two people add the same thing, then a set shows it once and keeps both cards.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Cara's phone gets "+ milk Ana#2" at 6:00 and "delete milk Ben#2 (names Ana#1)" at 7:00. With add wins, the delete removes only Ana#1, the card it names. Ana#1 becomes a grey row. "+ milk Ana#2" stays. It is the card behind the one milk row.
 
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two add cards are for the same thing, then a set shows that thing once.
+
+Before the delete came, Cara's phone held two add cards for milk, Ana#1 and Ana#2. It still showed one milk row.
 Two adds of the same thing are not a clash. Only an add and a delete clash. A list that shows milk twice is a different kind of data, a bag. A page in [Part 4](../../4-more-kinds-of-data/18-more-kinds-of-data/02-bag.md) will show it. That page is coming.
-
-
-In the rest of this chapter, Cara adds only jam, as in frame 4.
+With the rules remove wins and last writer wins, Cara's phone shows no milk at the end. Page 06 shows why.
 
 Next: How does each rule settle it?
 

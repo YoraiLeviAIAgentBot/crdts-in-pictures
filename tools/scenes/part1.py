@@ -2,7 +2,7 @@
 
 The story: Ana, Ben and Cara share one shopping list ("bread"). Ana adds milk on a plane, Ben adds eggs in a tunnel.
 Cara stays at home with a signal. Times on whole lists: Cara 5:00, Ana 6:00, Ben 7:00.
-Ids: Ana#1 Ana's milk, Ben#1 Ben's eggs, Ben#2 Ben's delete of milk, Cara#1 Cara's rename (chapter 03 page 01 only).
+Ids: Ana#1 Ana's milk, Ben#1 Ben's eggs, Ben#2 Ben's delete of milk, Cara#1 Cara's jam (as in chapter 05 and chapter 10).
 Every card has its own id: its writer's name and that writer's next number. Ben's delete card is written
 "delete milk Ben#2 (names Ana#1)": its own id, Ben#2, and the id of the card it removes, Ana#1.
 scenes() returns {path from the book root: svg text}.
@@ -416,9 +416,10 @@ def ch03():
          "04-three-tests-0-title": D.title_card("Three tests", "Another order, through Cara, the same card twice.", db),
          "05-the-promise-has-a-name-0-title": D.title_card("The promise has a name", "Same cards, same list, on every phone.", ["same-on-all"])}
 
-    f = Frame("Each action makes one small card: Ana adds milk, Ben deletes milk, Cara renames milk", None, db)
-    rows = (("Ana", ANA, "Ana taps add milk.", MILK[0], False), ("Ben", BEN, "Ben sees milk. He taps the trash can.", DEL, True),
-            ("Cara", CARA, "Cara renames milk to oat milk.", "rename milk to oat milk Cara#1", False))
+    f = Frame("Each action makes one small card: Ana adds milk, Ben adds eggs, Ben deletes milk, Cara adds jam", None, db)
+    rows = (("Ana", ANA, "Ana taps add milk.", MILK[0], False), ("Ben", BEN, "Ben taps add eggs.", EGGS[0], False),
+            ("Ben", BEN, "Later, Ben sees milk. He taps the trash can.", DEL, True),
+            ("Cara", CARA, "Cara taps add jam.", "+ jam Cara#1", False))
     for who, col, act, card, env in rows:
         rh = 112 if env else 70
         f.add(D.panel(24, f.y, f.w - 48, rh, col, "#fff", sw=3))
@@ -438,8 +439,8 @@ def ch03():
             f.add(D.arrow(x, f.y + rh / 2, x + 30, f.y + rh / 2))
             f.add(D.chip(x + 42, f.y + rh / 2 - 17, card, col, 19)[0])
         f.y += rh + 12
-    band(f, [MILK, (DEL, BEN), ("rename ... Cara#1", CARA)], "Three actions, three small cards. No card holds the whole list.")
-    o["01-every-action-is-a-delta-1-three-cards"] = f.svg()
+    band(f, [MILK, EGGS, (DEL, BEN), ("+ jam Cara#1", CARA)], "Four actions, four small cards. No card holds the whole list.")
+    o["01-every-action-is-a-delta-1-four-cards"] = f.svg()
 
     f = Frame("The card + milk Ana#1: the change, who made it, and her number", None, db)
     y = f.y + 20
