@@ -1,6 +1,6 @@
 # Chapter 12. Register
 
-[Previous: 13 Edge cases and recap](../11-flag/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../11-flag/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Register: one value that people replace.
 
@@ -33,4 +33,4 @@ Next: Who uses one list title in this story?
 
 ---
 
-[Previous: 13 Edge cases and recap](../11-flag/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../11-flag/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

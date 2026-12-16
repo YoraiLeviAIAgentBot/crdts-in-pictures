@@ -1,6 +1,6 @@
 # 10.02 All the options
 
-[Previous: 01 The setup](01-the-setup.md) | [Contents](README.md) | [Next: 03 The first ideas](03-the-first-ideas.md)
+[⬅️ Previous: 01 The setup](01-the-setup.md) | [📖 Contents](README.md) | [Next ➡️ 03 The first ideas](03-the-first-ideas.md)
 
 Status: written
 
@@ -45,4 +45,4 @@ Next: What does each option do, step by step? We start with the first ideas: the
 
 ---
 
-[Previous: 01 The setup](01-the-setup.md) | [Contents](README.md) | [Next: 03 The first ideas](03-the-first-ideas.md)
+[⬅️ Previous: 01 The setup](01-the-setup.md) | [📖 Contents](README.md) | [Next ➡️ 03 The first ideas](03-the-first-ideas.md)

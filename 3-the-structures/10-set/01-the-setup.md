@@ -1,6 +1,6 @@
 # 10.01 The setup
 
-[Previous: Chapter 10: Set](README.md) | [Contents](README.md) | [Next: 02 All the options](02-all-the-options.md)
+[⬅️ Previous: Chapter 10: Set](README.md) | [📖 Contents](README.md) | [Next ➡️ 02 All the options](02-all-the-options.md)
 
 Status: written
 
@@ -58,4 +58,4 @@ Next: What could a team do?
 
 ---
 
-[Previous: Chapter 10: Set](README.md) | [Contents](README.md) | [Next: 02 All the options](02-all-the-options.md)
+[⬅️ Previous: Chapter 10: Set](README.md) | [📖 Contents](README.md) | [Next ➡️ 02 All the options](02-all-the-options.md)

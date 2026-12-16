@@ -1,6 +1,6 @@
 # Chapter 01. What goes wrong without CRDTs
 
-[Previous: Part 1: The idea](../README.md) | [Contents](../README.md) | [Next: 01 One list, three phones](01-one-list-three-phones.md)
+[⬅️ Previous: Part 1: The idea](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 One list, three phones](01-one-list-three-phones.md)
 
 ## Pages
 
@@ -12,4 +12,4 @@
 
 ---
 
-[Previous: Part 1: The idea](../README.md) | [Contents](../README.md) | [Next: 01 One list, three phones](01-one-list-three-phones.md)
+[⬅️ Previous: Part 1: The idea](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 One list, three phones](01-one-list-three-phones.md)

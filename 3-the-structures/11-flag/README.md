@@ -1,6 +1,6 @@
 # Chapter 11. Flag
 
-[Previous: 13 Edge cases and recap](../10-set/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../10-set/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Flag: one box that is on or off.
 
@@ -33,4 +33,4 @@ Next: Who uses the "done" box on one to-do ("buy a gift") in this story?
 
 ---
 
-[Previous: 13 Edge cases and recap](../10-set/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../10-set/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

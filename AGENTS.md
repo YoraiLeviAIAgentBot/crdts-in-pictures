@@ -32,7 +32,7 @@ They must never have to guess what a word, an icon or a step means.
 14. **Sources are links in place.** Put a clickable link right where a fact is used, and say how sure it is: "read on the vendor's page" or "second-hand". No list of sources at the end.
 15. **Say "not found" or "not checked"** when that is the truth. Never guess.
 16. **Explain, never promise.** Do not write "the smarter way" unless the same step shows why.
-17. **The last line names the next question.** Every page ends with "Next: ..." and the question the next page answers, then the footer "Previous | Contents | Next". The same navigation line also sits right under the page title, so the reader can move from the top too.
+17. **The last line names the next question.** Every page ends with "Next: ..." and the question the next page answers, then the footer "⬅️ Previous | 📖 Contents | Next ➡️" (keep the emoji: they make the links easy to spot). The same navigation line also sits right under the page title, so the reader can move from the top too.
 18. **No project-internal words.** No names of people who made the book, no task numbers, no file names of drafts, no pointers to private notes, no team slang. Write "the user" or "a team", never a real person, unless a source names them in public.
 
 ### One example per rule (before and after)

@@ -1,6 +1,6 @@
 # Chapter 10. Set <img src="../../assets/icons/set.svg" height="48" alt="The Set icon: a bag with three dots">
 
-[Previous: Part 3: The eight structures](../README.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: Part 3: The eight structures](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Set: each thing is in the list or not.
 
@@ -37,4 +37,4 @@ Next: Who uses one shopping list ("bread") in this story?
 
 ---
 
-[Previous: Part 3: The eight structures](../README.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: Part 3: The eight structures](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

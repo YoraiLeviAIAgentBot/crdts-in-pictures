@@ -1,6 +1,6 @@
 # Chapter 13. Counter
 
-[Previous: 13 Edge cases and recap](../12-register/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../12-register/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Counter: a number that people add to and take from.
 
@@ -33,4 +33,4 @@ Next: Who uses jars of jam at a market stall (10 jars) in this story?
 
 ---
 
-[Previous: 13 Edge cases and recap](../12-register/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../12-register/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

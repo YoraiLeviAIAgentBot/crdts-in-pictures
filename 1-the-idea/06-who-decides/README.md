@@ -1,6 +1,6 @@
 # Chapter 06. Who decides
 
-[Previous: 03 A rule is a choice](../05-same-is-not-right/03-a-rule-is-a-choice.md) | [Contents](../README.md) | [Next: 01 Seven answers](01-seven-answers.md)
+[⬅️ Previous: 03 A rule is a choice](../05-same-is-not-right/03-a-rule-is-a-choice.md) | [📖 Contents](../README.md) | [Next ➡️ 01 Seven answers](01-seven-answers.md)
 
 ## Pages
 
@@ -15,4 +15,4 @@
 
 ---
 
-[Previous: 03 A rule is a choice](../05-same-is-not-right/03-a-rule-is-a-choice.md) | [Contents](../README.md) | [Next: 01 Seven answers](01-seven-answers.md)
+[⬅️ Previous: 03 A rule is a choice](../05-same-is-not-right/03-a-rule-is-a-choice.md) | [📖 Contents](../README.md) | [Next ➡️ 01 Seven answers](01-seven-answers.md)

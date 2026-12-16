@@ -1,6 +1,6 @@
 # Chapter 05. Same is not right
 
-[Previous: 05 A tie: the same time](../04-the-clock/05-a-tie.md) | [Contents](../README.md) | [Next: 01 All phones agree on a wrong list](01-agree-but-wrong.md)
+[⬅️ Previous: 05 A tie: the same time](../04-the-clock/05-a-tie.md) | [📖 Contents](../README.md) | [Next ➡️ 01 All phones agree on a wrong list](01-agree-but-wrong.md)
 
 ## Pages
 
@@ -10,4 +10,4 @@
 
 ---
 
-[Previous: 05 A tie: the same time](../04-the-clock/05-a-tie.md) | [Contents](../README.md) | [Next: 01 All phones agree on a wrong list](01-agree-but-wrong.md)
+[⬅️ Previous: 05 A tie: the same time](../04-the-clock/05-a-tie.md) | [📖 Contents](../README.md) | [Next ➡️ 01 All phones agree on a wrong list](01-agree-but-wrong.md)

@@ -1,6 +1,6 @@
 # Chapter 15. Text
 
-[Previous: 13 Edge cases and recap](../14-map/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../14-map/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Text: letters in an order that matters.
 
@@ -33,4 +33,4 @@ Next: Who uses one sentence "Meet at 5" in this story?
 
 ---
 
-[Previous: 13 Edge cases and recap](../14-map/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../14-map/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

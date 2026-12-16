@@ -1,6 +1,6 @@
 # Chapter 07. Deletes leave a mark
 
-[Previous: 08 Agree before the write](../06-who-decides/08-agree-first.md) | [Contents](../README.md) | [Next: 01 A delete card and a hidden row are two things](01-two-things.md)
+[⬅️ Previous: 08 Agree before the write](../06-who-decides/08-agree-first.md) | [📖 Contents](../README.md) | [Next ➡️ 01 A delete card and a hidden row are two things](01-two-things.md)
 
 ## Pages
 
@@ -14,4 +14,4 @@
 
 ---
 
-[Previous: 08 Agree before the write](../06-who-decides/08-agree-first.md) | [Contents](../README.md) | [Next: 01 A delete card and a hidden row are two things](01-two-things.md)
+[⬅️ Previous: 08 Agree before the write](../06-who-decides/08-agree-first.md) | [📖 Contents](../README.md) | [Next ➡️ 01 A delete card and a hidden row are two things](01-two-things.md)

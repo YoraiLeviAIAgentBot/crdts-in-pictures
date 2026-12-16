@@ -1,6 +1,6 @@
 # 10.03 The first ideas
 
-[Previous: 02 All the options](02-all-the-options.md) | [Contents](README.md) | [Next: 04 Deltas and arrival](04-deltas-and-arrival.md)
+[⬅️ Previous: 02 All the options](02-all-the-options.md) | [📖 Contents](README.md) | [Next ➡️ 04 Deltas and arrival](04-deltas-and-arrival.md)
 
 Status: written
 
@@ -106,4 +106,4 @@ Next: How can we send less than the whole thing?
 
 ---
 
-[Previous: 02 All the options](02-all-the-options.md) | [Contents](README.md) | [Next: 04 Deltas and arrival](04-deltas-and-arrival.md)
+[⬅️ Previous: 02 All the options](02-all-the-options.md) | [📖 Contents](README.md) | [Next ➡️ 04 Deltas and arrival](04-deltas-and-arrival.md)

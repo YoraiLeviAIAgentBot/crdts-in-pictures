@@ -1,6 +1,6 @@
 # 10.04 Deltas and arrival
 
-[Previous: 03 The first ideas](03-the-first-ideas.md) | [Contents](README.md) | [Next: 05 The clash](05-the-clash.md)
+[⬅️ Previous: 03 The first ideas](03-the-first-ideas.md) | [📖 Contents](README.md) | [Next ➡️ 05 The clash](05-the-clash.md)
 
 Status: written
 
@@ -93,4 +93,4 @@ Next: What happens when two deltas clash?
 
 ---
 
-[Previous: 03 The first ideas](03-the-first-ideas.md) | [Contents](README.md) | [Next: 05 The clash](05-the-clash.md)
+[⬅️ Previous: 03 The first ideas](03-the-first-ideas.md) | [📖 Contents](README.md) | [Next ➡️ 05 The clash](05-the-clash.md)

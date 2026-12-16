@@ -1,6 +1,6 @@
 # Part 3. The eight structures
 
-[Previous: 06 The strip outside CRDTs](../2-the-map/09-every-shape-and-rule/06-outside-crdts.md) | [Contents](../README.md) | [Next: Chapter 10: Set](10-set/README.md)
+[⬅️ Previous: 06 The strip outside CRDTs](../2-the-map/09-every-shape-and-rule/06-outside-crdts.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 10: Set](10-set/README.md)
 
 For each kind of data: what it is, every rule, an example per rule, the apps that use it, and its edge cases.
 
@@ -38,4 +38,4 @@ The question this part leaves: Are there more kinds than these eight?
 
 ---
 
-[Previous: 06 The strip outside CRDTs](../2-the-map/09-every-shape-and-rule/06-outside-crdts.md) | [Contents](../README.md) | [Next: Chapter 10: Set](10-set/README.md)
+[⬅️ Previous: 06 The strip outside CRDTs](../2-the-map/09-every-shape-and-rule/06-outside-crdts.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 10: Set](10-set/README.md)

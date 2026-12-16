@@ -1,6 +1,6 @@
 # 01 How to read this book
 
-[Previous: Part 0: Start here](README.md) | [Contents](README.md) | [Next: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md)
+[⬅️ Previous: Part 0: Start here](README.md) | [📖 Contents](README.md) | [Next ➡️ 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md)
 
 Status: written
 
@@ -60,4 +60,4 @@ Next: Who are the people in the stories?
 
 ---
 
-[Previous: Part 0: Start here](README.md) | [Contents](README.md) | [Next: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md)
+[⬅️ Previous: Part 0: Start here](README.md) | [📖 Contents](README.md) | [Next ➡️ 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md)

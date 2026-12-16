@@ -1,6 +1,6 @@
 # Part 5. Choosing
 
-[Previous: 17 Sorted set, multi-map, places on a map, distinct counts](../4-more-kinds-of-data/18-more-kinds-of-data/17-four-small-shapes.md) | [Contents](../README.md) | [Next: Chapter 19: Outside CRDTs](19-outside-crdts/README.md)
+[⬅️ Previous: 17 Sorted set, multi-map, places on a map, distinct counts](../4-more-kinds-of-data/18-more-kinds-of-data/17-four-small-shapes.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 19: Outside CRDTs](19-outside-crdts/README.md)
 
 What are the other ways, how do I choose for my own app, and what did real teams learn?
 
@@ -16,4 +16,4 @@ The question this part leaves: (end of the book)
 
 ---
 
-[Previous: 17 Sorted set, multi-map, places on a map, distinct counts](../4-more-kinds-of-data/18-more-kinds-of-data/17-four-small-shapes.md) | [Contents](../README.md) | [Next: Chapter 19: Outside CRDTs](19-outside-crdts/README.md)
+[⬅️ Previous: 17 Sorted set, multi-map, places on a map, distinct counts](../4-more-kinds-of-data/18-more-kinds-of-data/17-four-small-shapes.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 19: Outside CRDTs](19-outside-crdts/README.md)

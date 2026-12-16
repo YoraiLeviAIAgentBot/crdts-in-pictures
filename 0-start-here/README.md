@@ -1,6 +1,6 @@
 # Part 0. Start here
 
-[Previous: Cover](../README.md) | [Contents](../README.md) | [Next: 01 How to read this book](01-how-to-read.md)
+[⬅️ Previous: Cover](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 How to read this book](01-how-to-read.md)
 
 How do I read this book? Who are Ana, Ben and Cara? What do the icons mean?
 
@@ -14,4 +14,4 @@ The question this part leaves: So what is the problem?
 
 ---
 
-[Previous: Cover](../README.md) | [Contents](../README.md) | [Next: 01 How to read this book](01-how-to-read.md)
+[⬅️ Previous: Cover](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 How to read this book](01-how-to-read.md)

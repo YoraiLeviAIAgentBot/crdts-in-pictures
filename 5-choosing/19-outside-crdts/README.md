@@ -1,6 +1,6 @@
 # Chapter 19. Outside CRDTs
 
-[Previous: Part 5: Choosing](../README.md) | [Contents](../README.md) | [Next: 01 Rewriting edits (operational transform)](01-rewriting-edits.md)
+[⬅️ Previous: Part 5: Choosing](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 Rewriting edits (operational transform)](01-rewriting-edits.md)
 
 ## Pages
 
@@ -13,4 +13,4 @@
 
 ---
 
-[Previous: Part 5: Choosing](../README.md) | [Contents](../README.md) | [Next: 01 Rewriting edits (operational transform)](01-rewriting-edits.md)
+[⬅️ Previous: Part 5: Choosing](../README.md) | [📖 Contents](../README.md) | [Next ➡️ 01 Rewriting edits (operational transform)](01-rewriting-edits.md)

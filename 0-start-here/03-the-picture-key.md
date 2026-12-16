@@ -1,6 +1,6 @@
 # 03 The picture key: what each icon and badge means
 
-[Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [Contents](README.md) | [Next: Part 1: The idea](../1-the-idea/README.md)
+[⬅️ Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [📖 Contents](README.md) | [Next ➡️ Part 1: The idea](../1-the-idea/README.md)
 
 Status: written
 
@@ -59,4 +59,4 @@ Next: So what goes wrong when people share a list?
 
 ---
 
-[Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [Contents](README.md) | [Next: Part 1: The idea](../1-the-idea/README.md)
+[⬅️ Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [📖 Contents](README.md) | [Next ➡️ Part 1: The idea](../1-the-idea/README.md)

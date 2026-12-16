@@ -1,6 +1,6 @@
 # Chapter 16. Tree
 
-[Previous: 13 Edge cases and recap](../15-text/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../15-text/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Tree: each thing sits inside exactly one parent.
 
@@ -33,4 +33,4 @@ Next: Who uses folders Home > A, Home > B in this story?
 
 ---
 
-[Previous: 13 Edge cases and recap](../15-text/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../15-text/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

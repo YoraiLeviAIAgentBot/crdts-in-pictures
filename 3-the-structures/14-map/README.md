@@ -1,6 +1,6 @@
 # Chapter 14. Map
 
-[Previous: 13 Edge cases and recap](../13-counter/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../13-counter/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)
 
 Map: named boxes, each holding its own value.
 
@@ -33,4 +33,4 @@ Next: Who uses one contact card: name, phone, mail, address in this story?
 
 ---
 
-[Previous: 13 Edge cases and recap](../13-counter/13-edge-cases-and-recap.md) | [Contents](../README.md) | [Next: 01 The setup](01-the-setup.md)
+[⬅️ Previous: 13 Edge cases and recap](../13-counter/13-edge-cases-and-recap.md) | [📖 Contents](../README.md) | [Next ➡️ 01 The setup](01-the-setup.md)

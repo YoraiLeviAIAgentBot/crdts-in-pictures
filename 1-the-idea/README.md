@@ -1,6 +1,6 @@
 # Part 1. The idea
 
-[Previous: 03 The picture key: what each icon and badge means](../0-start-here/03-the-picture-key.md) | [Contents](../README.md) | [Next: Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)
+[⬅️ Previous: 03 The picture key: what each icon and badge means](../0-start-here/03-the-picture-key.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)
 
 Why do shared copies drift apart, and what are the ways to bring them back together?
 
@@ -19,4 +19,4 @@ The question this part leaves: How many kinds of data are there, and what rules 
 
 ---
 
-[Previous: 03 The picture key: what each icon and badge means](../0-start-here/03-the-picture-key.md) | [Contents](../README.md) | [Next: Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)
+[⬅️ Previous: 03 The picture key: what each icon and badge means](../0-start-here/03-the-picture-key.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)

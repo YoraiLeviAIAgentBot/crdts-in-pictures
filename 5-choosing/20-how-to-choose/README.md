@@ -1,6 +1,6 @@
 # Chapter 20. How to choose
 
-[Previous: 06 AI merges](../19-outside-crdts/06-ai-merges.md) | [Contents](../README.md) | [Next: 01 Five questions](01-five-questions.md)
+[⬅️ Previous: 06 AI merges](../19-outside-crdts/06-ai-merges.md) | [📖 Contents](../README.md) | [Next ➡️ 01 Five questions](01-five-questions.md)
 
 ## Pages
 
@@ -9,4 +9,4 @@
 
 ---
 
-[Previous: 06 AI merges](../19-outside-crdts/06-ai-merges.md) | [Contents](../README.md) | [Next: 01 Five questions](01-five-questions.md)
+[⬅️ Previous: 06 AI merges](../19-outside-crdts/06-ai-merges.md) | [📖 Contents](../README.md) | [Next ➡️ 01 Five questions](01-five-questions.md)
