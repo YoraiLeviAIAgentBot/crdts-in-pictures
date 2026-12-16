@@ -26,7 +26,7 @@ Every structure chapter has the same 13 pages. Once you know the pattern, you ca
 These pages repeat a page of every structure chapter. Each one starts with a one-line summary for this structure.
 
 - [03 The first ideas](03-the-first-ideas.md): Newest whole list wins, or a lock. What each one loses.
-- [04 Deltas and arrival](04-deltas-and-arrival.md): Send only the change. Same result in any order.
+- [04 Operations and arrival](04-deltas-and-arrival.md): Send only the change. Same result in any order.
 - [09 A server sets the order](09-a-server-sets-the-order.md): One computer numbers the changes. It needs a signal.
 
 Next: Who uses one list title in this story?

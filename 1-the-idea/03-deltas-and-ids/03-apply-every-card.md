@@ -6,9 +6,9 @@ Status: written
 
 ![Title card: apply every card. Each phone applies every card it gets.](pictures/03-apply-every-card-0-title.svg)
 
-We go back to the story of chapter 01. Ana added milk on the plane. Ben added eggs in the tunnel. Now they send deltas.
+We go back to the story of chapter 01. Ana added milk on the plane. Ben added eggs in the tunnel. Now they send operations.
 
-### 1. Who has what <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+### 1. Who has what <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
 ![The signal is back. Ana's outbox holds + milk Ana#1. Ben's outbox holds + eggs Ben#1. Cara's outbox is empty.](pictures/03-apply-every-card-1-who-has-what.svg)
 
@@ -18,7 +18,7 @@ We go back to the story of chapter 01. Ana added milk on the plane. Ben added eg
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the signal comes back, then each phone sends the cards in its outbox to the other phones.
 
-### 2. The cards travel <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+### 2. The cards travel <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
 ![Ana gets + eggs Ben#1 and adds eggs. Ben gets + milk Ana#1 and adds milk. Cara gets both cards and adds both.](pictures/03-apply-every-card-2-cards-travel.svg)
 
@@ -33,10 +33,12 @@ If a phone has not said "got it" for a card yet, then the outbox sends the card 
 The phone that made a card has it already. If all the other phones have said "got it" for a card, then the card leaves the outbox.
 Every card has its own id, also a delete card. The id tells a phone which card a "got it" is for.
 If a phone has no signal, then it cannot send. Its cards wait in the outbox.
+A "got it" is an **acknowledgement**, or **ack** for short. The outbox and the acks together make sure that every card reaches every phone in the end. In papers this is called **reliable broadcast**.
+
 On this page every signal is good, so every "got it" arrives at once. No card goes out twice.
 [Page 04](04-three-tests.md) shows what happens if a card or a "got it" is lost.
 
-### 3. The same list everywhere <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+### 3. The same list everywhere <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
 ![All three phones show bread, milk and eggs. They hold the same two cards.](pictures/03-apply-every-card-3-the-end.svg)
 

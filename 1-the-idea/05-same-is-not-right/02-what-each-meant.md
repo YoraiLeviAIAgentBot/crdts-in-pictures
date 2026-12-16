@@ -24,6 +24,8 @@ Ben's card did not say "no milk at all". It said "not Ana#1". Last writer wins l
 
 The ids hold more than the times. A rule could read them. But no rule can read a mind: the cards cannot say that Ana needs the milk for a cake.
 
+Keeping what each person meant has a name in papers: **intention preservation**.
+
 Next: Can a rule know what people meant?
 
 ---

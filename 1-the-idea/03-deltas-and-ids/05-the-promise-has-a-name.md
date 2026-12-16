@@ -23,7 +23,9 @@ In every test, the phones ended with the same list. Order, detour and copies did
 📦 Data built to keep this promise is a **CRDT**: a way to store data so phones can combine changes by themselves.
 The letters stand for "Conflict-free Replicated Data Type" ([crdt.tech](https://crdt.tech/), read on the site's page). The same page says each copy may be changed on its own, and the copies can always be merged.
 
-<sub>Small print: the maths names of the three tests are commutative (test 1, another order), associative (test 2, another way) and idempotent (test 3, twice).</sub>
+This book's way 3 is an **operation-based CRDT** (its old name is CmRDT): the phones send operations, and each phone applies every operation once. Way 1b of [chapter 02](../02-three-ways-to-share/02-newest-list-wins.md) is the other kind, a **state-based CRDT**.
+
+The promise in full has a name too: **strong eventual consistency**. It says two things. Every card reaches every phone in the end. And phones that got the same cards show the same list.
 
 So far each card hit a different item. Milk and eggs never got in each other's way.
 But what if Ana adds milk while Ben deletes the same milk? [Chapter 04](../04-the-clock/README.md) starts there.

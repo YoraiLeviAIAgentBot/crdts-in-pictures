@@ -8,14 +8,14 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - The people: Ana, Ben and Cara.
 - First edits: Ana moves A into B; Ben moves B into A.
 - Opening guess: "Where are A and B now?"
-- Deltas: "move A into B, Ana#1".
+- Operations: "move A into B, Ana#1".
 - The clash: two safe moves make a loop (A inside B inside A).
 - Cara's clash: Cara deletes B while Ana moves A into it.
 
 ## Badges allowed here
 
 - The tie rules of this structure: newest move wins (per thing); copy the folders so both moves fit (no product found); apply all moves in one fixed order and skip a move that would close a loop; tie-break for the same time: the name that sorts first.
-- The ways every structure chapter shows: newest whole list wins, a lock, a server sets the order, deltas.
+- The ways every structure chapter shows: newest whole list wins, a lock, a server sets the order, operations.
 - "Seen it? Skip" on the repeated pages 03, 04, 09 (and 10 when it has nothing new).
 
 ## What NOT to include
@@ -31,9 +31,9 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - The setup icon is three people around one thing (`three-people`), never a crossed-out cloud.
 - A clash, a tie-break and a hidden row each have their own icon: `clash`, `lowest-id-wins`, `tombstone`.
 - Say "delete card" (an envelope) everywhere. Never "delete note".
-- The word "tombstone" appears only in small print, once, after the reader understands the grey row.
+- Official terms: plain word first, then the official term next to it in the main text at its home page, then use either (root AGENTS.md, "The words we use"). "Grey row (a tombstone)" is named where the grey row is first drawn, never in small print only.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a tie rule.
 
 ## Plan for pages not written yet
 
@@ -53,7 +53,7 @@ What this page must show:
 
 What this page must show:
 
-- [ ] The option tree for this structure: whole value wins / ask the server (lock, server sets the order) / deltas, then newest move wins (per thing); copy the folders so both moves fit (no product found); apply all moves in one fixed order and skip a move that would close a loop; tie-break for the same time: the name that sorts first.
+- [ ] The option tree for this structure: whole value wins / ask the server (lock, server sets the order) / operations, then newest move wins (per thing); copy the folders so both moves fit (no product found); apply all moves in one fixed order and skip a move that would close a loop; tie-break for the same time: the name that sorts first.
 - [ ] EVERY option shown: icon + one plain line + a tiny picture of its effect on folders Home > A, Home > B.
 
 ### 03-the-first-ideas.md
@@ -75,8 +75,8 @@ this structure, it loses the badge and gets a "New here" line instead.
 
 What this page must show:
 
-- [ ] Part card "deltas".
-- [ ] Frames: every action on folders Home > A, Home > B is a delta ("move A into B, Ana#1"); each card has an id; apply all cards.
+- [ ] Part card "operations".
+- [ ] Frames: every action on folders Home > A, Home > B is an operation ("move A into B, Ana#1"); each card has an id; apply all cards.
 - [ ] Part card "arrival".
 - [ ] Three tests on folders Home > A, Home > B: other order, through Cara, twice.
 
@@ -94,7 +94,7 @@ What this page must show:
 
 - [ ] One section per tie rule (newest move wins (per thing); copy the folders so both moves fit (no product found); apply all moves in one fixed order and skip a move that would close a loop; tie-break for the same time: the name that sorts first).
 - [ ] Each walk like Part 2 of the shopping list: frame 1 who has what; frame 2 the cards travel (with clocks); frame 3 what each phone does and why, told in words; frame 4 the end state on all phones.
-- [ ] Badge on every frame ("Deltas > [rule]").
+- [ ] Badge on every frame ("Operations > [rule]").
 - [ ] Rule line "If ..., then ...".
 
 ### 07-side-by-side.md

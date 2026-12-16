@@ -9,6 +9,7 @@ Every icon of the book is one file in [icons/](icons/). Change one file, run the
 | Icon | File name | What it means | Where it comes from | Used in |
 |---|---|---|---|---|
 | <img src="icons/newest-whole-wins.svg" height="40" alt="Newest whole list wins"> | `newest-whole-wins` | **Newest whole list wins**: the later whole copy replaces the other | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [newest-whole-wins.svg](badges/newest-whole-wins.svg) |
+| <img src="icons/merge-whole.svg" height="40" alt="Merge the whole lists"> | `merge-whole` | **Merge the whole lists**: every item on any list stays | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [merge-whole.svg](badges/merge-whole.svg) |
 | <img src="icons/keep-both.svg" height="40" alt="Keep both"> | `keep-both` | **Keep both**: both values stay, a person picks | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [deltas--keep-both.svg](badges/deltas--keep-both.svg) |
 | <img src="icons/add-wins.svg" height="40" alt="Add wins"> | `add-wins` | **Add wins**: an add beats a remove | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [deltas--add-wins.svg](badges/deltas--add-wins.svg) |
 | <img src="icons/remove-wins.svg" height="40" alt="Remove wins"> | `remove-wins` | **Remove wins**: a remove beats an add | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [deltas--remove-wins.svg](badges/deltas--remove-wins.svg) |
@@ -52,9 +53,9 @@ Every icon of the book is one file in [icons/](icons/). Change one file, run the
 | <img src="icons/graph.svg" height="40" alt="Graph"> | `graph` | **Graph**: things and the links between them | from the lecture | [icon-legend.svg](pictures/icon-legend.svg) |
 | <img src="icons/tombstone.svg" height="40" alt="Hidden row"> | `tombstone` | **Hidden row**: a deleted item, kept hidden (grey row) | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [hidden-row.svg](badges/hidden-row.svg) |
 | <img src="icons/delete-card.svg" height="40" alt="Delete card"> | `delete-card` | **Delete card**: an envelope that travels once | new for the book | [icon-legend.svg](pictures/icon-legend.svg) |
-| <img src="icons/delta-card.svg" height="40" alt="Delta"> | `delta-card` | **Delta**: only the change, drawn as a small card | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [deltas.svg](badges/deltas.svg) |
+| <img src="icons/operation-card.svg" height="40" alt="Operation"> | `operation-card` | **Operation**: one change, drawn as a small card | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [deltas.svg](badges/deltas.svg) |
 | <img src="icons/phone.svg" height="40" alt="A phone"> | `phone` | **A phone**: each one keeps its own copy | new for the book | [icon-legend.svg](pictures/icon-legend.svg) |
-| <img src="icons/clash.svg" height="40" alt="A clash"> | `clash` | **A clash**: two changes hit the same item | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [the-clash.svg](badges/the-clash.svg) |
+| <img src="icons/clash.svg" height="40" alt="A clash"> | `clash` | **A clash**: two changes to one item, made without seeing each other | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [the-clash.svg](badges/the-clash.svg) |
 | <img src="icons/seen-it-skip.svg" height="40" alt="Seen it? Skip"> | `seen-it-skip` | **Seen it? Skip**: this page repeats a page you know | new for the book | [icon-legend.svg](pictures/icon-legend.svg), [seen-it-skip.svg](badges/seen-it-skip.svg) |
 
 ## Badges
@@ -63,7 +64,7 @@ A badge is a small picture next to a heading. It names the way or rule a step be
 Each badge is built from [badges.json](badges.json) into [badges/](badges/). Use it in a page like this:
 
 ```
-## 2 The cards travel <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+## 2 The cards travel <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 ```
 
 | Badge | Badge id | Icon |
@@ -71,18 +72,19 @@ Each badge is built from [badges.json](badges.json) into [badges/](badges/). Use
 | <img src="badges/the-setup.svg" height="28" alt="The setup"> | `the-setup` | `three-people` |
 | <img src="badges/all-the-options.svg" height="28" alt="All the options"> | `all-the-options` | `keeps-intent` |
 | <img src="badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins"> | `newest-whole-wins` | `newest-whole-wins` |
+| <img src="badges/merge-whole.svg" height="28" alt="Merge the whole lists"> | `merge-whole` | `merge-whole` |
 | <img src="badges/lock.svg" height="28" alt="A lock"> | `lock` | `lock` |
 | <img src="badges/server-order.svg" height="28" alt="A server sets the order"> | `server-order` | `server` |
-| <img src="badges/deltas.svg" height="28" alt="Deltas: send only the change"> | `deltas` | `delta-card` |
+| <img src="badges/deltas.svg" height="28" alt="Operations: send only the change"> | `deltas` | `operation-card` |
 | <img src="badges/the-clash.svg" height="28" alt="The clash"> | `the-clash` | `clash` |
-| <img src="badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins"> | `deltas--add-wins` | `add-wins` |
-| <img src="badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> | `deltas--remove-wins` | `remove-wins` |
-| <img src="badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins"> | `deltas--last-writer-wins` | `last-writer-wins` |
-| <img src="badges/deltas--only-grows.svg" height="28" alt="Deltas > Only grows"> | `deltas--only-grows` | `only-grows` |
-| <img src="badges/deltas--keep-both.svg" height="28" alt="Deltas > Keep both"> | `deltas--keep-both` | `keep-both` |
-| <img src="badges/deltas--biggest-wins.svg" height="28" alt="Deltas > Biggest wins"> | `deltas--biggest-wins` | `biggest-wins` |
-| <img src="badges/deltas--adds-up.svg" height="28" alt="Deltas > Adds up"> | `deltas--adds-up` | `adds-up` |
-| <img src="badges/deltas--bounded.svg" height="28" alt="Deltas > Bounded"> | `deltas--bounded` | `bounded` |
+| <img src="badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins"> | `deltas--add-wins` | `add-wins` |
+| <img src="badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> | `deltas--remove-wins` | `remove-wins` |
+| <img src="badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins"> | `deltas--last-writer-wins` | `last-writer-wins` |
+| <img src="badges/deltas--only-grows.svg" height="28" alt="Operations > Only grows"> | `deltas--only-grows` | `only-grows` |
+| <img src="badges/deltas--keep-both.svg" height="28" alt="Operations > Keep both"> | `deltas--keep-both` | `keep-both` |
+| <img src="badges/deltas--biggest-wins.svg" height="28" alt="Operations > Biggest wins"> | `deltas--biggest-wins` | `biggest-wins` |
+| <img src="badges/deltas--adds-up.svg" height="28" alt="Operations > Adds up"> | `deltas--adds-up` | `adds-up` |
+| <img src="badges/deltas--bounded.svg" height="28" alt="Operations > Bounded"> | `deltas--bounded` | `bounded` |
 | <img src="badges/tie-break.svg" height="28" alt="Tie-break: lowest id wins"> | `tie-break` | `lowest-id-wins` |
 | <img src="badges/hidden-row.svg" height="28" alt="Hidden row"> | `hidden-row` | `tombstone` |
 | <img src="badges/a-person-decides.svg" height="28" alt="A person decides"> | `a-person-decides` | `person-decides` |

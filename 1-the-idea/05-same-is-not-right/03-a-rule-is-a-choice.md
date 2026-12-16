@@ -9,7 +9,7 @@ Status: written
 A rule cannot read minds. But a team can pick a rule that keeps the wish it cares about most.
 Here are three rules on the same three cards from page 01. Each rule is walked frame by frame in [chapter 10, page 06](../../3-the-structures/10-set/06-each-rule.md).
 
-## What each rule does, and its end <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins"> <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## What each rule does, and its end <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins"> <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Three rows, one per rule. Add wins removes milk Ana#1 and keeps milk Ana#2: every phone shows bread, eggs, jam and milk. Remove wins removes both milk cards. Last writer wins removes both, because 7:00 is later. With both, every phone shows bread, eggs and jam.](pictures/03-a-rule-is-a-choice-1-three-rules.svg)
 
@@ -23,7 +23,13 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 - **Remove wins** reads the delete card as "no milk". It removes the milk card it names. It also removes every milk add made without knowing about the delete: Ana#2, which Ben never saw. Milk goes.
 - **Last writer wins** compares the times for milk. Ben's delete at 7:00 is later than Ana's add at 6:00. Milk goes.
 
-## The three endings, side by side <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins"> <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+Each rule has a name in papers and libraries:
+
+- A set with add wins is an **add-wins set**, also called an **OR-Set** (observed-remove set): a delete removes only the adds it has seen.
+- A set with remove wins is a **remove-wins set**.
+- Last writer wins on one value is an **LWW register**. On a set, item by item, it is an **LWW element set**.
+
+## The three endings, side by side <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins"> <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Three lists side by side, one per rule. Add wins: bread, eggs, jam, milk. Remove wins: bread, eggs, jam. Last writer wins: bread, eggs, jam. The milk row is marked on all three.](pictures/03-a-rule-is-a-choice-2-three-endings.svg)
 
@@ -32,6 +38,8 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Under add wins, every phone keeps "+ milk Ana#2". Under the other two rules, no phone keeps a milk card.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a team picks a rule, then it picks which wish wins when two cards clash.
+
+A tie rule is what papers call a **conflict resolution rule**. They say a set has "add-wins semantics" when its rule is add wins.
 
 The phones will agree whatever the rule. That part is solved. Which ending is right is not a question for the phones. It is a choice the team makes, on purpose, before anyone types.
 

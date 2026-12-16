@@ -23,7 +23,7 @@ Every structure chapter has the same 13 pages. Once you know the pattern, you ca
 - 01 The setup
 - 02 All the options
 - 03 The first ideas (Seen it? Skip)
-- 04 Deltas and arrival (Seen it? Skip)
+- 04 Operations and arrival (Seen it? Skip)
 - 05 The clash
 - 06 Each rule, walked through
 - 07 Side by side

@@ -192,6 +192,16 @@ class Scenes(unittest.TestCase):
         self.assertIn('<symbol id="icon-add-wins"', out)
         self.assertIn(">Ana's phone<", out)
 
+    def test_two_long_badges_stay_inside_the_frame(self):
+        import re
+        from components import draw
+        f = draw.Frame("test", 1, ["deltas--remove-wins", "deltas--last-writer-wins"])
+        rects = [(float(x), float(w)) for x, w in re.findall(r'<rect x="([\d.]+)" y="18" width="([\d.]+)" height="40"', f.svg())]
+        self.assertEqual(len(rects), 2)
+        self.assertLessEqual(max(x + w for x, w in rects), f.w - 16)
+        sizes = [int(s) for s in re.findall(r'font-size="(\d+)"', f.svg())]
+        self.assertGreaterEqual(min(sizes), 18)
+
     def test_hidden_row_gets_the_tombstone_icon(self):
         from components import draw
         f = draw.Frame("test", 1, [])

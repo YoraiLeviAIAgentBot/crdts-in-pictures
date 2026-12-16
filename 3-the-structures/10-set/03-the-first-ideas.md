@@ -1,6 +1,6 @@
 # 10.03 The first ideas
 
-[⬅️ Previous: 02 All the options](02-all-the-options.md) | [📖 Contents](README.md) | [Next ➡️ 04 Deltas and arrival](04-deltas-and-arrival.md)
+[⬅️ Previous: 02 All the options](02-all-the-options.md) | [📖 Contents](README.md) | [Next ➡️ 04 Operations and arrival](04-deltas-and-arrival.md)
 
 Status: written
 
@@ -61,6 +61,8 @@ Ana's list goes as a whole. Her milk was only on her list, so the milk goes with
 
 So this idea gives one list on every phone. But it breaks our second wish: nobody's change should vanish.
 
+The whole list is not the problem. Throwing a list away is. Way 1b merges the whole lists instead, so milk stays. [Part 1, chapter 02, page 02](../../1-the-idea/02-three-ways-to-share/02-newest-list-wins.md) shows it.
+
 ## Idea 2: a lock <img src="../../assets/badges/lock.svg" height="28" alt="A lock">
 
 The second idea stops a clash before it starts. A phone must ask a **server** before it edits.
@@ -106,4 +108,4 @@ Next: How can we send less than the whole thing?
 
 ---
 
-[⬅️ Previous: 02 All the options](02-all-the-options.md) | [📖 Contents](README.md) | [Next ➡️ 04 Deltas and arrival](04-deltas-and-arrival.md)
+[⬅️ Previous: 02 All the options](02-all-the-options.md) | [📖 Contents](README.md) | [Next ➡️ 04 Operations and arrival](04-deltas-and-arrival.md)

@@ -33,7 +33,7 @@ Read the root [AGENTS.md](../AGENTS.md) first.
 
 ## Badges
 
-- Each badge is one entry in [badges.json](badges.json): `id`, `label`, `icon`, `colour`, and `parent` when there are two levels ("Deltas > Add wins").
+- Each badge is one entry in [badges.json](badges.json): `id`, `label`, `icon`, `colour`, and `parent` when there are two levels ("Operations > Add wins").
 - The badge id is the parent and label in small letters, joined by two hyphens: `deltas--add-wins`.
 - The build writes `badges/<id>.svg`. Never edit a file in `badges/` by hand.
 

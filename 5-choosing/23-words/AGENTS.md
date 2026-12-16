@@ -23,9 +23,9 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 - The setup icon is three people around one thing (`three-people`), never a crossed-out cloud.
 - A clash, a tie-break and a hidden row each have their own icon: `clash`, `lowest-id-wins`, `tombstone`.
 - Say "delete card" (an envelope) everywhere. Never "delete note".
-- The word "tombstone" appears only in small print, once, after the reader understands the grey row.
+- Official terms: plain word first, then the official term next to it in the main text at its home page, then use either (root AGENTS.md, "The words we use"). "Grey row (a tombstone)" is named where the grey row is first drawn, never in small print only.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a tie rule.
 
 ## Plan for pages not written yet
 
@@ -36,7 +36,8 @@ The public pages below say only "This page is coming." Their plan lives here. Wh
 What this page must show:
 
 - [ ] Every term once, alphabetical, each with its icon, one plain line, and a link to the page where it is first drawn.
-- [ ] Terms: add wins, bag, CRDT, clock, convergence, delta, delete card, grey row (hidden row, tombstone), id, keep both, last writer wins, lock, merge, offline, operational transform, register, remove wins, replica (copy), server, tie-break, tie rule. ---
+- [ ] Start from the words table of Part 0, page 04 (0-start-here/04-the-words.md). Add the terms of Parts 2 to 5. Keep both tables in step.
+- [ ] Terms: add wins, bag, CRDT, clock, convergence, operation, delete card, grey row (hidden row, tombstone), id, keep both, last writer wins, lock, merge, offline, operational transform, register, remove wins, replica (copy), server, tie-break, tie rule. ---
 
 ### README.md
 

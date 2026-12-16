@@ -13,10 +13,10 @@ import build  # noqa: E402
 
 GROUPS = [
     ("People and things", ["ana", "ben", "cara", "three-people", "phone", "server", "plane", "offline", "weak-signal",
-                           "delta-card", "delete-card", "tombstone", "trash", "clock", "clash", "same-on-all",
+                           "operation-card", "delete-card", "tombstone", "trash", "clock", "clash", "same-on-all",
                            "loop-not-allowed", "set-list", "agree-not-right", "seen-it-skip"]),
     ("The three layers of every step", ["what-you-see", "what-phones-send", "the-rule"]),
-    ("Ways and rules", ["newest-whole-wins", "lock", "last-writer-wins", "add-wins", "remove-wins", "keep-both",
+    ("Ways and rules", ["newest-whole-wins", "merge-whole", "lock", "last-writer-wins", "add-wins", "remove-wins", "keep-both",
                         "only-grows", "biggest-wins", "adds-up", "bounded", "keeps-intent", "delete-wins", "create-wins",
                         "lowest-id-wins", "app-decides", "person-decides", "server-rejects"]),
     ("The eight structures", ["set", "flag", "register", "counter", "map", "text", "tree", "graph"]),

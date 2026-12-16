@@ -7,7 +7,8 @@ Status: written
 ![Title card: a broken version, last to arrive wins. Each phone follows the last card it got.](pictures/01-last-to-arrive-0-title.svg)
 
 On the last page of chapter 03, every phone showed bread, milk and eggs. Each phone held "+ milk Ana#1" and "+ eggs Ben#1".
-Now two people change the same item, milk. This page tries the simplest rule: each phone follows the last card it got.
+Now two people change the same item, milk. Ana and Ben make their cards offline, so neither has seen the other's card. Two such changes to one item are a **clash**.
+This page tries the simplest rule: each phone follows the last card it got.
 
 In this chapter, a phone reads each card about milk in one simple way: milk on the list, or milk off it. It does not look at which milk card a delete names. This is how many apps work. [Chapter 05](../05-same-is-not-right/README.md) shows what this throws away.
 

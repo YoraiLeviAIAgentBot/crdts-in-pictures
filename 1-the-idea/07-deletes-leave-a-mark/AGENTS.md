@@ -23,9 +23,9 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 - The setup icon is three people around one thing (`three-people`), never a crossed-out cloud.
 - A clash, a tie-break and a hidden row each have their own icon: `clash`, `lowest-id-wins`, `tombstone`.
 - Say "delete card" (an envelope) everywhere. Never "delete note".
-- The word "tombstone" appears only in small print, once, after the reader understands the grey row.
+- Official terms: plain word first, then the official term next to it in the main text at its home page, then use either (root AGENTS.md, "The words we use"). "Grey row (a tombstone)" is named where the grey row is first drawn, never in small print only.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a tie rule.
 
 ## Plan for pages not written yet
 
@@ -68,7 +68,7 @@ What this page must show:
 
 - [ ] Frame 5: Ana, Ben and Cara each confirm "saw it"; the rows go to the trash; "0 rows".
 - [ ] Rule: If every copy has seen the delete, then the grey row can go.
-- [ ] The word "tombstone" appears here, in small print.
+- [ ] The grey row is named here: "grey row (a tombstone)", in the main text.
 
 ### 07-recap.md
 

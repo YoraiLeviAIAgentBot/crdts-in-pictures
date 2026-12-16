@@ -17,7 +17,8 @@ A card has the colour of the person who made it. So a blue card is always Ana's 
 ## Each phone keeps its own copy
 
 Ana, Ben and Cara share one shopping list. But there is no one list in the sky.
-Each phone keeps its own copy of the list. When Ana changes her copy, Ben's copy does not change yet.
+Each phone keeps its own copy of the list. In papers and apps, one copy on one device is a **replica**.
+When Ana changes her copy, Ben's copy does not change yet.
 Ben sees Ana's change only when a card from her phone reaches his phone.
 
 ## Phones go offline

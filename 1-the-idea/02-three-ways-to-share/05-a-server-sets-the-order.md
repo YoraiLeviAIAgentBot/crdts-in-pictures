@@ -47,6 +47,8 @@ Check the three demands from [chapter 01](../01-what-goes-wrong/04-the-question.
 - ✅ Nothing lost by accident: yes, here. Both milk and eggs stay.
 - ❌ Nobody in charge: no. The server is in charge. Until Ana landed, her milk had no number, and nobody else could see it.
 
+Do not mix this way up with **operational transformation** (OT), which Google Docs uses. With OT, the server also rewrites an edit so that it still fits after the edits before it. Here, the server only numbers the changes.
+
 It needs a connection to settle. The structure chapters walk this way on each kind of data. For the shopping list, see [chapter 10 Set, page 09](../../3-the-structures/10-set/09-a-server-sets-the-order.md).
 
 Next: Can phones settle it with no one in the middle?

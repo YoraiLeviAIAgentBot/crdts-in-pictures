@@ -9,7 +9,7 @@ Status: written
 Some rules sound alike. Here each pair runs on the same edits, next to each other.
 The amber box marks the row where the endings differ.
 
-## Pair 1: newest whole list wins, and last writer wins <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## Pair 1: newest whole list wins, and last writer wins <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 Both rules say "the later one wins". But one compares whole lists, and the other compares items.
 
@@ -46,11 +46,11 @@ Both rules say "the later one wins". But one compares whole lists, and the other
 Why does milk stay on the left? Cara's list still had milk on it. She never saw Ben's delete. Her list replaced his.
 
 
-## Pair 2: remove wins, and last writer wins <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## Pair 2: remove wins, and last writer wins <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 On page 06, both rules ended the same: milk gone. Now one thing changes. The cards are the same, but Ana makes her card Ana#2 later, at 9:00.
 
-### 1. The same cards, one new time: Ana adds milk last <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 1. The same cards, one new time: Ana adds milk last <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 ![Every phone starts with bread, milk and eggs. Offline, Ben deletes milk at 7:00, Cara adds jam at 8:00, Ana adds milk at 9:00.](pictures/07-side-by-side-remove-vs-last-1-the-edits.svg)
 
@@ -60,7 +60,7 @@ On page 06, both rules ended the same: milk gone. Now one thing changes. The car
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If only the times change, then a rule that reads the times may end differently.
 
-### 2. Each rule decides, and the endings <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 2. Each rule decides, and the endings <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
 ![Left, remove wins: milk is gone, though Ana added it last. Right, last writer wins: milk stays, because 9:00 is later than 7:00.](pictures/07-side-by-side-remove-vs-last-2-decide-and-end.svg)
 

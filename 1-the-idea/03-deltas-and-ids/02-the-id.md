@@ -1,6 +1,6 @@
 # 03.02 The id on every card
 
-[⬅️ Previous: 01 Every action is a delta](01-every-action-is-a-delta.md) | [📖 Contents](README.md) | [Next ➡️ 03 Apply every card](03-apply-every-card.md)
+[⬅️ Previous: 01 Every action is an operation](01-every-action-is-a-delta.md) | [📖 Contents](README.md) | [Next ➡️ 03 Apply every card](03-apply-every-card.md)
 
 Status: written
 
@@ -8,7 +8,7 @@ Status: written
 
 Two cards can say the same thing: "+ milk". The phone must still tell them apart. So every card carries an id: an add card, a change card and a delete card.
 
-## Who and number <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+## Who and number <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
 ![One card: + milk Ana#1. Arrows point to the change, add milk; to who, Ana; and to the number, 1, her first card. Below, each person counts their own cards: Ana#1, Ana#2, Ana#3; Ben#1, Ben#2; Cara#1. At the bottom, a delete card: delete milk Ben#2 (names Ana#1). One arrow points to its own id, Ben#2. One arrow points to the card it removes, Ana#1.](pictures/02-the-id-1-who-and-number.svg)
 
@@ -19,12 +19,16 @@ Two cards can say the same thing: "+ milk". The phone must still tell them apart
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone makes a card, then it gives the card a new id. The id is the writer's name and the writer's next number.
 
 🔖 Each person counts only their own cards. So Ana and Ben never need to talk to pick a number.
+
+The id is a **unique tag**: no other card has it. In papers, a pair like Ana#1 (a writer and a number) is called a **dot**.
 No two cards share an id. If Ana adds milk a second time, that card is Ana#2, not Ana#1.
 This holds for every kind of card. A delete card has its own id too, and it also names the id of the card it removes, as on [page 01](01-every-action-is-a-delta.md).
 So every card carries the name of the person who wrote it: the **writer**. The card keeps that name, whatever way it travels.
+
+In real apps, the writer's name is a long code for one phone or one app, not a first name. Papers call it the **replica ID**. Automerge calls it the actor ID, and Yjs calls it the clientID (second-hand, from their documentation).
 
 Next: What does a phone do with the cards it gets?
 
 ---
 
-[⬅️ Previous: 01 Every action is a delta](01-every-action-is-a-delta.md) | [📖 Contents](README.md) | [Next ➡️ 03 Apply every card](03-apply-every-card.md)
+[⬅️ Previous: 01 Every action is an operation](01-every-action-is-a-delta.md) | [📖 Contents](README.md) | [Next ➡️ 03 Apply every card](03-apply-every-card.md)

@@ -10,12 +10,12 @@ Every app that keeps a shared list meets our clash. Each app picked one branch o
 Here are three apps. Each scene is a sketch of the app's screen, with two people, Ana and Ben. First each one makes a move. Then you see what both see.
 The badge on each frame names the way the app chose.
 
-## App 1: a shared shopping-list app (made up) <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+## App 1: a shared shopping-list app (made up) <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
 In this app, each line is one item of our list. Ana and Ben are two people using it offline.
-This app is made up. It shows a list app that sends deltas and uses add wins.
+This app is made up. It shows a list app that sends operations and uses add wins.
 
-### 1. Each one's move <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+### 1. Each one's move <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
 ![Ana's app shows milk, newly added. Ben's app shows milk gone. Both apps are offline.](pictures/11-in-real-apps-list-1-two-moves.svg)
 
@@ -27,7 +27,7 @@ This app is made up. It shows a list app that sends deltas and uses add wins.
 
 A red dashed row means the item has left that screen.
 
-### 2. Each app decides <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+### 2. Each app decides <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
 ![Each app reads the delete card. It names milk Ana#1. So Ana#1 is removed, and Ana#2 is kept.](pictures/11-in-real-apps-list-2-each-app-decides.svg)
 
@@ -37,7 +37,7 @@ A red dashed row means the item has left that screen.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card does not name a card, then that card stays.
 
-### 3. What both see <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins">
+### 3. What both see <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins">
 
 ![Both apps show bread, eggs and milk. Milk stays. It is Ana's new milk, for the cake.](pictures/11-in-real-apps-list-3-what-both-see.svg)
 
@@ -87,13 +87,13 @@ The app itself is made up. The rule is Ditto's.
 Ditto's guide also says: "whole-value LWW means one writer's changes silently win — there is no error or notification."
 For lists that many people edit, it points to maps. "For multi-writer collections, maps give you automatic, fine-grained merge" ([same page](https://docs.ditto.live/best-practices/conflict-resolution-patterns), read on the vendor's page).
 
-## App 3: a music feed, built on SoundCloud's Roshi <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## App 3: a music feed, built on SoundCloud's Roshi <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 Roshi is a store for feeds, made at SoundCloud. Its page says: "The originating use case is the SoundCloud stream." It also says Roshi uses "a LWW-element-set CRDT with limited inline garbage collection" ([Roshi on GitHub](https://github.com/soundcloud/roshi), read on the project's own page). That is last writer wins, per item.
 In this app, a feed is a list of posts. Each post is one item of our list. Ana and Ben run one band page from two phones.
 Roshi keeps the feed in several identical copies, and every edit goes to all of them (same page). The band page and the posts are made up.
 
-### 1. Each one's move <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 1. Each one's move <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Ana's app shows Sun and Rain, with Rain newly posted. Ben's app shows Sun, with Rain gone.](pictures/11-in-real-apps-feed-1-two-moves.svg)
 
@@ -103,7 +103,7 @@ Roshi keeps the feed in several identical copies, and every edit goes to all of 
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person posts or deletes, then the card carries the time of the edit. In Roshi a card has a time, not an id like Ana#1.
 
-### 2. Two copies, two orders <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 2. Two copies, two orders <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Copy 1 of the feed gets the add, then the delete: Rain goes. Copy 2 gets the delete first and keeps it as a grey row. Then the late add is refused.](pictures/11-in-real-apps-feed-2-two-copies.svg)
 
@@ -113,7 +113,7 @@ Roshi keeps the feed in several identical copies, and every edit goes to all of 
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards touch one post, then the card with the later time decides, in whatever order they arrive.
 
-### 3. What both see <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 3. What both see <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Both apps show Sun only. Rain is gone, as Ben asked.](pictures/11-in-real-apps-feed-3-what-both-see.svg)
 

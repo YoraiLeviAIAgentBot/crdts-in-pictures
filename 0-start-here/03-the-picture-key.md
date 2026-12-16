@@ -1,6 +1,6 @@
 # 03 The picture key: what each icon and badge means
 
-[⬅️ Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [📖 Contents](README.md) | [Next ➡️ Part 1: The idea](../1-the-idea/README.md)
+[⬅️ Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [📖 Contents](README.md) | [Next ➡️ 04 The words: plain word and official term](04-the-words.md)
 
 Status: written
 
@@ -17,25 +17,26 @@ Each tile shows one icon, its name in full, and one line about it.
 
 A badge is a dark box with an icon and a short name. It names the way or the rule that a step belongs to.
 You find a badge next to a heading and in the top left corner of a picture.
-A badge with two levels names the way first, then the rule: "Deltas > Add wins".
+A badge with two levels names the way first, then the rule: "Operations > Add wins".
 
 | Badge | What it means |
 |---|---|
 | <img src="../assets/badges/the-setup.svg" height="28" alt="The setup"> | The start of a story: who has what. |
 | <img src="../assets/badges/all-the-options.svg" height="28" alt="All the options"> | The tree of every option. |
 | <img src="../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins"> | Each phone sends its whole list. The newest list replaces the others. |
+| <img src="../assets/badges/merge-whole.svg" height="28" alt="Merge the whole lists"> | Each phone sends its whole list. Each phone merges the lists and keeps every item on any of them. |
 | <img src="../assets/badges/lock.svg" height="28" alt="A lock"> | A phone asks a server first. It edits only after a yes. |
 | <img src="../assets/badges/server-order.svg" height="28" alt="A server sets the order"> | A server numbers every change. Every phone follows the numbers. |
-| <img src="../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change"> | Each phone sends only its changes, as small cards. |
-| <img src="../assets/badges/the-clash.svg" height="28" alt="The clash"> | A clash: two changes to the same item that the phones learn about in a different order. |
-| <img src="../assets/badges/deltas--add-wins.svg" height="28" alt="Deltas > Add wins"> | If an add and a delete clash, then the add stays. |
-| <img src="../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> | If an add and a delete clash, then the delete wins. |
-| <img src="../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins"> | If two changes hit one item, then the change with the later time stays. |
-| <img src="../assets/badges/deltas--only-grows.svg" height="28" alt="Deltas > Only grows"> | Nobody can delete. Things are only added. |
-| <img src="../assets/badges/deltas--keep-both.svg" height="28" alt="Deltas > Keep both"> | Both values stay. A person picks one later. |
-| <img src="../assets/badges/deltas--biggest-wins.svg" height="28" alt="Deltas > Biggest wins"> | The larger value stays. |
-| <img src="../assets/badges/deltas--adds-up.svg" height="28" alt="Deltas > Adds up"> | Every change counts. The changes are added together. |
-| <img src="../assets/badges/deltas--bounded.svg" height="28" alt="Deltas > Bounded"> | A number never goes past a limit. |
+| <img src="../assets/badges/deltas.svg" height="28" alt="Operations: send only the change"> | Each phone sends only its changes, as small cards. Each card is one operation. |
+| <img src="../assets/badges/the-clash.svg" height="28" alt="The clash"> | A clash: two changes to the same item, made by two people who had not seen each other's change. |
+| <img src="../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins"> | If an add and a delete clash, then the add stays. |
+| <img src="../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> | If an add and a delete clash, then the delete wins. |
+| <img src="../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins"> | If two changes hit one item, then the change with the later time stays. |
+| <img src="../assets/badges/deltas--only-grows.svg" height="28" alt="Operations > Only grows"> | Nobody can delete. Things are only added. |
+| <img src="../assets/badges/deltas--keep-both.svg" height="28" alt="Operations > Keep both"> | Both values stay. A person picks one later. |
+| <img src="../assets/badges/deltas--biggest-wins.svg" height="28" alt="Operations > Biggest wins"> | The larger value stays. |
+| <img src="../assets/badges/deltas--adds-up.svg" height="28" alt="Operations > Adds up"> | Every change counts. The changes are added together. |
+| <img src="../assets/badges/deltas--bounded.svg" height="28" alt="Operations > Bounded"> | A number never goes past a limit. |
 | <img src="../assets/badges/tie-break.svg" height="28" alt="Tie-break: lowest id wins"> | Two changes have the same time. A fixed order picks one, the same on every phone. |
 | <img src="../assets/badges/hidden-row.svg" height="28" alt="Hidden row"> | A deleted item leaves a grey, hidden row in each phone. |
 | <img src="../assets/badges/a-person-decides.svg" height="28" alt="A person decides"> | The app shows the clash. A person picks. |
@@ -52,11 +53,9 @@ A badge with two levels names the way first, then the rule: "Deltas > Add wins".
 
 The icon files and the colour list are in [assets](../assets/README.md).
 
-On the lecture path, go on to [chapter 10 Set, page 01](../3-the-structures/10-set/01-the-setup.md).
-
-Next: So what goes wrong when people share a list?
+Next: Which official word goes with each plain word?
 
 
 ---
 
-[⬅️ Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [📖 Contents](README.md) | [Next ➡️ Part 1: The idea](../1-the-idea/README.md)
+[⬅️ Previous: 02 Meet Ana, Ben and Cara](02-meet-ana-ben-and-cara.md) | [📖 Contents](README.md) | [Next ➡️ 04 The words: plain word and official term](04-the-words.md)

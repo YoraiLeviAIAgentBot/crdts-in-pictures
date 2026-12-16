@@ -9,7 +9,7 @@ Status: written
 Last writer wins trusts the clock on each phone. A phone clock is a **wall clock**: it shows the time of day. It can run fast or slow.
 We replay the same two edits with two changes. Ben deletes first, at 6:30, and Ana adds after him, at 7:00. And Ben's phone clock runs one hour fast.
 
-### 1. A fast clock <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 1. A fast clock <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![The real time is 6:30. Ben's phone clock shows 7:30. Ben deletes milk at 6:30. Ana adds milk again at 7:00, and her clock is right.](pictures/03-wrong-clocks-1-a-fast-clock.svg)
 
@@ -21,7 +21,7 @@ We replay the same two edits with two changes. Ben deletes first, at 6:30, and A
 
 Ana did not see Ben's delete. Her phone was offline. She still saw milk, and she needed more for the cake.
 
-### 2. Two orders <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 2. Two orders <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![Two time lines. What really happened: Ben at 6:30, then Ana at 7:00. What the cards say: Ana at 7:00, then Ben at 7:30.](pictures/03-wrong-clocks-2-two-orders.svg)
 
@@ -31,7 +31,7 @@ Ana did not see Ben's delete. Her phone was offline. She still saw milk, and she
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If phones compare times, then they can compare only the times on the cards. They never see the real time.
 
-### 3. Each phone decides <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 3. Each phone decides <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![On every phone, Ben's delete at 7:30 beats Ana's add at 7:00. Milk goes.](pictures/03-wrong-clocks-3-each-phone-decides.svg)
 
@@ -41,7 +41,7 @@ Ana did not see Ben's delete. Her phone was offline. She still saw milk, and she
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards touch one item, then the later time on the card decides, even when that time is wrong.
 
-### 4. The same list, the wrong edit <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 4. The same list, the wrong edit <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![All phones show bread and eggs. They agree. But by the real time, Ana added milk after Ben's delete. So her milk should stay. It is gone.](pictures/03-wrong-clocks-4-the-end.svg)
 

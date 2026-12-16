@@ -5,6 +5,7 @@ A picture book about how apps keep shared data in step when people edit at the s
 It is for people who are not engineers, and for juniors. You can read it after a lecture, or on your own.
 Each idea is a short story with Ana, Ben and Cara, three people who share one thing on their phones.
 "CRDT" is the name of one family of answers. You meet the word on page 05 of chapter 03 (Part 1), or on page 04 of chapter 10 Set if you start there. You do not need it before.
+The book teaches the official words of the field, next to its plain words. [Part 0, page 04](0-start-here/04-the-words.md) lists every word and the page that teaches it.
 
 Status: being written.
 
@@ -31,6 +32,7 @@ Status: being written.
   - [01 How to read this book](0-start-here/01-how-to-read.md)
   - [02 Meet Ana, Ben and Cara](0-start-here/02-meet-ana-ben-and-cara.md)
   - [03 The picture key: what each icon and badge means](0-start-here/03-the-picture-key.md)
+  - [04 The words: plain word and official term](0-start-here/04-the-words.md)
 - **[Part 1. The idea](1-the-idea/README.md)**
   - [Chapter 01. What goes wrong without CRDTs](1-the-idea/01-what-goes-wrong/README.md)
 
@@ -43,15 +45,15 @@ Status: being written.
   - [Chapter 02. Three ways to share an edit](1-the-idea/02-three-ways-to-share/README.md)
 
     - [01 The option tree](1-the-idea/02-three-ways-to-share/01-the-option-tree.md)
-    - [02 Way 1: newest whole list wins](1-the-idea/02-three-ways-to-share/02-newest-list-wins.md)
+    - [02 Way 1: send the whole list](1-the-idea/02-three-ways-to-share/02-newest-list-wins.md)
     - [03 What a server is](1-the-idea/02-three-ways-to-share/03-what-a-server-is.md)
     - [04 Way 2a: a lock](1-the-idea/02-three-ways-to-share/04-a-lock.md)
     - [05 Way 2b: a server sets the order](1-the-idea/02-three-ways-to-share/05-a-server-sets-the-order.md)
     - [06 Why offline wins](1-the-idea/02-three-ways-to-share/06-why-offline-wins.md)
 
-  - [Chapter 03. Deltas and ids: send only the change](1-the-idea/03-deltas-and-ids/README.md)
+  - [Chapter 03. Operations and ids: send only the change](1-the-idea/03-deltas-and-ids/README.md)
 
-    - [01 Every action is a delta](1-the-idea/03-deltas-and-ids/01-every-action-is-a-delta.md)
+    - [01 Every action is an operation](1-the-idea/03-deltas-and-ids/01-every-action-is-a-delta.md)
     - [02 The id on every card](1-the-idea/03-deltas-and-ids/02-the-id.md)
     - [03 Apply every card](1-the-idea/03-deltas-and-ids/03-apply-every-card.md)
     - [04 Three tests: another order, through Cara, the same card twice](1-the-idea/03-deltas-and-ids/04-three-tests.md)
@@ -114,7 +116,7 @@ Status: being written.
     - [01 The setup](3-the-structures/10-set/01-the-setup.md)
     - [02 All the options](3-the-structures/10-set/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/10-set/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/10-set/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/10-set/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/10-set/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/10-set/06-each-rule.md)
     - [07 Side by side](3-the-structures/10-set/07-side-by-side.md)
@@ -130,7 +132,7 @@ Status: being written.
     - [01 The setup](3-the-structures/11-flag/01-the-setup.md)
     - [02 All the options](3-the-structures/11-flag/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/11-flag/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/11-flag/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/11-flag/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/11-flag/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/11-flag/06-each-rule.md)
     - [07 Side by side](3-the-structures/11-flag/07-side-by-side.md)
@@ -146,7 +148,7 @@ Status: being written.
     - [01 The setup](3-the-structures/12-register/01-the-setup.md)
     - [02 All the options](3-the-structures/12-register/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/12-register/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/12-register/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/12-register/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/12-register/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/12-register/06-each-rule.md)
     - [07 Side by side](3-the-structures/12-register/07-side-by-side.md)
@@ -162,7 +164,7 @@ Status: being written.
     - [01 The setup](3-the-structures/13-counter/01-the-setup.md)
     - [02 All the options](3-the-structures/13-counter/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/13-counter/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/13-counter/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/13-counter/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/13-counter/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/13-counter/06-each-rule.md)
     - [07 Side by side](3-the-structures/13-counter/07-side-by-side.md)
@@ -178,7 +180,7 @@ Status: being written.
     - [01 The setup](3-the-structures/14-map/01-the-setup.md)
     - [02 All the options](3-the-structures/14-map/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/14-map/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/14-map/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/14-map/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/14-map/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/14-map/06-each-rule.md)
     - [07 Side by side](3-the-structures/14-map/07-side-by-side.md)
@@ -194,7 +196,7 @@ Status: being written.
     - [01 The setup](3-the-structures/15-text/01-the-setup.md)
     - [02 All the options](3-the-structures/15-text/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/15-text/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/15-text/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/15-text/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/15-text/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/15-text/06-each-rule.md)
     - [07 Side by side](3-the-structures/15-text/07-side-by-side.md)
@@ -210,7 +212,7 @@ Status: being written.
     - [01 The setup](3-the-structures/16-tree/01-the-setup.md)
     - [02 All the options](3-the-structures/16-tree/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/16-tree/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/16-tree/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/16-tree/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/16-tree/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/16-tree/06-each-rule.md)
     - [07 Side by side](3-the-structures/16-tree/07-side-by-side.md)
@@ -226,7 +228,7 @@ Status: being written.
     - [01 The setup](3-the-structures/17-graph/01-the-setup.md)
     - [02 All the options](3-the-structures/17-graph/02-all-the-options.md)
     - [03 The first ideas](3-the-structures/17-graph/03-the-first-ideas.md)
-    - [04 Deltas and arrival](3-the-structures/17-graph/04-deltas-and-arrival.md)
+    - [04 Operations and arrival](3-the-structures/17-graph/04-deltas-and-arrival.md)
     - [05 The clash](3-the-structures/17-graph/05-the-clash.md)
     - [06 Each rule, walked through](3-the-structures/17-graph/06-each-rule.md)
     - [07 Side by side](3-the-structures/17-graph/07-side-by-side.md)

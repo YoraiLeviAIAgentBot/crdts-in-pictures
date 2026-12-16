@@ -11,7 +11,7 @@ The fix: each card says when the edit was made. Then every phone can compare the
 We replay page 01 with the same two edits. Only one thing is new: the time on each card.
 As on page 01, a phone reads each card only as "milk on" or "milk off".
 
-### 1. Each card gets the time of the edit <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 1. Each card gets the time of the edit <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![A time line. Ana adds milk at 6:00. Ben deletes milk at 7:00. Each card shows a small clock with its time.](pictures/02-time-stamps-1-the-times.svg)
 
@@ -21,9 +21,9 @@ As on page 01, a phone reads each card only as "milk on" or "milk off".
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person makes an edit, then the phone writes the time of its own clock on the card.
 
-This time is a **time stamp** 🕓. Way 1 in [chapter 02](../02-three-ways-to-share/02-newest-list-wins.md) wrote one time on a whole list. Now each small card has its own time.
+This time is a **time stamp** 🕓. Way 1a in [chapter 02](../02-three-ways-to-share/02-newest-list-wins.md) wrote one time on a whole list. Now each small card has its own time.
 
-### 2. The cards arrive, in the same odd order <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 2. The cards arrive, in the same odd order <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![The cards arrive in the same order as on page 01. Ana's phone gets the delete card last. Ben's and Cara's phones get the add card last.](pictures/02-time-stamps-2-cards-arrive.svg)
 
@@ -33,7 +33,7 @@ This time is a **time stamp** 🕓. Way 1 in [chapter 02](../02-three-ways-to-sh
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it keeps the card and its time.
 
-### 3. Each phone compares the times <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 3. Each phone compares the times <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![On each phone, the delete card at 7:00 beats the add card at 6:00. Milk leaves all three phones.](pictures/02-time-stamps-3-each-phone-decides.svg)
 
@@ -45,7 +45,7 @@ This time is a **time stamp** 🕓. Way 1 in [chapter 02](../02-three-ways-to-sh
 
 Every phone sees the same two times. So every phone makes the same choice, with no talk between them.
 
-### 4. The same list on every phone <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 4. The same list on every phone <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![All three phones show bread and eggs. They agree.](pictures/02-time-stamps-4-the-end.svg)
 
@@ -55,7 +55,7 @@ Every phone sees the same two times. So every phone makes the same choice, with 
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If each card carries the time of its edit, then every phone picks the same card.
 
-This rule has a name: **last writer wins**. The "writer" is the person who made the card. The latest one wins.
+This rule has a name: **last writer wins**, or **LWW** for short. The "writer" is the person who made the card. The latest one wins.
 
 The phones agree now. But look at Ana's new milk, Ana#2: it is gone too. [Chapter 05](../05-same-is-not-right/README.md) comes back to this.
 

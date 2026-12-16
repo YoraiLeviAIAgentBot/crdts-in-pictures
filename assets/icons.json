@@ -6,6 +6,12 @@
   "new": false
  },
  {
+  "id": "merge-whole",
+  "meaning": "Merge the whole lists: every item on any list stays",
+  "tile": "dark",
+  "new": true
+ },
+ {
   "id": "keep-both",
   "meaning": "Keep both: both values stay, a person picks",
   "tile": "dark",
@@ -264,8 +270,8 @@
   "new": true
  },
  {
-  "id": "delta-card",
-  "meaning": "Delta: only the change, drawn as a small card",
+  "id": "operation-card",
+  "meaning": "Operation: one change, drawn as a small card",
   "tile": "light",
   "new": true
  },
@@ -277,7 +283,7 @@
  },
  {
   "id": "clash",
-  "meaning": "A clash: two changes to one item, learned in a different order",
+  "meaning": "A clash: two changes to one item, made without seeing each other",
   "tile": "light",
   "new": true
  },

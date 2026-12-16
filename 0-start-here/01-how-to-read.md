@@ -27,7 +27,7 @@ You can read only layer 1 and still follow the story. Layers 2 and 3 tell you wh
 
 - **The frame number** (the black circle) gives the order of the steps. Frame 2 comes after frame 1.
 - **The badge** (the dark box with an icon) names the way or the rule this step belongs to. It is also next to the heading.
-- When a badge has two levels, it shows both: "Deltas > Add wins" means "the rule Add wins, inside the way Deltas".
+- When a badge has two levels, it shows both: "Operations > Add wins" means "the rule Add wins, inside the way Operations".
 - A row in **amber** is new. A row with a **red dashed line** is gone.
 
 Page [03 The picture key](03-the-picture-key.md) shows every icon and badge.
@@ -48,6 +48,11 @@ A structure chapter repeats some pages of the other structure chapters. Those pa
 - <img src="../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">
 
 Under the badge, one line sums up the page. A link jumps to the next page you must read.
+
+## The words people use
+
+Each idea first gets a plain word, for example "card". Then, on the same page, it gets the word that people in the field use, in bold: each card is an **operation**.
+After that page, the book uses either word. Page [04 The words](04-the-words.md) lists every word, with a link to the page that teaches it.
 
 ## Where the word "CRDT" comes
 

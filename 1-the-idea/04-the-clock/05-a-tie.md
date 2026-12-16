@@ -42,6 +42,8 @@ The fixed way uses the id that [every card carries](../03-deltas-and-ids/02-the-
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards have the same count, then the card with the lower id wins. Compare the writers' names first. If the names are the same, then compare the numbers.
 
 This fixed order is a **tie-break**. Every phone sorts the same ids the same way, so every phone picks the same card.
+
+Count first, then id, puts every card in one line, the same on every phone. Papers call such a line a **total order**.
 Two cards of one writer never tie on the count. Each new card from one phone gets a higher count than the last. So on this page, the names always decide.
 Real apps use the writer's id, a long code, not a first name. Automerge, for example, compares the counter first, then the writer's id when the counters are equal ([Automerge binary format](https://automerge.org/automerge-binary-format-spec/), read on the project's own page).
 

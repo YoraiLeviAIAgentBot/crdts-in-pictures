@@ -32,7 +32,7 @@ The phones use last writer wins, as in chapter 04. So they read each card only a
 
 Ben never saw Ana#2. It was still in Ana's outbox. So his delete card names only Ana#1, the milk he bought.
 
-### 3. Each phone uses last writer wins <img src="../../assets/badges/same-is-not-right.svg" height="28" alt="Same is not right"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+### 3. Each phone uses last writer wins <img src="../../assets/badges/same-is-not-right.svg" height="28" alt="Same is not right"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
 ![The signal comes back. Every phone gets all three cards and puts them on a time line. Two cards touch milk: Ana's at 6:00 and Ben's at 7:00.](pictures/01-agree-but-wrong-3-each-phone-decides.svg)
 

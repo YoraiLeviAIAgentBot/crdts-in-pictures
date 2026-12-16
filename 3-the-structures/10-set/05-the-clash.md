@@ -1,6 +1,6 @@
 # 10.05 The clash
 
-[⬅️ Previous: 04 Deltas and arrival](04-deltas-and-arrival.md) | [📖 Contents](README.md) | [Next ➡️ 06 Each rule, walked through](06-each-rule.md)
+[⬅️ Previous: 04 Operations and arrival](04-deltas-and-arrival.md) | [📖 Contents](README.md) | [Next ➡️ 06 Each rule, walked through](06-each-rule.md)
 
 Status: written
 
@@ -55,7 +55,9 @@ A delete also leaves a mark in each phone. We come back to it on page [10 Delete
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards say different things about one item, then a tie rule must decide.
 
-Ana says: add milk. Ben says: delete milk. The same item, two answers. Jam is not part of the clash: nobody else touched jam.
+Ana says: add milk. Ben says: delete milk. The same item, two answers.
+
+Ana made her card without seeing Ben's. Ben made his without seeing Ana's. Such cards are **concurrent**: neither person had seen the other's change. Concurrent cards about one item are a **conflict**. This book calls it a **clash**. Jam is not part of the clash: nobody else touched jam.
 
 ### 5. Cara's own question: one milk or two? <img src="../../assets/badges/the-clash.svg" height="28" alt="The clash">
 
@@ -70,6 +72,8 @@ To answer, we must pick a tie rule. This frame uses the rule **add wins**. Page 
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two add cards are for the same thing, then a set shows that thing once.
 
+The grey row has an official name: a **tombstone**. It is the mark a deleted card leaves on each phone. Page [10](10-deletes.md) shows why the phone keeps it.
+
 Before the delete came, Cara's phone held two add cards for milk, Ana#1 and Ana#2. It still showed one milk row.
 Two adds of the same thing are not a clash. Only an add and a delete clash. A list that shows milk twice is a different kind of data, a bag. A page in [Part 4](../../4-more-kinds-of-data/18-more-kinds-of-data/02-bag.md) will show it. That page is coming.
 With the rules remove wins and last writer wins, Cara's phone shows no milk at the end. Page 06 shows why.
@@ -78,4 +82,4 @@ Next: How does each rule settle it?
 
 ---
 
-[⬅️ Previous: 04 Deltas and arrival](04-deltas-and-arrival.md) | [📖 Contents](README.md) | [Next ➡️ 06 Each rule, walked through](06-each-rule.md)
+[⬅️ Previous: 04 Operations and arrival](04-deltas-and-arrival.md) | [📖 Contents](README.md) | [Next ➡️ 06 Each rule, walked through](06-each-rule.md)

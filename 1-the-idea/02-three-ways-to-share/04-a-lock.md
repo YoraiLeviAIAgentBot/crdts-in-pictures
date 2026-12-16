@@ -61,6 +61,8 @@ Check the three demands from [chapter 01](../01-what-goes-wrong/04-the-question.
 
 A lock never clashes. But nobody can edit offline.
 
+Databases call this way **pessimistic locking**: ask first, then edit.
+
 Next: Is there a way to keep the server and still edit?
 
 ---
