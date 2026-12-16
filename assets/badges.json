@@ -20,5 +20,8 @@
  {"id": "the-app-decides", "label": "The app decides", "icon": "app-decides", "colour": "#0d9488"},
  {"id": "server-rejects", "label": "The server refuses", "icon": "server-rejects", "colour": "#686879"},
  {"id": "same-is-not-right", "label": "Same is not right", "icon": "agree-not-right", "colour": "#c0392b"},
- {"id": "seen-it-skip", "label": "Seen it? Skip", "icon": "seen-it-skip", "colour": "#8a8f98"}
+ {"id": "seen-it-skip", "label": "Seen it? Skip", "icon": "seen-it-skip", "colour": "#8a8f98"},
+ {"id": "a-server", "label": "A server", "icon": "server", "colour": "#686879"},
+ {"id": "offline-is-normal", "label": "Offline is normal", "icon": "offline", "colour": "#555b66"},
+ {"id": "same-on-all", "label": "Same on all phones", "icon": "same-on-all", "colour": "#2f9e44"}
 ]

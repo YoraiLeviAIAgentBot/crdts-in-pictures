@@ -2,7 +2,47 @@
 
 [⬅️ Previous: 02 The id on every card](02-the-id.md) | [📖 Contents](README.md) | [Next ➡️ 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md)
 
-This page is coming.
+Status: written
+
+![Title card: apply every card. Each phone applies every card it gets.](pictures/03-apply-every-card-0-title.svg)
+
+We go back to the story of chapter 01. Ana added milk on the plane. Ben added eggs in the tunnel. Now they send deltas.
+
+### 1. Who has what <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+
+![The signal is back. Ana's outbox holds + milk Ana#1. Ben's outbox holds + eggs Ben#1. Cara's outbox is empty.](pictures/03-apply-every-card-1-who-has-what.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** The signal is back. Ana's phone shows bread and milk. Ben's phone shows bread and eggs. Cara's phone shows bread.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's outbox holds "+ milk Ana#1". Ben's outbox holds "+ eggs Ben#1". Cara's outbox is empty.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the signal comes back, then each phone sends the cards in its outbox to the other phones.
+
+### 2. The cards travel <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+
+![Ana gets + eggs Ben#1 and adds eggs. Ben gets + milk Ana#1 and adds milk. Cara gets both cards and adds both.](pictures/03-apply-every-card-2-cards-travel.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana gets "+ eggs Ben#1" and adds eggs. Ben gets "+ milk Ana#1" and adds milk. Cara gets both cards and adds both.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each phone gets only the cards it did not have yet. Nobody sends a whole list.
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone gets a card, then it applies it: it does what the card says.
+
+### 3. The same list everywhere <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
+
+![All three phones show bread, milk and eggs. They hold the same two cards.](pictures/03-apply-every-card-3-the-end.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** All three phones show bread, milk and eggs.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every phone holds the same two cards: "+ milk Ana#1" and "+ eggs Ben#1".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone holds the same cards as another, then it shows the same list.
+
+Check the three demands from [chapter 01](../01-what-goes-wrong/04-the-question.md):
+
+- ✅ The same list on every phone: yes.
+- ✅ Nothing lost by accident: yes. Milk and eggs both stay.
+- ✅ Nobody in charge: yes. Ana and Ben edited offline, and no one said yes first.
 
 Next: Does it still work if the cards arrive in odd ways?
 
