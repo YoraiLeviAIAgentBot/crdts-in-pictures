@@ -1,0 +1,461 @@
+"""Scenes of Part 1 (The idea), chapters 04 (The clock) and 05 (Same is not right): one picture per frame.
+
+The story goes on from chapter 03: every phone shows bread, milk, eggs and holds "+ milk Ana#1" and "+ eggs Ben#1".
+Then Ana adds milk again (she needs more for a cake): "+ milk Ana#2". Ben buys the milk he sees and deletes it:
+"delete milk (names Ana#1)". A delete card names the card it removes and has no id of its own.
+Times: chapter 04 pages 01-02 and chapter 05: Ana 6:00, Ben 7:00, Cara (jam, chapter 05 only) 8:00.
+Page 04.03: Ben deletes at 6:30 but his clock runs one hour fast (card says 7:30); Ana adds at 7:00.
+Page 04.04: counter clock; page 04.05: both cards at 7:00, the tie-break sorts the names.
+scenes() returns {path from the book root: svg text}.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from components import draw as D  # noqa: E402
+from components.draw import ANA, BEN, CARA, GRN, RED, GREY, INK, AMB, AMB_TXT, T, Frame  # noqa: E402
+from scenes.part1 import band, caption, place_row  # noqa: E402
+
+PART = "1-the-idea"
+C4, C5 = PART + "/04-the-clock", PART + "/05-same-is-not-right"
+N, H, G = "n", "h", "g"
+START = [("bread", N), ("milk", N), ("eggs", N)]
+NO_MILK = [("bread", N), ("eggs", N)]
+BASE = [("+ milk Ana#1", ANA), ("+ eggs Ben#1", BEN)]
+A2 = "+ milk Ana#2"
+DEL = "delete milk (names Ana#1)"
+JAM = "+ jam Cara#1"
+
+
+def notes_above(f, xs, notes, w=220):
+    """Short coloured lines above each phone. notes: (text, colour). Returns the height used."""
+    hmax = 0
+    for x, (t, c) in zip(xs, notes):
+        s, h = D.lines(t, x + w / 2, f.y, 20, w, c, True, 24, "middle")
+        f.add(s)
+        hmax = max(hmax, h)
+    f.y += hmax + 8
+
+
+def phone_xs(n=3, w=220, gap=70):
+    x0 = (D.W - (n * w + (n - 1) * gap)) / 2
+    return [x0 + i * (w + gap) for i in range(n)]
+
+
+def count_chip(x, y, t, col, n, px=20):
+    """A card with its counter clock number: pill, then a dark box 'count n'. Returns (svg, width)."""
+    s, w = D.chip(x, y, t, col, px)
+    lab = f"count {n}"
+    bw = D.tw(lab, px) + 22
+    s += (f'<rect x="{x+w+8:.0f}" y="{y:.0f}" width="{bw:.0f}" height="34" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+          + T(lab, x + w + 8 + bw / 2, y + 24, px, INK, True, "middle"))
+    return s, w + 8 + bw
+
+
+def arrivals(f, rows, times=None):
+    """The order cards arrive on each phone. rows: (who, [card text, card text], why). The second card is the last."""
+    cols = {A2: ANA, DEL: BEN}
+    for who, cards, why in rows:
+        col = D.PEOPLE[who]
+        f.add(D.icon(who.lower(), 24, f.y, 36)[0] + T(who + "'s phone gets:", 68, f.y + 25, 21, col, True))
+        f.y += 42
+        y0 = f.y
+        for k, t in enumerate(cards):
+            s, w = D.tchip(130, f.y + 6, t, cols[t], times[t] if times else None)
+            if k == 1:
+                f.add(D.panel(62, f.y, w + 80, 46, AMB, "#fff6e0", sw=3, rx=12))
+            f.add(T("first" if k == 0 else "last", 72, f.y + 30, 20, GREY if k == 0 else AMB_TXT, True) + s)
+            f.y += 50
+        s, h = D.lines(why, 596, y0 - 4, 20, f.w - 612, GREY, True, 24)
+        f.add(s)
+        f.y = max(f.y, y0 + h) + 14
+
+
+ORDER = [("Ana", [A2, DEL], "Her own card is first: she made it. Ben's card comes when her phone is back online."),
+         ("Ben", [DEL, A2], "His own card is first. Ana's card comes when her phone is back online."),
+         ("Cara", [DEL, A2], "Ben's phone was back online first, so his card came first. Ana's card came after.")]
+
+
+def per_phone(f, rows):
+    """What each phone decides. rows: (who, card, card colour, time, result, result colour, why)."""
+    for who, t, c, tm, res, rc, why in rows:
+        col = D.PEOPLE[who]
+        f.add(D.icon(who.lower(), 24, f.y, 36)[0] + T(who + "'s phone", 68, f.y + 25, 21, col, True))
+        s, w = D.tchip(236, f.y + 2, t, c, tm)
+        f.add(s + D.arrow(236 + w + 14, f.y + 19, 236 + w + 44, f.y + 19, GREY, 3))
+        f.add(D.chip(236 + w + 54, f.y + 2, res, rc, 20)[0])
+        s, h = D.lines(why, 236, f.y + 42, 20, f.w - 260, INK, True, 24)
+        f.add(s)
+        f.y += 50 + h + 12
+
+
+def verdict(f, text, ok):
+    col, fill = (GRN, "#e9f7ec") if ok else (RED, "#fdecea")
+    f.add(D.panel(90, f.y, 720, 60, col, fill, sw=3) + T(text, 450, f.y + 39, 23, col, True, "middle"))
+    f.y += 74
+
+
+def end_row(f, rows3):
+    h, xs = place_row(f, [(p, r, False, None) for p, r in zip(("Ana", "Ben", "Cara"), rows3)], f.y)
+    f.y += h + 12
+    return xs
+
+
+# ---------------------------------------------------------------- chapter 04
+def ch04():
+    cb, lb, tb = ["the-clash"], ["deltas--last-writer-wins"], ["tie-break"]
+    o = {"README-0-title": D.title_card("Chapter 04: The clock", "Two cards about the same milk. Which one counts?", ["the-clash", "deltas--last-writer-wins", "tie-break"]),
+         "01-last-to-arrive-0-title": D.title_card("A broken version: last to arrive wins", "Each phone follows the last card it got.", cb),
+         "02-time-stamps-0-title": D.title_card("A time stamp on each card", "Each card says when the edit was made.", lb),
+         "03-wrong-clocks-0-title": D.title_card("When phone clocks are wrong", "A phone clock can run fast or slow.", lb),
+         "04-other-clocks-0-title": D.title_card("Other clocks", "A wall clock, a counter clock, and a mix of both.", lb),
+         "05-a-tie-0-title": D.title_card("A tie: the same time", "Two cards with the same time. A fixed order picks one.", tb)}
+
+    # ---- 01 last to arrive
+    f = Frame("Offline, Ana adds milk again and Ben deletes milk. Cara makes no change", 1, cb)
+    xs = phone_xs()
+    notes_above(f, xs, [("offline: needs more milk for a cake", ANA), ("offline: buys the milk, taps the trash can", BEN), ("online, at home: no change", CARA)])
+    h, _ = place_row(f, [("Ana", START, True, [(A2, ANA)]), ("Ben", NO_MILK, True, [(DEL, BEN)]), ("Cara", START, False, [])], f.y)
+    f.y += h + 10
+    band(f, [(A2, ANA), (DEL, BEN)], "Two cards about one item: milk. Each waits in its outbox. No card carries a time yet.")
+    o["01-last-to-arrive-1-who-has-what"] = f.svg()
+
+    f = Frame("The phones come back online. The two cards arrive in a different order on each phone", 2, cb)
+    f.y += 6
+    arrivals(f, ORDER)
+    band(f, [("Ana: delete last", BEN), ("Ben: add last", ANA), ("Cara: add last", ANA)],
+         "A phone with no signal cannot send. So Ben's card waited in his outbox until Ana's phone was back.")
+    o["01-last-to-arrive-2-cards-arrive"] = f.svg()
+
+    f = Frame("Each phone follows the last card it got about milk", 3, cb)
+    f.y += 6
+    per_phone(f, [("Ana", DEL, BEN, None, "milk goes", RED, "The delete card came last, so Ana's phone removes milk."),
+                  ("Ben", A2, ANA, None, "milk back", GRN, "Ana's add card came last, so Ben's phone shows milk again."),
+                  ("Cara", A2, ANA, None, "milk back", GRN, "The delete came first and removed milk. Ana's add card came last, so milk comes back.")])
+    band(f, [("the last card decides", AMB_TXT)], "In this chapter a phone reads each card only as milk on or milk off. It does not look at which milk card a delete names.")
+    o["01-last-to-arrive-3-each-phone-decides"] = f.svg()
+
+    f = Frame("Now the phones show different lists. Ana lost her milk. Ben and Cara have milk back", 4, cb)
+    end_row(f, [[("bread", N), ("eggs", N), ("milk", G)], [("bread", N), ("eggs", N), ("milk", H)], [("bread", N), ("eggs", N), ("milk", H)]])
+    verdict(f, "different lists: arrival order decided", False)
+    caption(f, "Each person sees the other person's wish, not their own.", RED, 22)
+    o["01-last-to-arrive-4-different-lists"] = f.svg()
+
+    # ---- 02 time stamps
+    TIMES = {A2: "6:00", DEL: "7:00"}
+    f = Frame("Each phone writes the time of the edit on the card: Ana at 6:00, Ben at 7:00", 1, lb)
+    s, h = D.timeline(24, f.y, f.w - 48, 5, 8, [("Ana adds milk", ANA, 6), ("Ben deletes milk", BEN, 7)])
+    f.add(s)
+    f.y += h + 14
+    f.add(D.icon("ana", 24, f.y, 36)[0] + D.tchip(72, f.y + 2, A2, ANA, "6:00")[0])
+    f.add(D.icon("ben", 400, f.y, 36)[0] + D.tchip(448, f.y + 2, DEL, BEN, "7:00")[0])
+    f.y += 56
+    band(f, [("the time of the edit", INK)], "The phone reads its own clock when the person taps. It writes that time on the card.")
+    o["02-time-stamps-1-the-times"] = f.svg()
+
+    f = Frame("The cards arrive in the same odd order as on page 01. Now each card carries its time", 2, lb)
+    f.y += 6
+    arrivals(f, ORDER, TIMES)
+    band(f, [(A2, ANA, "6:00"), (DEL, BEN, "7:00")], "Every phone ends up with the same two cards and the same two times.")
+    o["02-time-stamps-2-cards-arrive"] = f.svg()
+
+    f = Frame("Each phone compares the times, not the arrival order. 7:00 is later, so Ben's delete wins", 3, lb)
+    f.y += 6
+    per_phone(f, [("Ana", DEL, BEN, "7:00", "milk goes", RED, "7:00 is later than 6:00. The delete card wins."),
+                  ("Ben", DEL, BEN, "7:00", "milk goes", RED, "Ana's card came last, but its time 6:00 is earlier. Arrival order does not count now."),
+                  ("Cara", DEL, BEN, "7:00", "milk goes", RED, "Same as Ben's phone: 7:00 is later than 6:00.")])
+    band(f, [("the later time decides", INK)], "Every phone sees the same two times. So every phone picks the same card.")
+    o["02-time-stamps-3-each-phone-decides"] = f.svg()
+
+    f = Frame("All three phones show bread and eggs. They agree", 4, lb)
+    end_row(f, [[("bread", N), ("eggs", N), ("milk", G)], NO_MILK, [("bread", N), ("eggs", N), ("milk", G)]])
+    verdict(f, "same list on every phone", True)
+    caption(f, "This rule has a name: last writer wins.", INK, 22)
+    o["02-time-stamps-4-the-end"] = f.svg()
+
+    # ---- 03 wrong clocks
+    f = Frame("Ben's phone clock runs one hour fast. At 6:30 he deletes milk. His card says 7:30", 1, lb)
+    y = f.y + 6
+    for x, head, t, col in ((60, "the real time", "6:30", GRN), (480, "Ben's phone clock", "7:30", RED)):
+        f.add(D.panel(x, y, 360, 90, col, "#fff", sw=3))
+        f.add(D.use("clock", x + 20, y + 20, 50, 50) + T(head, x + 90, y + 38, 21, GREY, True) + T(t, x + 90, y + 74, 30, col, True))
+    f.y = y + 108
+    for who, act, card, col, tm, note in (("Ben", "6:30: Ben deletes milk", DEL, BEN, "7:30", "his clock writes 7:30"),
+                                          ("Ana", "7:00: Ana adds milk again", A2, ANA, "7:00", "her clock is right")):
+        f.add(D.icon(who.lower(), 24, f.y, 36)[0] + T(act, 72, f.y + 25, 21, col, True))
+        f.add(D.tchip(420, f.y + 2, card, col, tm)[0] + T(note, 420, f.y + 62, 20, RED if who == "Ben" else GRN, True))
+        f.y += 84
+    band(f, [(DEL, BEN, "7:30"), (A2, ANA, "7:00")], "Ben really deleted first. Ana really added after him. Both phones are offline.")
+    o["03-wrong-clocks-1-a-fast-clock"] = f.svg()
+
+    f = Frame("What really happened, and what the cards say. The two orders are opposite", 2, lb)
+    f.add(T("What really happened", 24, f.y + 22, 22, GRN, True))
+    f.y += 26
+    s, h = D.timeline(24, f.y, f.w - 48, 6, 8, [("Ben 6:30", BEN, 6.5), ("Ana 7:00", ANA, 7)])
+    f.add(s)
+    f.y += h + 14
+    f.add(T("What the cards say", 24, f.y + 22, 22, RED, True))
+    f.y += 26
+    s, h = D.timeline(24, f.y, f.w - 48, 6, 8, [("Ana 7:00", ANA, 7), ("Ben 7:30", BEN, 7.5)])
+    f.add(s)
+    f.y += h + 10
+    band(f, [(A2, ANA, "7:00"), (DEL, BEN, "7:30")], "The phones never see the real time. They see only the times on the cards.")
+    o["03-wrong-clocks-2-two-orders"] = f.svg()
+
+    f = Frame("Each phone compares the times on the cards. 7:30 is later, so Ben's delete wins", 3, lb)
+    f.y += 6
+    f.y = D.decide(f, [(DEL, BEN, "7:30", "wins", RED, "It was really 6:30. Ben's fast clock wrote 7:30."),
+                       (A2, ANA, "7:00", "loses", RED, "It was really the later edit. Its time looks earlier.")], card_w=330, res_w=100)
+    band(f, [("every phone: delete wins", BEN)], "Every phone picks the same card. It is the wrong card.")
+    o["03-wrong-clocks-3-each-phone-decides"] = f.svg()
+
+    f = Frame("All phones show bread and eggs. They agree, but Ana's later milk is lost", 4, lb)
+    end_row(f, [[("bread", N), ("eggs", N), ("milk", G)], NO_MILK, [("bread", N), ("eggs", N), ("milk", G)]])
+    verdict(f, "same list, but the wrong edit won", False)
+    caption(f, "Ana added milk after Ben's delete. Her milk should stay. It is gone.", RED, 21)
+    o["03-wrong-clocks-4-the-end"] = f.svg()
+
+    # ---- 04 other clocks
+    f = Frame("Three kinds of clock a phone can write on a card", None, lb)
+    tw_, th = 270, 300
+    tiles = (("Wall clock", "The time of day on the phone.", "can run fast or slow"),
+             ("Counter clock", "One more than the highest number the phone has seen.", "never goes back"),
+             ("Mix of both", "The time of day, plus a counter for the same moment.", "never goes back"))
+    for i, (name, line, effect) in enumerate(tiles):
+        x = 24 + i * (tw_ + 18)
+        f.add(D.panel(x, f.y, tw_, th, D.LIGHT, "#fff", sw=2))
+        if i != 1:
+            f.add(D.use("clock", x + (tw_ / 2 - 26 if i == 0 else 40), f.y + 16, 52, 52))
+        if i == 1:
+            for k, n in enumerate((1, 2, 3)):
+                f.add(f'<rect x="{x+60+k*56}" y="{f.y+22}" width="40" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+                      + T(str(n), x + 80 + k * 56, f.y + 50, 22, INK, True, "middle"))
+        if i == 2:
+            f.add(T("+", x + 118, f.y + 52, 30, INK, True, "middle") + f'<rect x="{x+150}" y="{f.y+22}" width="60" height="40" rx="8" fill="#fff" stroke="{INK}" stroke-width="3"/>'
+                  + T("+1", x + 180, f.y + 50, 22, INK, True, "middle"))
+        f.add(T(name, x + tw_ / 2, f.y + 104, 23, INK, True, "middle"))
+        f.add(D.lines(line, x + tw_ / 2, f.y + 116, 20, tw_ - 30, GREY, True, 25, "middle")[0])
+        ok = i != 0
+        f.add(D.panel(x + 16, f.y + th - 66, tw_ - 32, 48, GRN if ok else RED, "#e9f7ec" if ok else "#fdecea", sw=2, rx=10))
+        f.add(T(effect, x + tw_ / 2, f.y + th - 35, 20, GRN if ok else RED, True, "middle"))
+    f.y += th + 12
+    caption(f, "The next three frames walk the counter clock on the milk.", INK, 21)
+    o["04-other-clocks-1-three-clocks"] = f.svg()
+
+    f = Frame("Counter clock: Ben deletes milk. His card gets one more than the highest number his phone has seen", 2, lb)
+    f.y += 6
+    f.add(D.panel(24, f.y, 852, 104, CARA, D.TEAL_FILL, sw=2, rx=10) + T("Ben's phone has seen", 40, f.y + 30, 21, CARA, True))
+    f.add(count_chip(40, f.y + 50, "+ milk Ana#1", ANA, 1)[0] + count_chip(360, f.y + 50, "+ eggs Ben#1", BEN, 1)[0])
+    f.add(T("highest: 1", 790, f.y + 74, 22, INK, True, "middle"))
+    f.y += 112
+    f.add(D.arrow(450, f.y, 450, f.y + 34, GREY, 4) + T("Ben deletes milk: 1 + 1 = 2", 480, f.y + 26, 21, BEN, True))
+    f.y += 44
+    s1, w1 = count_chip(0, 0, DEL, BEN, 2)
+    f.add(count_chip(450 - w1 / 2, f.y, DEL, BEN, 2)[0])
+    f.y += 50
+    band(f, [("new card: highest seen + 1", INK)], "The count is a new number, not the #number of the id. It counts every card the phone has seen.")
+    o["04-other-clocks-2-ben-counts"] = f.svg()
+
+    f = Frame("Case 1: Ana is online. Her phone gets Ben's delete card, milk leaves her screen, then she adds milk. Her card gets 3", 3, lb)
+    f.y += 6
+    f.add(D.icon("ana", 24, f.y, 36)[0] + T("Ana's phone has seen count 2. 2 + 1 = 3", 72, f.y + 25, 21, ANA, True))
+    f.y += 50
+    f.add(count_chip(72, f.y, A2, ANA, 3)[0] + T("3 is more than 2", 400, f.y + 25, 21, GRN, True))
+    f.y += 46
+    f.add(count_chip(72, f.y, DEL, BEN, 2)[0])
+    f.y += 50
+    s, h = D.phone(24, f.y, "Every", START, 240, GREY, title="Every phone")
+    f.add(s)
+    f.add(D.lines("Ana's add has the higher count, so it wins on every phone. Milk stays.", 300, f.y + 40, 22, 560, GRN, True)[0])
+    f.y += h + 10
+    band(f, [("seen it, so later", GRN)], "If a phone saw a card, then its next card always gets a higher count.")
+    o["04-other-clocks-3-ana-saw-it"] = f.svg()
+
+    f = Frame("Case 2: Ana was offline and never saw Ben's delete card. Her card also gets 2. A tie", 4, lb)
+    f.y += 6
+    f.add(D.icon("ana", 24, f.y, 36)[0] + T("Ana's phone has seen only count 1. 1 + 1 = 2", 72, f.y + 25, 21, ANA, True))
+    f.y += 56
+    s1, w1 = count_chip(40, f.y, A2, ANA, 2)
+    f.add(s1 + T("=", 40 + w1 + 30, f.y + 30, 40, AMB_TXT, True, "middle"))
+    f.add(count_chip(40 + w1 + 60, f.y, DEL, BEN, 2)[0])
+    f.y += 56
+    caption(f, "Neither phone saw the other card. The counter cannot say which came first.", AMB_TXT, 22, anchor="left")
+    band(f, [("count 2 = count 2", AMB_TXT)], "Two edits made offline, each without seeing the other, can get the same number. The next page settles a tie.")
+    o["04-other-clocks-4-a-tie"] = f.svg()
+
+    # ---- 05 a tie
+    f = Frame("Ana adds milk at 7:00. Ben deletes milk at 7:00. The same minute", 1, tb)
+    f.y += 10
+    s1, w1 = D.tchip(40, f.y + 56, A2, ANA, "7:00")
+    bx = 40 + w1 + 90
+    f.add(D.icon("ana", 40, f.y, 40)[0] + D.icon("ben", bx, f.y, 40)[0])
+    f.add(T("Ana, offline", 92, f.y + 28, 21, ANA, True) + T("Ben, offline", bx + 52, f.y + 28, 21, BEN, True))
+    f.y += 56
+    f.add(s1 + T("=", 40 + w1 + 45, f.y + 30, 44, AMB_TXT, True, "middle") + D.tchip(bx, f.y, DEL, BEN, "7:00")[0])
+    f.y += 56
+    caption(f, "The same time on both cards. Later wins cannot pick one.", AMB_TXT, 22)
+    band(f, [(A2, ANA, "7:00"), (DEL, BEN, "7:00")], "A counter clock can tie the same way: count 2 and count 2, as on page 04.")
+    o["05-a-tie-1-same-time"] = f.svg()
+
+    f = Frame("The phones come back online. Every phone now holds both cards, before it picks a winner", 2, tb)
+    f.y += D.phones_row(f, [("Ana", START), ("Ben", NO_MILK), ("Cara", START)], f.y, 220, 70,
+                        holds_cards=[[(A2, ANA), (DEL, BEN)]] * 3) + 10
+    band(f, [("both cards: 7:00", INK)], "Each phone must choose one card for milk. It must choose the same card as the others.")
+    o["05-a-tie-2-cards-travel"] = f.svg()
+
+    f = Frame("The times are equal. Every phone sorts the names of the writers: Ana comes before Ben", 3, tb)
+    f.y += 6
+    f.add(T("sorted by name:", 24, f.y + 26, 22, INK, True))
+    c1, cw1 = D.chip(240, f.y + 2, "1st: Ana", ANA, 21)
+    f.add(c1 + T("A comes before B", 240 + cw1 + 20, f.y + 27, 21, GREY, True) + D.chip(240 + cw1 + 40 + D.tw("A comes before B", 21), f.y + 2, "2nd: Ben", BEN, 21)[0])
+    f.y += 58
+    f.y = D.decide(f, [(A2, ANA, "7:00", "wins", GRN, "Same time. Ana's name sorts first."),
+                       (DEL, BEN, "7:00", "loses", RED, "Same time. Ben's name sorts after Ana's.")], card_w=330, res_w=100)
+    band(f, [("tie-break: the lowest name wins", INK)],
+         "The name is the first part of an id. A delete card has no id of its own, so the phone uses the name of its sender, Ben.")
+    o["05-a-tie-3-sort-the-names"] = f.svg()
+
+    f = Frame("Every phone shows bread, milk and eggs. They agree", 4, tb)
+    end_row(f, [START, [("bread", N), ("milk", H), ("eggs", N)], START])
+    verdict(f, "same list on every phone", True)
+    caption(f, "Ana's card won only because A comes before B. The rule is fixed, not fair.", INK, 21)
+    o["05-a-tie-4-the-end"] = f.svg()
+    return {f"{C4}/pictures/src/{k}.svg": v for k, v in o.items()}
+
+
+# ---------------------------------------------------------------- chapter 05
+END_LWW = [("bread", N), ("eggs", N), ("jam", N), ("milk", G)]
+
+
+def thought(x, y, w, h, col, text):
+    """A thought bubble: a rounded box with two small circles under it."""
+    s = D.panel(x, y, w, h, col, "#fff", sw=3, rx=26)
+    s += f'<circle cx="{x+40}" cy="{y+h+12}" r="8" fill="#fff" stroke="{col}" stroke-width="3"/>'
+    s += f'<circle cx="{x+28}" cy="{y+h+30}" r="5" fill="#fff" stroke="{col}" stroke-width="3"/>'
+    return s + D.lines(text, x + w / 2, y + 8, 21, w - 28, col, True, 26, "middle")[0]
+
+
+def ch05():
+    sb = ["same-is-not-right"]
+    o = {"README-0-title": D.title_card("Chapter 05: Same is not right", "All phones can agree on a list that nobody wanted.",
+                                        ["same-is-not-right", "deltas--add-wins", "deltas--remove-wins", "deltas--last-writer-wins"]),
+         "01-agree-but-wrong-0-title": D.title_card("All phones agree on a wrong list", "Same on every phone. But Ana's wish is lost.", sb),
+         "02-what-each-meant-0-title": D.title_card("What each person meant", "Each person had a reason. The cards show part of it.", sb),
+         "03-a-rule-is-a-choice-0-title": D.title_card("A rule is a choice", "The same clash, three rules. Each rule picks an ending.",
+                                                        ["deltas--add-wins", "deltas--remove-wins", "deltas--last-writer-wins"])}
+
+    f = Frame("All three phones show bread, milk and eggs. Then all three go offline", 1, sb)
+    f.y += D.phones_row(f, [(p, START) for p in ("Ana", "Ben", "Cara")], f.y, 220, 70, offline=True, holds_cards=[BASE] * 3) + 10
+    band(f, BASE, "Every phone holds the same two cards, from chapter 03.")
+    o["01-agree-but-wrong-1-who-has-what"] = f.svg()
+
+    f = Frame("Offline, each person makes one change. Each change makes one card", 2, sb)
+    for who, act, card, tm in (("Ana", "6:00. We ran out. Ana needs milk for a cake. She adds milk again.", A2, "6:00"),
+                               ("Ben", "7:00. Ben is in the shop. He buys the milk he sees. He deletes milk.", DEL, "7:00"),
+                               ("Cara", "8:00. Cara adds jam.", JAM, "8:00")):
+        col = D.PEOPLE[who]
+        ts, th = D.lines(act, 96, f.y + 14, 21, 290, col, True, 25)
+        rh = max(96, th + 34)
+        f.add(D.panel(24, f.y, f.w - 48, rh, col, "#fff", sw=3) + ts)
+        f.add(D.icon(who.lower(), 36, f.y + rh / 2 - 26, 46)[0])
+        x = 396
+        if who == "Ben":
+            f.add(D.icon("delete-card", x - 4, f.y + rh / 2 - 20, 40)[0])
+        f.add(D.tchip(x + 46, f.y + rh / 2 - 17, card, col, tm)[0])
+        f.y += rh + 12
+    band(f, [(A2, ANA, "6:00"), (DEL, BEN, "7:00"), (JAM, CARA, "8:00")],
+         "Ben's delete card names only the milk he saw, Ana#1. He never saw Ana#2.")
+    o["01-agree-but-wrong-2-three-changes"] = f.svg()
+
+    f = Frame("The cards travel to every phone. Each phone uses last writer wins, from chapter 04", 3, sb + ["deltas--last-writer-wins"])
+    s, h = D.timeline(24, f.y, f.w - 48, 5, 9, [("Ana", ANA, 6), ("Ben", BEN, 7), ("Cara", CARA, 8)])
+    f.add(s)
+    f.y += h + 10
+    f.y = D.decide(f, [(A2, ANA, "6:00", "loses", RED, "It touches milk at 6:00. Ben's card is later."),
+                       (DEL, BEN, "7:00", "wins", GRN, "It touches milk at 7:00. That is later, so milk goes."),
+                       (JAM, CARA, "8:00", "kept", GRN, "Only this card touches jam. No clash.")], card_w=290, res_w=110)
+    band(f, [("milk: 7:00 wins", BEN), ("jam: kept", CARA)], "Every phone sees the same three times, so every phone decides the same.")
+    o["01-agree-but-wrong-3-each-phone-decides"] = f.svg()
+
+    f = Frame("All three phones show bread, eggs and jam. They agree. But Ana wanted milk", 4, sb)
+    end_row(f, [END_LWW, END_LWW, END_LWW])
+    for i, (nm, t, col) in enumerate((("Ana meant:", "keep milk", ANA), ("Ben meant:", "no old milk", BEN), ("Cara meant:", "add jam", CARA))):
+        x = 24 + i * 288
+        f.add(D.panel(x, f.y, 270, 96, col, "#fff", sw=3) + T(nm, x + 18, f.y + 36, 21, col, True) + T(t, x + 18, f.y + 76, 26, INK, True))
+        ok = i != 0
+        f.add((D.tick(x + 220, f.y + 56) if ok else D.cross(x + 222, f.y + 40)))
+    f.y += 110
+    f.add(T("same", 250, f.y + 46, 44, GRN, True, "middle") + T("≠", 450, f.y + 50, 56, RED, True, "middle") + T("right", 650, f.y + 46, 44, RED, True, "middle"))
+    f.y += 70
+    caption(f, "All three phones agree. The rule chose whose wish wins.", INK, 22)
+    o["01-agree-but-wrong-4-same-is-not-right"] = f.svg()
+
+    # ---- 02 what each meant
+    f = Frame("What each person meant, next to the card each phone sent", None, sb)
+    f.y += 4
+    rows = (("Ana", "We ran out. I need milk for the cake.", (A2, ANA, "6:00"), "A new milk, with a new id: Ana#2."),
+            ("Ben", "I bought this milk. Take it off.", (DEL, BEN, "7:00"), "It names only the milk Ben saw: Ana#1."),
+            ("Cara", "We need jam.", (JAM, CARA, "8:00"), "A new item. Nobody else touched jam."))
+    for who, meant, card, tells in rows:
+        col = D.PEOPLE[who]
+        f.add(D.icon(who.lower(), 24, f.y + 34, 46)[0] + T(who, 47, f.y + 108, 20, col, True, "middle"))
+        f.add(thought(90, f.y, 290, 82, col, meant))
+        f.add(D.arrow(392, f.y + 41, 426, f.y + 41, GREY, 3))
+        f.add(D.tchip(438, f.y + 10, card[0], card[1], card[2])[0])
+        f.add(D.lines(tells, 438, f.y + 48, 20, 430, INK, True, 24)[0])
+        f.y += 140
+    f.add(D.panel(24, f.y, f.w - 48, 96, AMB, "#fff6e0", sw=3))
+    f.add(D.lines("Ben's card did not say no milk at all. It said: not Ana#1. Last writer wins read only the times, so it removed Ana#2 too.",
+                  44, f.y + 10, 21, f.w - 88, AMB_TXT, True, 26)[0])
+    f.y += 108
+    o["02-what-each-meant-1-the-wishes"] = f.svg()
+
+    # ---- 03 a rule is a choice
+    f = Frame("The same three cards, settled by three rules. What each rule does with the two milk cards, and the end", None, [])
+    f.add(T("Every phone holds the same three cards as on page 01.", 24, f.y + 24, 20, GREY, True))
+    f.y += 44
+    rules = (("deltas--add-wins", "The delete card removes only what it names.",
+              [("milk Ana#1", "removed", RED), ("milk Ana#2", "kept", GRN)], True),
+             ("deltas--remove-wins", "A delete of milk removes every milk card.",
+              [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False),
+             ("deltas--last-writer-wins", "For milk, the later card decides: 7:00.",
+              [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False))
+    ph = D.phone_h(4)
+    for bid, line, dec, keep in rules:
+        f.add(D.panel(16, f.y, f.w - 32, ph + 66, D.LIGHT, "#fff", sw=2))
+        f.add(D.badge(bid, 30, f.y + 12, 20)[0])
+        f.add(D.lines(line, 30, f.y + 60, 21, 560, INK, True, 26)[0])
+        yy = f.y + 110
+        for t, res, rc in dec:
+            f.add(D.chip(30, yy, "+ " + t, ANA, 20, 170)[0] + D.arrow(212, yy + 17, 244, yy + 17, GREY, 3) + D.chip(256, yy, res, rc, 20, 130)[0])
+            yy += 46
+        f.add(T("jam kept", 30, yy + 26, 20, CARA, True))
+        rows = [("bread", N), ("eggs", N), ("jam", N), ("milk", H if keep else G)]
+        px, py = f.w - 32 - 240, f.y + 54
+        s, _ = D.phone(px, py, "Every", rows, 240, GREY, title="Every phone")
+        f.add(s + f'<rect x="{px+6}" y="{py+50+3*D.ROW_H-5}" width="228" height="{D.ROW_H+2}" rx="10" fill="none" stroke="{AMB}" stroke-width="4"/>')
+        f.y += ph + 80
+    caption(f, "The amber box marks the only row that differs: milk.", AMB_TXT, 21)
+    o["03-a-rule-is-a-choice-1-three-rules"] = f.svg()
+
+    f = Frame("The three endings side by side. Add wins keeps Ana's milk. The other two rules lose it", None, [])
+    pw, gap = 240, 45
+    x0 = (f.w - (3 * pw + 2 * gap)) / 2
+    y = f.y + 4
+    for i, (name, keep, col) in enumerate((("Add wins", True, GRN), ("Remove wins", False, RED), ("Last writer wins", False, "#0b7285"))):
+        x = x0 + i * (pw + gap)
+        rows = [("bread", N), ("eggs", N), ("jam", N), ("milk", H if keep else G)]
+        s, h = D.phone(x, y, "", rows, pw, col, title=name)
+        f.add(s + f'<rect x="{x+6}" y="{y+50+3*D.ROW_H-5}" width="{pw-12}" height="{D.ROW_H+2}" rx="10" fill="none" stroke="{AMB}" stroke-width="4"/>')
+        f.add(D.lines("Ana's wish kept" if keep else "Ana's wish lost", x + pw / 2, y + h + 4, 21, pw, GRN if keep else RED, True, 26, "middle")[0])
+    f.y = y + D.phone_h(4) + 46
+    caption(f, "Each column is the same on all three phones. The team picks which column it wants.", INK, 21)
+    o["03-a-rule-is-a-choice-2-three-endings"] = f.svg()
+    return {f"{C5}/pictures/src/{k}.svg": v for k, v in o.items()}
+
+
+def scenes():
+    out = {}
+    for fn in (ch04, ch05):
+        out.update(fn())
+    return out
