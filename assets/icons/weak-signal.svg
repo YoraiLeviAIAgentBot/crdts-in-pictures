@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 74 58" width="148" height="116" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Weak signal: changes wait</title>
+<!-- Icon id: weak-signal. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="-4" y="-2" width="74" height="58" rx="8" fill="#ffffff"/>
+<g class="icon"><rect x="0" y="40" width="12" height="13" rx="2" fill="#555b66"/><rect x="18" y="27" width="12" height="26" rx="2" fill="#d5d8dd"/><rect x="36" y="14" width="12" height="39" rx="2" fill="#d5d8dd"/><rect x="54" y="1" width="12" height="52" rx="2" fill="#d5d8dd"/></g>
+</svg>

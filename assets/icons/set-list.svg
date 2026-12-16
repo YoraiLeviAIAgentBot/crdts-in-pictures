@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 58" width="172" height="116" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Shopping list: the one list of Part 1</title>
+<!-- Icon id: set-list. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="58" rx="8" fill="#1f2328"/>
+<g class="icon"><rect x="20" y="2" width="46" height="54" rx="7" fill="#fff"/><rect x="27" y="13" width="9" height="9" rx="2" fill="#2f9e44"/><line x1="41" y1="18" x2="59" y2="18" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/><rect x="27" y="27" width="9" height="9" rx="2" fill="#2f9e44"/><line x1="41" y1="32" x2="59" y2="32" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/><rect x="27" y="41" width="9" height="9" rx="2" fill="#2f9e44"/><line x1="41" y1="46" x2="59" y2="46" stroke="#1f2328" stroke-width="4" stroke-linecap="round"/></g>
+</svg>

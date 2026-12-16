@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Only grows: nothing can be removed</title>
+<!-- Icon id: only-grows. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><path d="M20 46 V8 M8 20 L20 8 L32 20" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /><rect x="46" y="26" width="26" height="20" rx="4" fill="#fbbf24" stroke="#fbbf24" stroke-width="3"/><path d="M52 26 V20 Q59 8 66 20 V26" stroke="#fbbf24" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

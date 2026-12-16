@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Layer 1: what you see on the screens</title>
+<!-- Icon id: what-you-see. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="48" height="48" rx="8" fill="#ffffff"/>
+<g class="icon"><g transform="translate(24,24)"><circle cx="0" cy="0" r="22" fill="#d9a21b"/><path d="M-14 0 Q0 -13 14 0 Q0 13 -14 0 Z" fill="#fff"/><circle cx="0" cy="0" r="5" fill="#d9a21b"/></g></g>
+</svg>

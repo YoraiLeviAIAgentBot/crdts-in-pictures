@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Remove wins: a remove beats an add</title>
+<!-- Icon id: remove-wins. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><circle cx="22" cy="26" r="15" fill="#f87171" stroke="#f87171" stroke-width="3"/><path d="M14 26 H30" stroke="#1f2328" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="50" y="34" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">&gt;</text><circle cx="68" cy="26" r="9" fill="none" stroke="#94a3b8" stroke-width="3"/><path d="M63 26 H73 M68 21 V31" stroke="#94a3b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

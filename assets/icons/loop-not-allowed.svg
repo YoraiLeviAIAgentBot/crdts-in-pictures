@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 100 82" width="200" height="164" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>No loop: a move that would close a loop</title>
+<!-- Icon id: loop-not-allowed. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="4" width="100" height="82" rx="8" fill="#ffffff"/>
+<g class="icon"><path d="M16 45 a34 34 0 0 1 60 -20" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M84 45 a34 34 0 0 1 -60 20" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="74" y1="21" x2="78.21114561800017" y2="29.422291236000337" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/><path d="M80 33 L69.70741656825192 25.058795664352616 L79.82258659053095 20.0012106532131 Z" fill="#c0392b"/><line x1="26" y1="69" x2="21.788854381999833" y2="60.57770876399967" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/><path d="M20 57 L30.292583431748085 64.94120433564738 L20.177413409469057 69.9987893467869 Z" fill="#c0392b"/><path d="M6 11 l88 68 M94 11 l-88 68" stroke="#1f2328" stroke-width="7" stroke-linecap="round"/></g>
+</svg>

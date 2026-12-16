@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Adds up: every change counts</title>
+<!-- Icon id: adds-up. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><text x="8" y="24" font-size="19" fill="#fff" font-weight="700">+1 +1</text><text x="22" y="46" font-size="20" fill="#4ade80" font-weight="700">= 2</text></g>
+</svg>

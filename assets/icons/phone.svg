@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="96" height="128" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>A phone: each one keeps its own copy</title>
+<!-- Icon id: phone. Source: drawn new for the book. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="48" height="64" rx="8" fill="#ffffff"/>
+<g class="icon"><rect x="10" y="4" width="28" height="56" rx="6" fill="#fff" stroke="#1f2328" stroke-width="3.5"/><path d="M16 16 H32 M16 24 H32 M16 32 H28" stroke="#8a8f98" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="51" r="2.5" fill="#1f2328"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 124 64" width="248" height="128" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>On a plane: offline for a while</title>
+<!-- Icon id: plane. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="-4" y="-4" width="124" height="64" rx="8" fill="#ffffff"/>
+<g class="icon"><g transform="translate(0,0) scale(1.0)"><path d="M0 28 L70 22 L40 0 L48 0 L88 20 L108 18 Q116 20 108 26 L88 28 L48 56 L40 56 L70 30 L0 32 Z" fill="#555b66"/></g></g>
+</svg>

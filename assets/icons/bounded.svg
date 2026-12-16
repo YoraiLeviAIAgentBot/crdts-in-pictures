@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Bounded: never past a limit</title>
+<!-- Icon id: bounded. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><path d="M4 44 H80" stroke="#fbbf24" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M10 50 l6 -6 M24 50 l6 -6 M38 50 l6 -6 M52 50 l6 -6 M66 50 l6 -6" stroke="#fbbf24" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" /><path d="M42 4 V30 M32 22 L42 32 L52 22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

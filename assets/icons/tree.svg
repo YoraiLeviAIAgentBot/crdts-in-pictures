@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" width="184" height="184" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Tree: each thing sits inside one parent</title>
+<!-- Icon id: tree. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="92" height="92" rx="8" fill="#ffffff"/>
+<g class="icon"><path d="M45 20 L22 52 M45 20 L68 52 M22 52 L12 78 M22 52 L34 78" stroke="#2f9e44" stroke-width="3"/><circle cx="45" cy="20" r="10" fill="#2f9e44" stroke="#2f9e44" stroke-width="3"/><circle cx="22" cy="52" r="9" fill="#2f9e44" stroke="#2f9e44" stroke-width="3"/><circle cx="68" cy="52" r="9" fill="#2f9e44" stroke="#2f9e44" stroke-width="3"/><circle cx="12" cy="78" r="7" fill="#2f9e44" stroke="#2f9e44" stroke-width="3"/><circle cx="34" cy="78" r="7" fill="#2f9e44" stroke="#2f9e44" stroke-width="3"/><path d="M78 80 Q86 64 74 60" stroke="#2f9e44" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

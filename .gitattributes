@@ -1,0 +1,4 @@
+# Built pictures: hidden in diffs by default (edit the scene in pictures/src/ instead)
+**/pictures/*.svg linguist-generated=true
+assets/badges/*.svg linguist-generated=true
+*.png binary

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Layer 3: the rule</title>
+<!-- Icon id: the-rule. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="48" height="48" rx="8" fill="#ffffff"/>
+<g class="icon"><g><circle cx="24" cy="24" r="22" fill="#7c3aed"/><text x="24" y="34" font-size="28" fill="#fff" font-weight="700" text-anchor="middle">Σ</text></g></g>
+</svg>

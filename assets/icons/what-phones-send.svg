@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Layer 2: what the phones hold and send</title>
+<!-- Icon id: what-phones-send. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="48" height="48" rx="8" fill="#ffffff"/>
+<g class="icon"><g transform="translate(24,24)"><circle cx="0" cy="0" r="22" fill="#0d9488"/><rect x="-10" y="-10" width="20" height="20" rx="3" fill="#fff"/><rect x="-4" y="-4" width="8" height="8" fill="#0d9488"/><rect x="-8" y="-18" width="3" height="6" fill="#fff"/><rect x="-8" y="12" width="3" height="6" fill="#fff"/><rect x="-1" y="-18" width="3" height="6" fill="#fff"/><rect x="-1" y="12" width="3" height="6" fill="#fff"/><rect x="6" y="-18" width="3" height="6" fill="#fff"/><rect x="6" y="12" width="3" height="6" fill="#fff"/></g></g>
+</svg>

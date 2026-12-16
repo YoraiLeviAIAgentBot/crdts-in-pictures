@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>A lock: ask the server first, then edit</title>
+<!-- Icon id: lock. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><g transform="translate(22,0) scale(0.7)"><path d="M14 34 V22 a16 16 0 0 1 32 0 V34" fill="none" stroke="#fff" stroke-width="7"/><rect x="4" y="32" width="52" height="42" rx="8" fill="#fff"/><circle cx="30" cy="50" r="6" fill="#fff"/><rect x="28" y="52" width="4" height="12" fill="#fff"/></g></g>
+</svg>

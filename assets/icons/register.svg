@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" width="184" height="184" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Register: one value that people replace</title>
+<!-- Icon id: register. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="92" height="92" rx="8" fill="#ffffff"/>
+<g class="icon"><rect x="6" y="30" width="56" height="40" rx="6" fill="#fff" stroke="#0d9488" stroke-width="3"/><text x="34.0" y="57.0" font-size="20" fill="#0d9488" font-weight="700" text-anchor="middle">B</text><circle cx="70" cy="28" r="12" fill="#fff" stroke="#0d9488" stroke-width="3"/><path d="M70 20 V28 L77 31" stroke="#0d9488" stroke-width="2.5" fill="none"/></g>
+</svg>

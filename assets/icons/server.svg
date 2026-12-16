@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -4 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>A server: one computer in the middle</title>
+<!-- Icon id: server. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="-20" y="-4" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><g transform="translate(0,2) scale(0.5)"><rect x="0" y="0" width="90" height="22" rx="5" fill="#fff" stroke="#fff" stroke-width="3"/><circle cx="14" cy="11" r="4" fill="#fff"/><rect x="0" y="26" width="90" height="22" rx="5" fill="#fff" stroke="#fff" stroke-width="3"/><circle cx="14" cy="37" r="4" fill="#fff"/><rect x="0" y="52" width="90" height="22" rx="5" fill="#fff" stroke="#fff" stroke-width="3"/><circle cx="14" cy="63" r="4" fill="#fff"/></g></g>
+</svg>

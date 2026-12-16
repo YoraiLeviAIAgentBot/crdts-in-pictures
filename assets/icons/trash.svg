@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 68 82" width="136" height="164" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>A delete: things go into the trash can</title>
+<!-- Icon id: trash. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="-4" y="-4" width="68" height="82" rx="8" fill="#ffffff"/>
+<g class="icon"><g transform="translate(0,0) scale(1.0)"><rect x="6" y="18" width="48" height="56" rx="7" fill="#fff" stroke="#c0392b" stroke-width="5"/><rect x="0" y="8" width="60" height="9" rx="4" fill="#c0392b"/><rect x="20" y="0" width="20" height="9" rx="3" fill="#c0392b"/><line x1="20" y1="28" x2="20" y2="64" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="28" x2="30" y2="64" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/><line x1="40" y1="28" x2="40" y2="64" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/></g></g>
+</svg>

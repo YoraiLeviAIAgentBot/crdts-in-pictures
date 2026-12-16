@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Same on all: every phone shows the same</title>
+<!-- Icon id: same-on-all. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="48" height="48" rx="8" fill="#ffffff"/>
+<g class="icon"><path d="M5 26 l12 14 l26 -30" fill="none" stroke="#2f9e44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

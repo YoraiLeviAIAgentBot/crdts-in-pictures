@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" font-family="DejaVu Sans, Verdana, Arial, sans-serif">
+<title>Probe: an inlined icon, a font fallback and a short animation</title>
+<style>
+@media (prefers-reduced-motion: reduce) {
+  .frame { opacity: 0 !important; }
+  .frame.end { opacity: 1 !important; }
+}
+</style>
+<rect width="900" height="320" fill="#f4f5f7"/>
+<text x="24" y="44" font-size="26" font-weight="700" fill="#1f2328">Probe: does GitHub draw this picture?</text>
+<text x="24" y="74" font-size="16" fill="#555b66">Left: two icons copied in by the build. Right: three frames that change every 3 seconds.</text>
+<rect x="24" y="96" width="120" height="80" rx="10" fill="#1f2328"/>
+<use href="#icon-add-wins" x="31" y="108" width="106" height="56"/>
+<text x="24" y="200" font-size="16" font-weight="700" fill="#1f2328">add-wins (dark tile)</text>
+<use href="#icon-tombstone" x="250" y="108" width="106" height="69"/>
+<text x="250" y="200" font-size="16" font-weight="700" fill="#1f2328">tombstone</text>
+<text x="24" y="240" font-size="16" fill="#1f2328">Font test: DejaVu Sans, else Verdana,</text>
+<text x="24" y="262" font-size="16" fill="#1f2328">else Arial. Signs: Ana#1 ✓ → milk</text>
+<text x="24" y="290" font-size="14" fill="#555b66">A plain sans font here = the fallback works.</text>
+<g transform="translate(440,96)">
+  <rect width="436" height="200" rx="14" fill="#fff" stroke="#c8ccd2" stroke-width="2"/>
+  <g class="frame" opacity="0">
+    <animate attributeName="opacity" values="1;1;0;0;0;0;0;0;0;0;0;0" dur="12s" repeatCount="indefinite" calcMode="discrete"/>
+    <circle cx="36" cy="36" r="17" fill="#1f2328"/><text x="36" y="43" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+    <text x="66" y="44" font-size="20" font-weight="700" fill="#1f2328">Ana adds milk</text>
+    <rect x="66" y="70" width="200" height="40" rx="20" fill="#2f9e44"/><text x="166" y="97" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">+ milk Ana#1</text>
+  </g>
+  <g class="frame" opacity="0">
+    <animate attributeName="opacity" values="0;0;0;1;1;1;0;0;0;0;0;0" dur="12s" repeatCount="indefinite" calcMode="discrete"/>
+    <circle cx="36" cy="36" r="17" fill="#1f2328"/><text x="36" y="43" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+    <text x="66" y="44" font-size="20" font-weight="700" fill="#1f2328">The card travels to Ben</text>
+    <rect x="200" y="70" width="200" height="40" rx="20" fill="#2f9e44"/><text x="300" y="97" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">+ milk Ana#1</text>
+  </g>
+  <g class="frame end" opacity="1">
+    <animate attributeName="opacity" values="0;0;0;0;0;0;1;1;1;1;1;1" dur="12s" repeatCount="indefinite" calcMode="discrete"/>
+    <circle cx="36" cy="36" r="17" fill="#1f2328"/><text x="36" y="43" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+    <text x="66" y="44" font-size="20" font-weight="700" fill="#1f2328">Both phones show milk</text>
+    <use href="#icon-same-on-all" x="66" y="70" width="60" height="60"/>
+    <text x="140" y="110" font-size="18" font-weight="700" fill="#2f9e44">same on all</text>
+  </g>
+</g>
+</svg>

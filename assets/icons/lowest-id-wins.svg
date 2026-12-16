@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Tie-break: a fixed order, the lowest id wins</title>
+<!-- Icon id: lowest-id-wins. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><text x="42" y="36" font-size="28" fill="#fff" font-weight="700" text-anchor="middle">1 &lt; 2</text></g>
+</svg>

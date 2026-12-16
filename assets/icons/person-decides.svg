@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>A person decides: a person picks</title>
+<!-- Icon id: person-decides. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><circle cx="42" cy="14" r="9" fill="#fff" stroke="#fff" stroke-width="3"/><path d="M24 48 Q24 28 42 28 Q60 28 60 48 Z" fill="#fff" stroke="#fff" stroke-width="3"/><path d="M62 14 L68 20 L78 8" stroke="#4ade80" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

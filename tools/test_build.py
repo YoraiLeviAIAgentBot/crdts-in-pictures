@@ -1,0 +1,183 @@
+"""Tests for tools/build.py and tools/check.py.
+
+Run:  python3 -m unittest tools/test_build.py   (from the book's root folder)
+Each test builds a tiny book in a fresh temporary folder, so the real book is never changed,
+except test_real_book_is_up_to_date, which only reads the real book.
+"""
+import json
+import os
+import sys
+import tempfile
+import time
+import unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import build  # noqa: E402
+import check  # noqa: E402
+
+ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" data-tile="light">\n'
+        '<title>t</title>\n<rect class="tile" x="0" y="0" width="10" height="10" fill="#fff"/>\n'
+        '<g class="icon"><circle cx="5" cy="5" r="4" fill="{colour}"/></g>\n</svg>\n')
+SCENE = ('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" viewBox="0 0 40 20">'
+         '<use href="#icon-dot" x="0" y="0" width="20" height="20"/>'
+         '<use href="#icon-dot" x="20" y="0" width="20" height="20"/></svg>\n')
+
+
+class TinyBook(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="crdt-book-test-")
+        self.root = self.tmp.name
+        os.makedirs(os.path.join(self.root, "assets", "icons"))
+        os.makedirs(os.path.join(self.root, "ch", "pictures", "src"))
+        self.icon = os.path.join(self.root, "assets", "icons", "dot.svg")
+        self.scene = os.path.join(self.root, "ch", "pictures", "src", "two-dots.svg")
+        self.built = os.path.join(self.root, "ch", "pictures", "two-dots.svg")
+        self.write(self.icon, ICON.format(colour="#2f9e44"))
+        self.write(self.scene, SCENE)
+
+    def tearDown(self):
+        self.tmp.cleanup()  # only the fresh temporary folder made in setUp
+
+    def write(self, path, text):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def later(self, path):
+        """Make `path` newer than every built picture, as a real edit after the last build would be."""
+        now = time.time()
+        os.utime(path, (now, now))
+        for d, _, files in os.walk(self.root):
+            for f in files:
+                p = os.path.join(d, f)
+                if p != path and os.path.basename(d) in ("pictures", "badges"):
+                    os.utime(p, (now - 10, now - 10))
+
+    def read(self, path):
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+
+    def test_build_inlines_the_icon_once(self):
+        build.build(self.root)
+        out = self.read(self.built)
+        self.assertIn('<symbol id="icon-dot" viewBox="0 0 10 10">', out)
+        self.assertEqual(out.count('<symbol id="icon-dot"'), 1)
+        self.assertIn('fill="#2f9e44"', out)
+        self.assertNotIn('class="tile"', out)
+        self.assertTrue(out.startswith("<!-- Built from pictures/src/two-dots.svg. Do not edit."))
+        self.assertNotIn("assets/icons", out.split("-->", 1)[1])  # no link to another file
+
+    def test_icon_change_reaches_the_picture(self):
+        build.build(self.root)
+        self.assertEqual(check.problems(self.root), [])
+        self.write(self.icon, ICON.format(colour="#c0392b"))
+        self.later(self.icon)
+        found = check.problems(self.root)
+        self.assertTrue(any("older than assets/icons/dot.svg" in p for p in found), found)
+        self.assertTrue(any("differs from a fresh build" in p for p in found), found)
+        build.build(self.root)
+        out = self.read(self.built)
+        self.assertIn('fill="#c0392b"', out)
+        self.assertNotIn('fill="#2f9e44"', out)
+        self.assertEqual(check.problems(self.root), [])
+
+    def test_scene_change_is_caught(self):
+        build.build(self.root)
+        self.write(self.scene, SCENE.replace('width="40"', 'width="44"'))
+        self.later(self.scene)
+        self.assertTrue(any("older than ch/pictures/src/two-dots.svg" in p for p in check.problems(self.root)))
+
+    def test_hand_edit_of_built_picture_is_caught(self):
+        build.build(self.root)
+        self.write(self.built, self.read(self.built).replace("#2f9e44", "#000000"))
+        self.assertTrue(any("differs from a fresh build" in p for p in check.problems(self.root)))
+
+    def test_missing_built_picture_is_caught(self):
+        self.assertTrue(any("missing" in p for p in check.problems(self.root)))
+        self.assertEqual(check.main(["--root", self.root]), 1)
+
+    def test_unknown_icon_fails_the_build(self):
+        self.write(self.scene, SCENE.replace("#icon-dot", "#icon-nope"))
+        with self.assertRaises(build.BuildError):
+            build.build(self.root)
+        self.assertEqual(build.main(["--root", self.root]), 2)
+
+    def test_broken_xml_fails_the_build(self):
+        self.write(self.scene, SCENE.replace("</svg>", "<g></svg>"))
+        with self.assertRaises(build.BuildError):
+            build.build(self.root)
+
+    def test_old_time_with_same_text_is_refreshed(self):
+        build.build(self.root)
+        os.utime(self.built, (1, 1))  # as a fresh checkout may leave it
+        build.build(self.root)
+        self.assertEqual(check.problems(self.root), [])
+
+    def test_badge_gets_its_icon(self):
+        self.write(os.path.join(self.root, "assets", "badges.json"),
+                   json.dumps([{"id": "deltas--dot", "label": "Dot", "parent": "Deltas", "icon": "dot", "colour": "#2f9e44"}]))
+        build.build(self.root)
+        out = self.read(os.path.join(self.root, "assets", "badges", "deltas--dot.svg"))
+        self.assertIn('<symbol id="icon-dot"', out)
+        self.assertIn("Deltas &gt; Dot", out)
+        self.assertNotIn("--", out.split("-->", 1)[0][4:])  # a badge id with "--" must not break the comment
+        self.write(self.icon, ICON.format(colour="#7c3aed"))
+        self.later(self.icon)
+        self.assertTrue(check.problems(self.root))
+        build.build(self.root)
+        self.assertIn("#7c3aed", self.read(os.path.join(self.root, "assets", "badges", "deltas--dot.svg")))
+
+
+class OtherChecks(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory(prefix="crdt-book-test-")
+        self.root = self.tmp.name
+        os.makedirs(os.path.join(self.root, "ch"))
+
+    def tearDown(self):
+        self.tmp.cleanup()  # only the fresh temporary folder made in setUp
+
+    def page(self, name, text):
+        with open(os.path.join(self.root, "ch", name), "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def test_broken_link_is_caught(self):
+        from checks import links
+        self.page("01-a.md", "[b](02-b.md) and ![pic](pictures/x.svg)")
+        self.assertEqual(len(links.problems(self.root)), 2)
+        self.page("02-b.md", "[a](01-a.md) [web](https://example.org)")
+        self.assertEqual(len(links.problems(self.root)), 1)
+
+    def test_seen_it_skip_needs_summary_and_link(self):
+        from checks import seen_it_skip
+        badge = '## 04 Deltas <img src="../assets/badges/seen-it-skip.svg" height="28" alt="Seen it? Skip">\n\n'
+        self.page("04-d.md", badge + "Skip.\n")
+        found = seen_it_skip.problems(self.root)
+        self.assertTrue(any("summary" in p for p in found) and any("jump link" in p for p in found), found)
+        self.page("04-d.md", badge + "Same as in every chapter: each tick is a delta with an id. [Skip to 05 The clash](05-c.md)\n")
+        self.assertTrue(any("missing page" in p for p in seen_it_skip.problems(self.root)))
+        self.page("05-c.md", "x")
+        self.assertEqual(seen_it_skip.problems(self.root), [])
+
+
+class RealBook(unittest.TestCase):
+    def test_real_book_is_up_to_date(self):
+        self.assertEqual(check.problems(build.default_root()), [])
+
+    def test_real_book_links_work(self):
+        from checks import links, seen_it_skip
+        self.assertEqual(links.problems(build.default_root()), [])
+        self.assertEqual(seen_it_skip.problems(build.default_root()), [])
+
+    def test_every_real_icon_is_readable(self):
+        d = os.path.join(build.default_root(), "assets", "icons")
+        names = [f[:-4] for f in os.listdir(d) if f.endswith(".svg")]
+        self.assertGreater(len(names), 0)
+        for n in names:
+            vb, body = build.read_icon(build.default_root(), n)
+            self.assertEqual(len(vb.split()), 4, n)
+            self.assertTrue(body.strip(), n)
+
+
+if __name__ == "__main__":
+    unittest.main()

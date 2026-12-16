@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Last writer wins: per item, the later change stays</title>
+<!-- Icon id: last-writer-wins. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><rect x="4" y="6" width="48" height="11" rx="3" fill="#fff"/><rect x="4" y="22" width="48" height="11" rx="3" fill="#fff"/><rect x="4" y="38" width="48" height="11" rx="3" fill="#fff"/><circle cx="70" cy="40" r="13" fill="#fff" stroke="#f6c344" stroke-width="3"/><line x1="70" y1="40" x2="70" y2="31" stroke="#f6c344" stroke-width="2" stroke-linecap="round"/><line x1="70" y1="40" x2="66.0" y2="46.9" stroke="#f6c344" stroke-width="3.5" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" width="184" height="184" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Flag: one box that is on or off</title>
+<!-- Icon id: flag. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="92" height="92" rx="8" fill="#ffffff"/>
+<g class="icon"><rect x="10" y="30" width="70" height="36" rx="18" fill="#2f9e44" stroke="#b87820" stroke-width="3"/><circle cx="66" cy="48" r="13" fill="#fff" stroke="#b87820" stroke-width="3"/><text x="30" y="54" font-size="15" fill="#fff" font-weight="700" text-anchor="middle">ON</text></g>
+</svg>

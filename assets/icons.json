@@ -1,0 +1,290 @@
+[
+ {
+  "id": "newest-whole-wins",
+  "meaning": "Newest whole copy wins: the later whole copy replaces the other",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "keep-both",
+  "meaning": "Keep both: both values stay, a person picks",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "add-wins",
+  "meaning": "Add wins: an add beats a remove",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "remove-wins",
+  "meaning": "Remove wins: a remove beats an add",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "only-grows",
+  "meaning": "Only grows: nothing can be removed",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "biggest-wins",
+  "meaning": "Biggest wins: the larger value stays",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "adds-up",
+  "meaning": "Adds up: every change counts",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "bounded",
+  "meaning": "Bounded: never past a limit",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "keeps-intent",
+  "meaning": "Keeps intent: order, move and style are kept",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "delete-wins",
+  "meaning": "Delete wins: a delete beats an edit of the same item",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "create-wins",
+  "meaning": "Create wins: a new item beats a delete",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "lowest-id-wins",
+  "meaning": "Tie-break: a fixed order, the lowest id wins",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "app-decides",
+  "meaning": "The app decides: the app's own merge code runs",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "person-decides",
+  "meaning": "A person decides: a person picks",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "server-rejects",
+  "meaning": "Server rejects: the server refuses a bad change",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "last-writer-wins",
+  "meaning": "Last writer wins: per item, the later change stays",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "agree-not-right",
+  "meaning": "Same is not right: all phones agree, a wish is lost",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "lock",
+  "meaning": "A lock: ask the server first, then edit",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "server",
+  "meaning": "A server: one computer in the middle",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "three-people",
+  "meaning": "The setup: three people around one thing",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "set-list",
+  "meaning": "Shopping list: the one list of Part 1",
+  "tile": "dark",
+  "new": false
+ },
+ {
+  "id": "clock",
+  "meaning": "A time stamp: the moment of an edit",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "trash",
+  "meaning": "A delete: things go into the trash can",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "ana",
+  "meaning": "Ana: the first person, in blue",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "ben",
+  "meaning": "Ben: the second person, in purple",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "cara",
+  "meaning": "Cara: the third person, in teal",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "what-you-see",
+  "meaning": "Layer 1: what you see on the screens",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "what-phones-send",
+  "meaning": "Layer 2: what the phones hold and send",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "the-rule",
+  "meaning": "Layer 3: the rule",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "same-on-all",
+  "meaning": "Same on all: every phone shows the same",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "loop-not-allowed",
+  "meaning": "No loop: a move that would close a loop",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "offline",
+  "meaning": "Offline: no signal at all",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "plane",
+  "meaning": "On a plane: offline for a while",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "weak-signal",
+  "meaning": "Weak signal: changes wait",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "set",
+  "meaning": "Set: a list of things, order does not matter",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "flag",
+  "meaning": "Flag: one box that is on or off",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "register",
+  "meaning": "Register: one value that people replace",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "counter",
+  "meaning": "Counter: a number that goes up and down",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "map",
+  "meaning": "Map: named boxes, each with its own value",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "text",
+  "meaning": "Text: letters in an order that matters",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "tree",
+  "meaning": "Tree: each thing sits inside one parent",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "graph",
+  "meaning": "Graph: things and the links between them",
+  "tile": "light",
+  "new": false
+ },
+ {
+  "id": "tombstone",
+  "meaning": "Hidden row: a deleted item, kept hidden (grey row)",
+  "tile": "light",
+  "new": true
+ },
+ {
+  "id": "delete-card",
+  "meaning": "Delete card: an envelope that travels once",
+  "tile": "light",
+  "new": true
+ },
+ {
+  "id": "delta-card",
+  "meaning": "Delta: only the change, drawn as a small card",
+  "tile": "light",
+  "new": true
+ },
+ {
+  "id": "phone",
+  "meaning": "A phone: each one keeps its own copy",
+  "tile": "light",
+  "new": true
+ },
+ {
+  "id": "clash",
+  "meaning": "A clash: two changes hit the same item",
+  "tile": "light",
+  "new": true
+ },
+ {
+  "id": "seen-it-skip",
+  "meaning": "Seen it? Skip: this page repeats a page you know",
+  "tile": "light",
+  "new": true
+ }
+]

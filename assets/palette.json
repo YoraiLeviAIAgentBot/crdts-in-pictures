@@ -1,0 +1,23 @@
+{
+ "background": "#f4f5f7",
+ "ink": "#1f2328",
+ "grey": "#555b66",
+ "grey-row": "#8a8f98",
+ "grey-row-fill": "#eef0f3",
+ "people": {"ana": "#2563eb", "ben": "#7c3aed", "cara": "#0d9488"},
+ "layers": {"what-you-see": "#d9a21b", "what-phones-send": "#0d9488", "the-rule": "#7c3aed"},
+ "rules": {
+  "newest-whole-wins": "#0d9488",
+  "lock": "#c0392b",
+  "server-order": "#686879",
+  "deltas": "#2f9e44",
+  "add-wins": "#2f9e44",
+  "remove-wins": "#c0392b",
+  "last-writer-wins": "#0d9488",
+  "keep-both": "#2563eb",
+  "tie-break": "#555b66"
+ },
+ "highlight": {"fill": "#ffe3b0", "stroke": "#d98a00", "text": "#9a5a00"},
+ "good": "#2f9e44",
+ "bad": "#c0392b"
+}

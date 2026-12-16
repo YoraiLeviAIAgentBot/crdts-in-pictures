@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -2 70 58" width="140" height="116" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Offline: no signal at all</title>
+<!-- Icon id: offline. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="-4" y="-2" width="70" height="58" rx="8" fill="#ffffff"/>
+<g class="icon"><g transform="translate(0,0) scale(1.0)"><path d="M10 40 a14 14 0 0 1 4 -27 a20 20 0 0 1 38 4 a13 13 0 0 1 2 23 z" fill="#e8ebef" stroke="#555b66" stroke-width="3"/><line x1="2" y1="52" x2="60" y2="4" stroke="#c0392b" stroke-width="5" stroke-linecap="round"/></g></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" width="184" height="184" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Counter: a number that goes up and down</title>
+<!-- Icon id: counter. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="92" height="92" rx="8" fill="#ffffff"/>
+<g class="icon"><circle cx="26" cy="48" r="18" fill="#2f9e44"/><text x="26" y="58" font-size="30" fill="#fff" font-weight="700" text-anchor="middle">+</text><circle cx="64" cy="48" r="18" fill="#c0392b"/><text x="64" y="58" font-size="30" fill="#fff" font-weight="700" text-anchor="middle">−</text></g>
+</svg>

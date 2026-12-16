@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Create wins: a new item beats a delete</title>
+<!-- Icon id: create-wins. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><path d="M22 8 V44 M4 26 H40 M9 13 L35 39 M35 13 L9 39" stroke="#4ade80" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /><text x="50" y="36" font-size="26" fill="#fff" font-weight="700" text-anchor="middle">&gt;</text><path d="M62 28 h14.4 M64.7 28 v-2.7 h9.0 v2.7 M63.8 28 l0.9 14.4 h9.0 l0.9 -14.4" stroke="#94a3b8" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

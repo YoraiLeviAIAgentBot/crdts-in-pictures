@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 56" width="172" height="112" data-tile="dark" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Server rejects: the server refuses a bad change</title>
+<!-- Icon id: server-rejects. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="86" height="56" rx="8" fill="#1f2328"/>
+<g class="icon"><rect x="10" y="4" width="44" height="16" rx="4" fill="none" stroke="#fff" stroke-width="3"/><rect x="10" y="26" width="44" height="16" rx="4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="20" cy="12" r="2.5" fill="#fff" stroke="#fff" stroke-width="3"/><circle cx="20" cy="34" r="2.5" fill="#fff" stroke="#fff" stroke-width="3"/><path d="M52 18 L78 46 M78 18 L52 46" stroke="#f87171" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 56" width="96" height="112" data-tile="light" font-family="DejaVu Sans, Verdana, sans-serif">
+<title>Ben: the second person, in purple</title>
+<!-- Icon id: ben. Source: taken from the lecture drawings. Edit this file, then run: python3 tools/build.py -->
+<rect class="tile" x="0" y="0" width="48" height="56" rx="8" fill="#ffffff"/>
+<g class="icon"><g transform="translate(24,32) scale(1.0)"><circle cx="0" cy="-14" r="11" fill="#7c3aed"/><path d="M-20 18 a20 18 0 0 1 40 0 z" fill="#7c3aed"/></g></g>
+</svg>
