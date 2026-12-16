@@ -22,17 +22,18 @@ Three ways, three results. Before we pick, look at where people use their phones
 
 ## The three ways, side by side
 
-| Way | Can Ana edit on the plane? | Are Ana's milk and Ben's eggs both kept? | Is anyone in charge? |
-|---|---|---|---|
-| <img src="../../assets/badges/newest-whole-wins.svg" height="24" alt="Newest whole list wins"> 1a Newest whole list wins | ✅ yes | ❌ no, milk is lost | ✅ nobody |
-| <img src="../../assets/badges/merge-whole.svg" height="24" alt="Merge the whole lists"> 1b Merge the whole lists | ✅ yes | ✅ yes | ✅ nobody |
-| <img src="../../assets/badges/lock.svg" height="24" alt="A lock"> 2a A lock | ❌ no, she waits | ✅ yes | ❌ the server |
-| <img src="../../assets/badges/server-order.svg" height="24" alt="A server sets the order"> 2b A server sets the order | ✅ yes | ✅ yes | ❌ the server |
-| <img src="../../assets/badges/deltas.svg" height="24" alt="Operations"> 3 Operations | ✅ yes | ✅ yes | ✅ nobody |
+| Way | Can Ana edit on the plane? | Are Ana's milk and Ben's eggs both kept? | Does a delete stay deleted? | Is anyone in charge? |
+|---|---|---|---|---|
+| <img src="../../assets/badges/newest-whole-wins.svg" height="24" alt="Newest whole list wins"> 1a Newest whole list wins | ✅ yes | ❌ no, milk is lost | ❌ not if a newer list still has the item | ✅ nobody |
+| <img src="../../assets/badges/merge-whole.svg" height="24" alt="Merge the whole lists"> 1b Merge the whole lists | ✅ yes | ✅ yes | ❌ not with a plain merge: the item comes back | ✅ nobody |
+| <img src="../../assets/badges/lock.svg" height="24" alt="A lock"> 2a A lock | ❌ no, she waits | ✅ yes | ✅ yes | ❌ the server |
+| <img src="../../assets/badges/server-order.svg" height="24" alt="A server sets the order"> 2b A server sets the order | ✅ yes | ✅ yes | ✅ yes | ❌ the server |
+| <img src="../../assets/badges/deltas.svg" height="24" alt="Operations"> 3 Operations | ✅ yes | ✅ yes | ✅ yes: the delete travels as its own card | ✅ nobody |
 
 Way 1a loses milk. Ways 2a and 2b need the server.
-Ways 1b and 3 have a ✅ in every column. Both are CRDTs: 1b sends the whole list, 3 sends only the change.
-Way 3 sends less, so many apps use it. The rest of this book follows way 3. The next chapter shows how it works, step by step.
+Way 1b keeps every add, but a plain merge undoes a delete ([page 02](02-newest-list-wins.md), frame 6). It needs a hidden row for each delete in every list.
+Way 3 has a ✅ in every column. It also sends less, so many apps use it. The rest of this book follows way 3. The next chapter shows how it works, step by step.
+Way 3 also needs a hidden row in one case: to stop a late copy of a deleted card. [Chapter 10, page 10](../../3-the-structures/10-set/10-deletes.md) shows it.
 
 Next: How do phones combine changes without losing any?
 

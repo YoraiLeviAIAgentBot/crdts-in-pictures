@@ -356,26 +356,50 @@ def p13():
         yy = y + i * 110
         f.add(f'<circle cx="38" cy="{yy+14}" r="14" fill="{INK}"/>' + T(str(n), 38, yy + 21, 18, "#fff", True, "middle"))
         f.add(T(t, 62, yy + 22, 21, BEN, True))
-        f.add(D.tchip(62, yy + 40, "delete rice Ben#6 (names Ben#5, Cara#3)" if n == 1 else "+ rice Ben#7", BEN, "9:30" if n == 1 else "9:40", 19)[0])
-    f.y = y + 220
-    caption(f, "Ben#7 is a new card. The delete card does not name it. Ben made it after he saw his own delete.", INK, 21)
+        if n == 1:
+            f.add(D.tchip(62, yy + 40, "delete rice Ben#6 (names Ben#5, Cara#3)", BEN, "9:30", 19)[0])
+        else:
+            f.add(D.seen_card(62, yy + 40, "+ rice Ben#7", "Ana#6, Ben#7, Cara#3", BEN, "9:40", 19)[0])
+    f.y = y + 230
+    caption(f, "Ben#7 is a new card. The delete card does not name it. Its has-seen list says Ben#7: Ben's cards up to Ben#7. That includes Ben#6, the delete.", INK, 21)
     caption(f, "So every rule keeps it: add wins, remove wins and last writer wins.", GRN, 21)
     band(f, [("removed: Ben#5, Cara#3", RED), ("kept: + rice Ben#7", GRN)],
-         "Remove wins removes only adds made without knowing about the delete. Ben knew.")
+         "If the add's has-seen list includes the delete, then the add stays. Ben#7's list does.")
     o["13-edge-cases-and-recap-2-delete-then-add"] = f.svg()
 
     f = Frame("Edge case 3: the delete card for tea reaches Cara before the card that added tea", 3, HB)
-    y = f.y + 4
-    f.add(T("1  first, the delete card", 24, y + 22, 21, BEN, True))
-    f.add(D.icon("delete-card", 24, y + 36, 40)[0] + D.chip(80, y + 40, "delete tea Ben#8 (names Ana#7)", BEN, 19)[0])
-    f.add(T("2  then, late, the add card", 24, y + 122, 21, ANA, True))
-    f.add(D.chip(80, y + 140, "+ tea Ana#7", ANA, 19)[0])
-    f.add(D.arrow(300, y + 157, 330, y + 157, GREY, 3) + T("ignored", 340, y + 164, 21, GRN, True))
-    s, h = D.phone(500, y, "Cara", [("bread", N), ("rice", N), ("rice Ben#5", HID), ("rice Cara#3", HID), ("tea Ana#7", HID)], 260)
-    f.add(s)
-    f.add(D.lines("Cara never saw tea. Her phone still keeps the grey row. So the late add is ignored.", 500, y + h + 4, 20, 380, GREY, True, 25)[0])
-    f.y = y + max(h + 90, 200) + 20
-    band(f, [("grey row first: tea Ana#7", GREY_ROW), ("+ tea Ana#7: ignored", GRN)], "Without the grey row, tea would appear on Cara's phone only.")
+    y0 = y = f.y + 4
+    TEA, DTEA = "+ tea Ana#7", "delete tea Ben#8 (names Ana#7)"
+    steps = ((1, "Cara has no signal. Ana adds tea. Her card reaches Ben, not Cara.", ANA, [(TEA, ANA)]),
+             (2, "Ben deletes tea. His delete reaches Ana. Then Ana loses her signal too.", BEN, [(DTEA, BEN)]),
+             (3, "Cara's signal comes back. Only Ben can reach her. His outbox sends both cards. Nothing fixes their order: the delete arrives first. Cara keeps a grey row: tea Ana#7.", BEN, []),
+             (4, "Then the tea card arrives, late. Cara's phone ignores it.", ANA, [(TEA, ANA, "ignored")]))
+    for n, t, col, cards in steps:
+        f.add(f'<circle cx="38" cy="{y+14}" r="14" fill="{INK}"/>' + T(str(n), 38, y + 21, 18, "#fff", True, "middle"))
+        ts, th = D.lines(t, 62, y - 4, 21, 420, col, True, 26)
+        f.add(ts)
+        y += th + 8
+        for c in cards:
+            x = 62
+            if c[0].startswith("delete"):
+                f.add(D.icon("delete-card", x, y - 3, 34)[0])
+                x += 58
+            cs, cw = D.chip(x, y, c[0], c[1], 19)
+            f.add(cs)
+            if len(c) > 2:
+                f.add(D.arrow(x + cw + 10, y + 17, x + cw + 40, y + 17, GREY, 3) + T(c[2], x + cw + 50, y + 25, 21, GRN, True))
+            y += 44
+        y += 12
+    rx, rw = 520, 360
+    s1, h1 = D.holds(rx, y0, rw, [(TEA, ANA), (DTEA, BEN)], "Ben's outbox, for Cara")
+    f.add(s1)
+    s2, h2 = D.phone(rx + 50, y0 + h1 + 16, "Cara", [("bread", N), ("rice", N), ("rice Ben#5", HID), ("rice Cara#3", HID), ("tea Ana#7", HID)], 260)
+    f.add(s2)
+    ny = y0 + h1 + 16 + h2
+    f.add(D.lines("Cara never saw tea. The grey row makes her phone ignore the late add.", rx, ny + 2, 20, rw, GREY, True, 25)[0])
+    f.y = max(y, ny + 60) + 10
+    band(f, [("first: delete tea Ben#8", BEN), ("then: + tea Ana#7, ignored", GRN)],
+         "The outbox makes every card arrive. It does not fix the order. Without the grey row, tea would appear on Cara's phone only.")
     o["13-edge-cases-and-recap-3-delete-comes-first"] = f.svg()
 
     f = Frame("Edge case 4: Cara is offline for a week. The grey rows must wait for her", 4, HB)

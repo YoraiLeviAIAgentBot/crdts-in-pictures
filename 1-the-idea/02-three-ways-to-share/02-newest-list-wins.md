@@ -78,20 +78,34 @@ Way 1a threw two lists away. A phone can also keep what is on all of them: it **
 
 So sending the whole list does not lose milk. Throwing a list away loses milk. Way 1b throws nothing away.
 
-📦 Data that is shared this way is a **state-based CRDT** (its old name is CvRDT). The whole list is the **state**. The merge is also called a **join**. [Chapter 03, page 05](../03-deltas-and-ids/05-the-promise-has-a-name.md) explains the word CRDT.
+📦 This way of sharing is called **state-based**. The whole list is the **state**. The merge is also called a **join**. [Chapter 03, page 05](../03-deltas-and-ids/05-the-promise-has-a-name.md) gives the full name, with the word CRDT.
 
-A merge must end the same, however the lists meet. One case: Cara can merge Ana's list first, then Ben's. Or she can get Ben's list with Ana's already merged in. Both end the same. "The grouping does not matter" has a maths name: **associative**.
+A merge must end the same, however the lists meet. One case: Cara can first merge Ana's list with Ben's, then add her own: (Ana's + Ben's) + Cara's. Or she can first merge Ben's list with her own, then put Ana's in front: Ana's + (Ben's + Cara's). The order stays Ana's, Ben's, Cara's. Only the grouping changes. Both end the same. "The grouping does not matter" has a maths name: **associative**.
+A merge must also end the same in any order, and when the same list comes twice. [Chapter 03, page 04](../03-deltas-and-ids/04-three-tests.md) tests both and names them.
+
+### 6. A delete comes back <img src="../../assets/badges/merge-whole.svg" height="28" alt="Merge the whole lists">
+
+![Ben buys the milk and deletes it. Ana has no signal, so her list still has milk. Then the whole lists merge. Milk is back on Ben's phone.](pictures/02-newest-list-wins-6-delete-comes-back.svg)
+
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben buys the milk and deletes it. Ana has no signal, so her list still has milk. Then the whole lists merge. Milk is back on Ben's phone.
+
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's whole list is "bread, milk, eggs". Ben's whole list is "bread, eggs". The merge gives "bread, milk, eggs".
+
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a plain merge keeps every item on any list, then a deleted item comes back while another list still has it.
+
+Ben's list only lacks milk. Nothing on it says that milk was deleted. So the merge cannot tell "Ben deleted milk" from "Ben never had milk".
 
 Two costs stay:
 
-- A merge of lists keeps every add. To keep a delete too, each list must remember a deleted item as a hidden row. [Chapter 10, page 10](../../3-the-structures/10-set/10-deletes.md) shows hidden rows.
-- The whole list travels every time, even for one new item. A **delta-state CRDT** sends only the part of the list that changed. The other phone merges that small part. In papers, that small part is a **delta**.
+- To keep a delete, each list must also remember the deleted item as a hidden row, and the merge must keep the hidden rows too. [Chapter 10, page 07](../../3-the-structures/10-set/07-side-by-side.md) shows two ways to do it. [Chapter 10, page 10](../../3-the-structures/10-set/10-deletes.md) shows hidden rows.
+- The whole list travels every time, even for one new item. A **delta-state** way sends only the part of the list that changed. The other phone merges that small part. In papers, that small part is a **delta**.
 
 Check the three demands for way 1b:
 
 - ✅ The same list on every phone: yes.
 - ✅ Nothing lost by accident: yes. Milk and eggs both stay.
 - ✅ Nobody in charge: yes.
+- ❌ But a delete does not stay deleted with a plain merge. It needs hidden rows.
 
 Next: Can we stop the clash before it starts?
 

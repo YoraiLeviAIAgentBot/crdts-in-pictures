@@ -11,7 +11,7 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 
 ## What each rule does, and its end <img src="../../assets/badges/deltas--add-wins.svg" height="28" alt="Operations > Add wins"> <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 
-![Three rows, one per rule. Add wins removes milk Ana#1 and keeps milk Ana#2: every phone shows bread, eggs, jam and milk. Remove wins removes both milk cards. Last writer wins removes both, because 7:00 is later. With both, every phone shows bread, eggs and jam.](pictures/03-a-rule-is-a-choice-1-three-rules.svg)
+![Three rows, one per rule. Add wins removes milk Ana#1 and keeps milk Ana#2: every phone shows bread, eggs, jam and milk. Remove wins removes both milk cards: Ana#2 has seen Ana#2 and Ben#1, not Ben's delete Ben#2. Last writer wins removes both, because 7:00 is later. With both, every phone shows bread, eggs and jam.](pictures/03-a-rule-is-a-choice-1-three-rules.svg)
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Three rows, one per rule. Each row shows what happens to the two milk cards, and the list on every phone. Jam stays in all three. An amber box marks the milk row, the only row that differs.
 
@@ -20,8 +20,12 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone uses the same rule, then every phone ends on the same list.
 
 - **Add wins** reads the delete card word for word. It removes only Ana#1, the milk Ben saw. Ana#2 stays. Milk stays.
-- **Remove wins** reads the delete card as "no milk". It removes the milk card it names. It also removes every milk add made without knowing about the delete: Ana#2, which Ben never saw. Milk goes.
+- **Remove wins** reads the delete card as "no milk". It removes the milk card it names. It also removes every milk add made without knowing about the delete. Milk goes.
 - **Last writer wins** compares the times for milk. Ben's delete at 7:00 is later than Ana's add at 6:00. Milk goes.
+
+How does remove wins know that Ana did not know? Each add card carries a **has seen** list. It holds, for each writer, the last id the writer's phone had seen. This is the **version vector** of [chapter 04, page 04](../04-the-clock/04-other-clocks.md).
+"+ milk Ana#2" has seen Ana#2 and Ben#1: Ben's cards up to Ben#1. Ben's delete is Ben#2, so it is not on the list.
+The rule: If the add's has-seen list includes the delete, then the add stays. Else the delete removes it too. Here the delete removes Ana#2.
 
 Each rule has a name in papers and libraries:
 

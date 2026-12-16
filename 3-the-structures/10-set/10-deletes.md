@@ -57,7 +57,7 @@ On page 04, test 3, this second copy came before any delete, and Ben's phone ign
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Left: the grey row says Ana#1 was deleted, so the phone drops the card. It says "got it", and the card leaves Ana's outbox. Ana's phone gets the delete card and keeps the same grey row. Right: nothing says Ana#1 was deleted, so the phone adds milk again.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a late card names a deleted card, then the grey row makes the phone ignore it.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a late card is one that was deleted, then the grey row makes the phone ignore it.
 
 The amber boxes mark the row where the two endings differ: a grey row on the left, milk back on the right.
 Without the grey row, a deleted item comes back. Ben bought the milk. Nobody wanted it on the list again.

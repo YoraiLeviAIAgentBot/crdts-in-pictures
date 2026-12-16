@@ -121,6 +121,22 @@ def tchip_fit(x, y, t, col, time=None, px=20, maxw=None):
     return s, w, 58
 
 
+def seen_card(x, y, t, seen, col, time=None, px=20):
+    """An add card with its "has seen" field: the last id its writer had seen from each writer (a version vector).
+    Line 1 is the card, line 2 "has seen: ...". Returns (svg, width, height)."""
+    s2 = "has seen: " + seen
+    cw = max(tw(t, px), tw(s2, 18)) + 30
+    s = (f'<rect x="{x:.0f}" y="{y:.0f}" width="{cw:.0f}" height="58" rx="17" fill="{col}"/>'
+         + T(t, x + cw / 2, y + 24, px, "#fff", True, "middle")
+         + f'<line x1="{x+14:.0f}" y1="{y+31:.0f}" x2="{x+cw-14:.0f}" y2="{y+31:.0f}" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5"/>'
+         + T(s2, x + cw / 2, y + 49, 18, "#fff", True, "middle"))
+    w = cw
+    if time:
+        s += use("clock", x + w + 6, y + 15, 28, 28) + T(time, x + w + 40, y + 37, px, INK, True)
+        w += 40 + tw(time, px)
+    return s, w, 58
+
+
 def arrow(x1, y1, x2, y2, col=GREY, sw=4):
     a = math.atan2(y2 - y1, x2 - x1)
     L = 14
@@ -307,23 +323,31 @@ def phones_row(f, people, y, w=220, gap=None, x0=None, offline=False, holds_card
 
 
 def decide(f, rows, x=24, y=None, card_w=250, res_w=150, why_below=False):
-    """What each phone does with each card, and why. rows: (card text, colour, time, result, result colour, why).
+    """What each phone does with each card, and why. rows: (card text, colour, time, result, result colour, why[, has seen]).
+    A 7th item draws the card with its "has seen" field (seen_card).
     why_below=True puts the reason on its own line under the card, full width, for long cards."""
     y = f.y if y is None else y
-    card_w = max([card_w] + [tchip(0, 0, r[0], r[1], r[2])[1] for r in rows])
+
+    def card(r, x_, y_):
+        if len(r) > 6 and r[6]:
+            return seen_card(x_, y_, r[0], r[6], r[1], r[2])
+        s_, w_ = tchip(x_, y_, r[0], r[1], r[2])
+        return s_, w_, 34
+    card_w = max([card_w] + [card(r, 0, 0)[1] for r in rows])
     res_w = max([res_w] + [tw(r[3], 20) + 30 for r in rows])
-    for t, col, time, res, rcol, why in rows:
-        s, cw = tchip(x, y, t, col, time)
+    for r in rows:
+        res, rcol, why = r[3], r[4], r[5]
+        s, cw, ch = card(r, x, y)
         f.add(s)
-        rx = x + card_w + 30
-        f.add(arrow(rx - 14, y + 17, rx + 16, y + 17, GREY, 3))
-        f.add(chip(rx + 24, y, res, rcol, 20, res_w)[0])
+        rx, my = x + card_w + 30, y + ch / 2
+        f.add(arrow(rx - 14, my, rx + 16, my, GREY, 3))
+        f.add(chip(rx + 24, my - 17, res, rcol, 20, res_w)[0])
         if why_below:
-            tx, th = lines(why, x + 20, y + 44, 20, f.w - x - 64, INK, True, 25)
+            tx, th = lines(why, x + 20, y + ch + 10, 20, f.w - x - 64, INK, True, 25)
             f.add(tx)
-            y += 44 + th + 18
+            y += ch + 10 + th + 18
             continue
         tx, th = lines(why, rx + res_w + 40, y - 2, 20, f.w - (rx + res_w + 40) - 20, INK, True, 25)
         f.add(tx)
-        y += max(46, th + 14)
+        y += max(ch + 12, th + 14)
     return y

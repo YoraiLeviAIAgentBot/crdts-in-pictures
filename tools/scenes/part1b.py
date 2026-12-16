@@ -455,7 +455,7 @@ def ch05():
     f.y += 44
     rules = (("deltas--add-wins", "The delete card removes only what it names.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "kept", GRN)], True),
-             ("deltas--remove-wins", "A delete removes the adds it names, and every add made without knowing about it. Ben never saw Ana#2.",
+             ("deltas--remove-wins", "A delete also removes every add whose has-seen list does not include it. Ana#2 has seen Ben#1, not Ben#2.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False),
              ("deltas--last-writer-wins", "For milk, the later card decides: 7:00.",
               [("milk Ana#1", "removed", RED), ("milk Ana#2", "removed", RED)], False))
@@ -467,6 +467,11 @@ def ch05():
         f.add(ls)
         yy = f.y + max(110, 60 + lh + 8)
         for t, res, rc in dec:
+            if bid == "deltas--remove-wins" and t == "milk Ana#2":
+                cs, cw, ch = D.seen_card(30, yy, "+ " + t, "Ana#2, Ben#1", ANA)
+                f.add(cs + D.arrow(cw + 42, yy + 29, cw + 74, yy + 29, GREY, 3) + D.chip(cw + 86, yy + 12, res, rc, 20, 130)[0])
+                yy += ch + 12
+                continue
             f.add(D.chip(30, yy, "+ " + t, ANA, 20, 170)[0] + D.arrow(212, yy + 17, 244, yy + 17, GREY, 3) + D.chip(256, yy, res, rc, 20, 130)[0])
             yy += 46
         f.add(T("jam kept", 30, yy + 26, 20, CARA, True))

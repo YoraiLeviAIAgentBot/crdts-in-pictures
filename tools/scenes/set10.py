@@ -12,7 +12,7 @@ from components import draw as D
 from components.draw import ANA, BEN, CARA, GRN, RED, GREY, INK, AMB, AMB_TXT, T, Frame
 
 FOLDER = "3-the-structures/10-set"
-N, H, G, X, Dd = "n", "h", "g", "x", "d"
+N, H, G, X, Dd, HIDR = "n", "h", "g", "x", "d", "t"
 START = [("bread", N), ("milk", N), ("eggs", N)]
 DEL = "delete milk Ben#2 (names Ana#1)"
 A2, B1, C1 = ("+ milk Ana#2", ANA, "6:00"), (DEL, BEN, "7:00"), ("+ jam Cara#1", CARA, "8:00")
@@ -549,13 +549,14 @@ def p06():
                                                 END_KEEP, ["+ eggs Ben#1", "+ milk Ana#2", "+ jam Cara#1"], ["milk Ana#1"], "Milk stays on every phone. Nothing Ana added is lost.", GRN,
                                                 "Removed, as Ben asked:", grey=["milk Ana#1"])
 
-    f = Frame("Remove wins: the delete also removes every milk add made without knowing about it", 3, ["deltas--remove-wins"])
-    f.add(D.icon("delete-card", 24, f.y, 40)[0] + T("The delete card says: delete milk", 96, f.y + 30, 22, BEN, True))
+    f = Frame("Remove wins: the delete also removes every milk add whose has-seen list does not include it", 3, ["deltas--remove-wins"])
+    f.add(D.icon("delete-card", 24, f.y, 40)[0] + T("The delete card is Ben#2. Is it on each add's has-seen list?", 96, f.y + 30, 22, BEN, True))
     f.y += 56
     f.y = D.decide(f, [("milk Ana#1", ANA, None, "removed", RED, "Ben saw this card. His delete card names it, so it goes."),
-                       ("+ milk Ana#2", ANA, "6:00", "removed", RED, "Ana made it without knowing about the delete. So remove wins removes it too."), JAM])
+                       ("+ milk Ana#2", ANA, "6:00", "removed", RED, "Its has-seen list stops at Ben#1. It does not include the delete, Ben#2. So it goes too.", "Ana#2, Ben#1"),
+                       JAM + ("Ana#1, Ben#1, Cara#1",)], why_below=True)
     band(f, [("removed: milk Ana#1, + milk Ana#2", RED), ("kept: + jam Cara#1", GRN)],
-         "An add made after its writer saw the delete would stay. Page 13 shows one.")
+         "If the add's has-seen list includes the delete, then the add stays. Else the delete wins. Page 13 shows an add that stays.")
     o["06-each-rule-remove-wins-3-each-phone-decides"] = f.svg()
     o["06-each-rule-remove-wins-4-the-end"] = f_end(4, "deltas--remove-wins", "Every phone shows bread, eggs and jam. Milk is gone, also Ana's new milk",
                                                    END_GONE, ["+ eggs Ben#1", "+ jam Cara#1"], ["milk Ana#1", "milk Ana#2"], "Milk is gone on every phone. Ana's new milk is lost.", RED,
@@ -602,11 +603,15 @@ def two_cols(f, left, right, hl=None):
 
 
 def col_rows(rows):
-    """rows: (card, colour, time, result, result colour, why) inside one column: the card, then arrow, result and why."""
+    """rows: (card, colour, time, result, result colour, why[, has seen]) inside one column: the card, then arrow, result and why."""
     def d(f, x, y, w):
         y0 = y
-        for t, col, time, res, rcol, why in rows:
-            cs, _, ch = D.tchip_fit(x + 6, y, t, col, time, 19, w - 12)
+        for r in rows:
+            t, col, time, res, rcol, why = r[:6]
+            if len(r) > 6:
+                cs, _, ch = D.seen_card(x + 6, y, t, r[6], col, time, 19)
+            else:
+                cs, _, ch = D.tchip_fit(x + 6, y, t, col, time, 19, w - 12)
             f.add(cs)
             y += ch + 8
             f.add(D.arrow(x + 14, y + 17, x + 44, y + 17, GREY, 3))
@@ -669,6 +674,38 @@ def p07():
     hl_row(f, 460, y + 52, 3, 236)
     o["07-side-by-side-whole-vs-item-3-the-endings"] = f.svg()
 
+    mb = ["merge-whole"]
+    f = Frame("Way 1b on the same edits: the three whole lists travel, and each phone merges them", 1, mb)
+    caption(f, "Each phone sends its whole list. Each phone keeps every item that is on any list.", GREY, 21)
+    y = f.y
+    for who, items in (("Ana", "bread, milk, eggs"), ("Ben", "bread, eggs"), ("Cara", "bread, milk, eggs, jam")):
+        f.add(T(who + "'s list", 24, y + 25, 21, D.PEOPLE[who], True) + D.chip(170, y, items, D.PEOPLE[who])[0])
+        if who == "Ben":
+            f.add(T("milk deleted: not on his list", 420, y + 25, 20, BEN, True))
+        y += 46
+    f.add(T("=", 140, y + 26, 26, INK, True) + D.chip(170, y, "merged: bread, milk, eggs, jam", GRN)[0])
+    f.y = y + 52
+    caption(f, "Milk is on Ana's list and on Cara's list, so the merge keeps it. Ben's list only lacks milk. Nothing on it says that milk was deleted.", INK, 21)
+    f.y += D.phones_row(f, [(p_, [("bread", N), ("milk", H if p_ == "Ben" else N), ("eggs", N), ("jam", N)]) for p_ in ("Ana", "Ben", "Cara")], f.y, 250, 40) + 12
+    caption(f, "Milk is back on Ben's phone. The plain merge undid his delete.", RED, 23)
+    o["07-side-by-side-merge-whole-1-merge"] = f.svg()
+
+    f = Frame("What a merge needs to keep a delete: a grey row that the merge keeps too", 2, mb)
+    cols = (("Plain merge", GREY, [("bread", N), ("milk", H), ("eggs", N), ("jam", N)], "Milk is back. Ben's delete is undone.", RED),
+            ("2P-Set", BEN, [("bread", N), ("eggs", N), ("jam", N), ("milk", HIDR)], "A grey row per item. Milk stays gone, and can never be added again.", AMB_TXT),
+            ("OR-Set", GRN, [("bread", N), ("milk Ana#2", N), ("eggs", N), ("jam", N), ("milk Ana#1", HIDR)],
+             "A grey row per card id. Ana#1 stays gone. Ana#2 stays: the ending of add wins.", GRN))
+    y, hmax = f.y, 0
+    for i, (name, col, rows, note, ncol) in enumerate(cols):
+        x = 30 + i * 290
+        s_, h_ = D.phone(x, y, "", rows, 250, col, title=name)
+        tx, th = D.lines(note, x, y + h_ + 2, 20, 250, ncol, True, 25)
+        f.add(s_ + tx)
+        hmax = max(hmax, h_ + th + 8)
+    f.y = y + hmax + 8
+    band(f, [("the grey rows travel with the list", D.GREY_ROW)], "If each list also keeps a grey row for each delete, and the merge keeps every grey row, then a delete stays a delete.")
+    o["07-side-by-side-merge-whole-2-what-it-needs"] = f.svg()
+
     rb = ["deltas--remove-wins", "deltas--last-writer-wins"]
     f = Frame("The same three cards, one new time: Ana makes her card Ana#2 later, at 9:00", 1, rb)
     caption(f, "Every phone at the start: bread, milk, eggs. Then, offline, Ben deletes milk at 7:00, Cara adds jam at 8:00, Ana adds milk at 9:00:", GREY, 22)
@@ -682,11 +719,11 @@ def p07():
     f = Frame("Each rule decides about milk: remove wins ignores the time, last writer wins follows it", 2, rb)
     y = f.y
     two_cols(f, ("Remove wins", RED, col_rows([
-        (DEL, BEN, "7:00", "wins", GRN, "It removes every milk add made without knowing about it."),
-        ("+ milk Ana#2", ANA, "9:00", "removed", RED, "Removed, though it is later. Ana, offline, did not know about the delete.")])),
+        (DEL, BEN, "7:00", "wins", GRN, "It removes every milk add whose has-seen list does not include it."),
+        ("+ milk Ana#2", ANA, "9:00", "removed", RED, "Removed, though it is later. Its has-seen list does not include Ben#2.", "Ana#2, Ben#1")])),
         ("Last writer wins", D.CARA, col_rows([
             (DEL, BEN, "7:00", "loses", RED, "7:00 is before 9:00."),
-            ("+ milk Ana#2", ANA, "9:00", "wins", GRN, "9:00 is later. Milk stays.")])))
+            ("+ milk Ana#2", ANA, "9:00", "wins", GRN, "9:00 is later. Milk stays. This rule does not read the has-seen list.", "Ana#2, Ben#1")])))
     f.add(T("Jam is kept by both rules: nobody deleted it.", 24, f.y + 20, 21, GREY, True))
     f.y += 34
     yy = f.y
@@ -699,6 +736,7 @@ def p07():
     f = Frame("Recap: every option and its ending on the same edits", None, ["all-the-options"])
     caption(f, "The edits: Ana adds milk at 6:00. Ben deletes milk at 7:00. Cara adds jam at 8:00.", GREY, 21)
     for iid, name, end, col in (("newest-whole-wins", "Newest whole list wins", "Cara's whole list wins. Milk stays, Ben's delete is lost.", AMB_TXT),
+                                ("merge-whole", "Merge the whole lists", "A plain merge keeps milk. Ben's delete is undone.", AMB_TXT),
                                 ("lock", "A lock", "Nobody can edit while offline. There is no clash.", RED),
                                 ("server", "A server sets the order", "Edits wait for a signal. Milk follows the server's order.", GREY),
                                 ("add-wins", "Add wins", "Milk stays: Ana's new milk. Jam stays.", GRN),

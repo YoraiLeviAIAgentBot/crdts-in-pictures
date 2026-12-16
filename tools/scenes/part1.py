@@ -300,8 +300,28 @@ def ch02():
                           ("Cara", [("bread", N), ("milk", H), ("eggs", H)], False, None)], f.y)
     f.y += h + 12
     caption(f, "Every phone shows bread, milk and eggs. Nothing is lost.", GRN, 24)
-    band(f, [("merged: bread, milk, eggs", GRN)], "The merge keeps every item that is on any list. This is a state-based CRDT.")
+    band(f, [("merged: bread, milk, eggs", GRN)], "The merge keeps every item that is on any list. This way of sharing is called state-based.")
     o["02-newest-list-wins-5-merge"] = f.svg()
+
+    f = Frame("Way 1b and a delete: Ben deletes milk, but the merge brings it back", 6, ["merge-whole"])
+    caption(f, "Later, Ben buys the milk and deletes it. Ana has no signal, so her list still has milk. Then her signal comes back, and the whole lists merge.", GREY)
+    x = 24
+    for i, (t_, c) in enumerate((("Ana: bread, milk, eggs", ANA), ("Ben: bread, eggs", BEN))):
+        s_, w = D.chip(x, f.y, t_, c)
+        f.add(s_)
+        x += w + 10
+        f.add(T("+" if i < 1 else "=", x + 6, f.y + 26, 26, INK, True))
+        x += 34
+    f.add(D.chip(x, f.y, "bread, milk, eggs", GRN)[0])
+    f.add(D.icon("trash", 400, f.y + 44, 34)[0] + T("Ben deleted milk: it is not on his list", 446, f.y + 70, 20, BEN, True))
+    f.y += 96
+    h, xs = place_row(f, [("Ana", [("bread", N), ("milk", N), ("eggs", N)], False, None),
+                          ("Ben", [("bread", N), ("milk", H), ("eggs", N)], False, None),
+                          ("Cara", [("bread", N), ("milk", N), ("eggs", N)], False, None)], f.y)
+    f.y += h + 12
+    caption(f, "Milk is back on Ben's phone. The merge undid his delete.", RED, 24)
+    band(f, [("merged: bread, milk, eggs", GRN)], "Ben's list only lacks milk. Nothing on it says that milk was deleted. So the merge keeps the milk on Ana's list.")
+    o["02-newest-list-wins-6-delete-comes-back"] = f.svg()
 
     # ---- what a server is
     f = Frame("Two ways to connect: phones talk to each other, or every phone talks to one server", None, ["a-server"])

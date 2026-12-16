@@ -65,7 +65,11 @@ The delete card Ben#2 is not kept. Each phone applied it. It left the outboxes w
 Remove wins reads the delete card as "no milk". It removes the cards it names. It also removes every milk add made without knowing about the delete.
 A set with this rule is a **remove-wins set**.
 
-The rule in one line: If an add was made without knowing about a delete, then the delete removes it too.
+How does a phone know what Ana knew? Each add card carries one more field: **has seen**. It lists, for each writer, the last id the writer's phone had seen when it made the card.
+"+ milk Ana#2" has seen Ana#2 and Ben#1. "Ben#1" means Ben's cards up to Ben#1. Cara made no card before jam, so she is not on the list.
+This list is a **version vector**. [Part 1, chapter 04, page 04](../../1-the-idea/04-the-clock/04-other-clocks.md) teaches it. Every add card carries it. Only remove wins reads it here.
+
+The rule in one line: If the add's has-seen list includes the delete, then the add stays. Else the delete removes it too.
 
 ### 1. Who has what <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
@@ -89,15 +93,15 @@ The rule in one line: If an add was made without knowing about a delete, then th
 
 ### 3. Each phone decides <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">
 
-![Each phone looks at the delete card. It says: delete milk. Each phone removes Ana#1 and Ana#2. Jam stays.](pictures/06-each-rule-remove-wins-3-each-phone-decides.svg)
+![Each phone looks at the delete card, Ben#2, and at the has-seen list of each milk add. The card + milk Ana#2 has seen Ana#2 and Ben#1, not Ben#2. Each phone removes Ana#1 and Ana#2. Jam stays.](pictures/06-each-rule-remove-wins-3-each-phone-decides.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone looks at the delete card. It says: delete milk. Each phone removes Ana#1 and Ana#2. Jam stays.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone looks at the delete card, Ben#2, and at the has-seen list of each milk add. The card "+ milk Ana#2" has seen Ana#2 and Ben#1, not Ben#2. Each phone removes Ana#1 and Ana#2. Jam stays.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Removed: milk Ana#1 and "+ milk Ana#2". Kept: "+ jam Cara#1".
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Removed: milk Ana#1, which the delete names, and "+ milk Ana#2", which has seen only up to Ben#1. Kept: "+ jam Cara#1". Jam has its own has-seen list, Ana#1, Ben#1 and Cara#1, but nobody deleted jam.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an add of the same thing was made without knowing about the delete, then it goes too.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the add's has-seen list includes the delete, then the add stays. Else the delete removes it too.
 
-Ana made Ana#2 at 6:00, offline. She did not know about Ben's delete. So remove wins removes Ana#2 too.
+Ana made Ana#2 at 6:00, offline. Her phone had seen Ben's cards only up to Ben#1. The delete is Ben#2, so it is not on her list. So remove wins removes Ana#2 too.
 An add made after its writer saw the delete is not removed. Page [13, edge case 2](13-edge-cases-and-recap.md) shows one: Ben deletes rice, then adds it again.
 
 ### 4. The end <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Operations > Remove wins">

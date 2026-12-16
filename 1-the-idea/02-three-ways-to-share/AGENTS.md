@@ -21,6 +21,8 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 - Say "delete card" (an envelope) everywhere. Never "delete note".
 - Official terms: plain word first, then the official term next to it in the main text at its home page, then use either (root AGENTS.md, "The words we use"). "Grey row (a tombstone)" is named where the grey row is first drawn, never in small print only.
 - Add Cara where her own clashing change adds value.
+- The word CRDT is named on 03.05. In this chapter say "state-based" and "delta-state" only; the full names come on 03.05.
+- Way 1b is shown honestly: page 02 frame 6 walks a plain merge that brings Ben's deleted milk back, and page 06 gives 1b a ❌ for "Does a delete stay deleted?".
 - Number the ways as in the option tree of chapter 02, everywhere: 1 send the whole list, with 1a newest whole list wins and 1b merge the whole lists (a state-based CRDT); 2a a lock; 2b a server sets the order; 3 operations (an operation-based CRDT), then a tie rule.
 
 ## Pages

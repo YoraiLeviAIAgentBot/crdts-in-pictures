@@ -60,14 +60,14 @@ The book teaches the words that people in the field really use. It does not hide
 | id, written Ana#1 | a unique tag; in papers a dot; the writer's name is the replica ID (Automerge: actor ID; Yjs: clientID) | 03.02 | who made it, and its number |
 | "got it" | an acknowledgement (ack) | 03.03 | the answer that says "this card arrived" |
 | outbox + "got it" | reliable broadcast | 03.03 | every card reaches every phone in the end |
-| send only the change (way 3) | operation-based CRDT (old name CmRDT) | 03.05 | phones send operations and apply each one once |
-| merge the whole lists (way 1b) | state-based CRDT (old name CvRDT); the merge is a join | 02.02 | phones send their whole state and merge it |
-| send only the changed part of the state | delta-state CRDT | 02.02 | state-based, but only the part that changed travels, and it is merged |
+| send only the change (way 3) | operation-based CRDT (also called CmRDT) | 03.05 | phones send operations and apply each one once |
+| merge the whole lists (way 1b) | state-based; the merge is a join; full name state-based CRDT (also called CvRDT) | 02.02; full name 03.05 | phones send their whole state and merge it |
+| send only the changed part of the state | delta-state; full name delta-state CRDT | 02.02; full name 03.05 | state-based, but only the part that changed travels, and it is merged |
 | clash | two changes are concurrent: neither person had seen the other's; on one item this is a conflict | 04.04 | |
 | tie rule | conflict resolution rule; "add-wins semantics" | 05.03 (Set: 10.02) | the rule that settles a clash |
 | later time wins | last writer wins (LWW); LWW register, LWW element set | 04.02; 05.03 |
 | counter clock | Lamport clock | 04.04 | one more than the highest count seen |
-| "which cards it has seen", per writer | version vector (Yjs: state vector) | 04.04 | per writer, the highest number seen |
+| "which cards it has seen", per writer; on an add card, "has seen" | version vector (Yjs: state vector) | 04.04 (on add cards: 05.03; Set: 10.06) | per writer, the highest number seen |
 | grey row, hidden row | tombstone | 10.05 (Set), 07 (Part 1) | the mark a deleted item leaves in each phone |
 | cleanup | garbage collection | 10.10 | taking away grey rows every phone has seen |
 | server, one computer in the middle | server | 02.03 | Do not say backend or coordinator. |

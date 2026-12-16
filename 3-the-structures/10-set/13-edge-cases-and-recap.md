@@ -24,27 +24,29 @@ A list that shows rice twice is a different kind of data, a bag. A page in [Part
 
 ## Edge case 2: delete, then add again <img src="../../assets/badges/deltas.svg" height="28" alt="Operations: send only the change">
 
-![Ben deletes rice at 9:30. His delete card names the two rice cards he saw. At 9:40 he adds rice again. Rice stays on every phone.](pictures/13-edge-cases-and-recap-2-delete-then-add.svg)
+![Ben deletes rice at 9:30. His delete card names the two rice cards he saw. At 9:40 he adds rice again. His new card has seen Ana#6, Ben#7 and Cara#3. Rice stays on every phone.](pictures/13-edge-cases-and-recap-2-delete-then-add.svg)
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben deletes rice at 9:30. His delete card names the two rice cards he saw. At 9:40 he adds rice again. Rice stays on every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** "delete rice Ben#6 (names Ben#5, Cara#3)", then "+ rice Ben#7". Ben#5 and Cara#3 go. Ben#7 stays.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** "delete rice Ben#6 (names Ben#5, Cara#3)", then "+ rice Ben#7". The new card has seen Ana#6, Ben#7 and Cara#3. Ben#5 and Cara#3 go. Ben#7 stays.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person adds a thing after they saw its delete, then every rule keeps the new add.
 
-Why does remove wins keep it too? Remove wins removes the adds made without knowing about the delete. Ana's milk on page 06 was such an add. Ben knew about his own delete, so his new card is no clash.
+Why does remove wins keep it too? Remove wins reads the has-seen list of [page 06](06-each-rule.md). If the add's has-seen list includes the delete, then the add stays. Ben#7 has seen Ben's cards up to Ben#7. That includes Ben#6, the delete. Ana's milk on page 06 had seen only up to Ben#1, so it went.
 
-One textbook set does not allow this: the **two-phase set** (**2P-Set**). In a 2P-Set, a thing that was deleted can never be added again. There, Ben#7 would not bring rice back.
+One textbook set does not allow this: the **two-phase set** (**2P-Set**) of page [07](07-side-by-side.md). In a 2P-Set, a thing that was deleted can never be added again. There, Ben#7 would not bring rice back.
 
 ## Edge case 3: a delete card comes before its add <img src="../../assets/badges/hidden-row.svg" height="28" alt="Hidden row">
 
-![Cara's phone shows bread and rice. It gets the delete card for tea first and keeps a grey row: tea Ana#7. Then the late card + tea Ana#7 arrives, and the phone ignores it.](pictures/13-edge-cases-and-recap-3-delete-comes-first.svg)
+![Step 1: Cara has no signal. Ana adds tea, and her card reaches Ben. Step 2: Ben deletes tea. His delete reaches Ana, then Ana loses her signal. Step 3: Cara's signal comes back. Ben's outbox sends both cards, and the delete arrives first. Cara keeps a grey row: tea Ana#7. Step 4: the late card + tea Ana#7 arrives, and the phone ignores it.](pictures/13-edge-cases-and-recap-3-delete-comes-first.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Cara's phone shows bread and rice: Ben's new rice, Ben#7, stayed. It gets the delete card for tea first. It keeps a grey row: tea Ana#7. Then the late card "+ tea Ana#7" arrives, and the phone ignores it.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Step 1: Cara has no signal. Ana adds tea, and her card reaches Ben. Step 2: Ben deletes tea. His delete reaches Ana, then Ana loses her signal. Step 3: Cara's signal comes back. Ben's outbox sends both cards, and the delete arrives first. Cara keeps a grey row: tea Ana#7. Step 4: the late card "+ tea Ana#7" arrives, and the phone ignores it.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana added tea, "+ tea Ana#7". Ben saw it and deleted it: "delete tea Ben#8 (names Ana#7)". Ana's card reached Ben, but then Ana lost her signal. Her card waited in her outbox. Ben's delete card reached Cara first. Cara's phone also keeps the two grey rows of edge case 2: rice Ben#5 and rice Cara#3.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Ana's card is "+ tea Ana#7". Ben's card is "delete tea Ben#8 (names Ana#7)". Cara has not said "got it" for either card, so both wait in Ben's outbox, and Ana's card also waits in Ana's outbox. Ana has no signal now, so only Ben can send to Cara. His outbox sends both cards at once. Nothing in the rules fixes the order in which they arrive. Here the delete arrives first. Cara's phone also keeps the two grey rows of edge case 2: rice Ben#5 and rice Cara#3.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a delete card names a card the phone has not seen, then the phone keeps the grey row anyway.
+
+The outbox and "got it" rule of page [04](04-deltas-and-arrival.md) makes every card arrive. It does not make them arrive in order. When Ana's signal comes back, her outbox sends her copy of the tea card too. Cara's phone ignores that copy as well.
 
 Without the grey row, tea would appear on Cara's phone only. Her list would differ from the others, and it would stay wrong.
 
