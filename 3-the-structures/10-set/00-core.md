@@ -57,7 +57,7 @@ Two adds of the same thing are no clash: a set shows the thing once. [Page 05](0
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Each phone sends its new card to every phone.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** All three cards reach all three phones. Each card keeps its id and its time.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** All three cards reach all three phones. Each card carries its id and the time its writer made it.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If all phones hold the same cards and use the same rule, then they show the same list.
 
@@ -85,7 +85,7 @@ A set with this rule is an **add-wins set**, also called an **OR-Set** (observed
 
 <img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Each add card carries a **has seen** list: the last id its writer had seen from each writer. This list is a **version vector**. "+ milk Ana#2" has seen Ana#2 and Ben#1, not Ben#2. So the delete removes Ana#1 and Ana#2. Each phone keeps two grey rows.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the add's has-seen list includes the delete, then the add stays. Else the delete removes it too.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a milk add's has-seen list includes the delete, then that add stays. Else the delete removes it too. Adds of other items, like jam, are not touched.
 
 A set with this rule is a **remove-wins set**. The time does not matter, only the has-seen list.
 
@@ -99,11 +99,11 @@ A set with this rule is a **remove-wins set**. The time does not matter, only th
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards change the same item, then the card with the later time decides.
 
-This is **last writer wins** (**LWW**). It trusts the clocks. If two cards have an equal count, a **tie-break** orders them: the lowest id comes first ([Part 1, a tie](../../1-the-idea/04-the-clock/05-a-tie.md)).
+This is **last writer wins** (**LWW**). It trusts the clocks. If two cards have the same time, a **tie-break** orders them: the lowest id comes first, names first, then numbers ([Part 1, a tie](../../1-the-idea/04-the-clock/05-a-tie.md)).
 
 ### The rules side by side
 
-Change one thing: Ana makes Ana#2 later, at 9:00. Remove wins still removes it, because Ana had not seen the delete. Last writer wins now keeps it, because 9:00 is later than 7:00. The ending moves with the time only for last writer wins. [Page 07](07-side-by-side.md) runs this pair, and way 1b, on the same edits.
+Change one thing: Ana makes Ana#2 later, at 9:00. Remove wins still removes it, because Ana had not seen the delete. Last writer wins now keeps it, because 9:00 is later than 7:00. The ending moves with the time only for last writer wins. [Page 07](07-side-by-side.md) runs this pair on the same edits, and also the way where phones swap whole lists.
 
 | Rule | Ending on our list (Ana at 6:00) |
 |---|---|
