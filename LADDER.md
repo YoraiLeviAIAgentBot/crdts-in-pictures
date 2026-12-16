@@ -107,12 +107,9 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: Each kind of data (set, counter, register, flag, map, text, tree) needs its own rules.
 - Official words: G-Set, 2P-Set, OR-Set, G-Counter, PN-Counter, registers, enable-wins flag, OR-Map, sequence CRDT, interleaving, tree move
 - Pages, in reading order:
-  - [10.01 The setup](3-the-structures/10-set/01-the-setup.md): 4.1 min
-  - [10.05 The clash](3-the-structures/10-set/05-the-clash.md): 9.2 min
-  - [10.07 Side by side](3-the-structures/10-set/07-side-by-side.md): 15.0 min
-  - [10.08 When to use each](3-the-structures/10-set/08-when-to-use-each.md): 10.3 min
-- Measured: **38.6 min**
-- Note: Only 1 of 8 structure chapters is written (Set). The other seven count 0 until they exist. The must-read cut for Set is below.
+  - [10.00 Set in about 12 minutes](3-the-structures/10-set/00-core.md): 12.0 min
+- Measured: **12.0 min**
+- Note: Only 1 of 8 structure chapters is written (Set). The other seven count 0 until they exist. The Set core is one page, 00-core.md. Before it, the four pages 01, 05, 07 and 08 measured 38.6 min; they are now in the reference layer.
 
 ### Rung 9. Not a CRDT, and how to choose
 
@@ -142,13 +139,8 @@ Budget for the core: 207 minutes (3.5 hours).
 
 Today a reader walks all 13 pages of the Set chapter. The ladder keeps 4 as must-read and moves the rest to the reference layer.
 
-Must-read (4 pages): setup, the clash, the rules side by side, when to use each.
-  - [10.01 The setup](3-the-structures/10-set/01-the-setup.md): 4.1 min
-  - [10.05 The clash](3-the-structures/10-set/05-the-clash.md): 9.2 min
-  - [10.07 Side by side](3-the-structures/10-set/07-side-by-side.md): 15.0 min
-  - [10.08 When to use each](3-the-structures/10-set/08-when-to-use-each.md): 10.3 min
-
-**Must-read: 38.6 min.**
+Must-read (1 page): [10.00 Set in about 12 minutes](3-the-structures/10-set/00-core.md), **12.0 min**. It tells the milk story of pages 01 and 05, the three clash rules of pages 06 and 07, and the choice of page 08. It reuses their pictures.
+For comparison, the old must-read cut was the four pages 01, 05, 07 and 08: 38.6 min.
 
 Reference layer (9 pages):
   - [10.02 All the options](3-the-structures/10-set/02-all-the-options.md): 6.5 min
