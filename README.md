@@ -22,6 +22,8 @@ Status: being written.
 
 ## Three ways to read
 
+In a hurry? Read [the 15-minute path](0-start-here/05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 14 minutes.
+
 1. **Lecture path.** Read [Part 0](0-start-here/README.md), then pages [01](3-the-structures/10-set/01-the-setup.md) to [08](3-the-structures/10-set/08-when-to-use-each.md) of chapter [10 Set](3-the-structures/10-set/README.md). Then read on to pages [09](3-the-structures/10-set/09-a-server-sets-the-order.md) to [13](3-the-structures/10-set/13-edge-cases-and-recap.md). All 13 pages of chapter 10 are written.
 2. **Full path.** Read front to back, from [Part 0](0-start-here/README.md) to [Part 5](5-choosing/README.md). Written now: Part 0, [Part 1](1-the-idea/README.md) chapters 01 to 05, and chapter 10 Set. Part 1 chapters 06 to 08 come next.
 3. **"I need one structure."** Read [Part 0](0-start-here/README.md), then your one [structure chapter](3-the-structures/README.md). Each structure chapter stands alone.
@@ -33,6 +35,7 @@ Status: being written.
   - [02 Meet Ana, Ben and Cara](0-start-here/02-meet-ana-ben-and-cara.md)
   - [03 The picture key: what each icon and badge means](0-start-here/03-the-picture-key.md)
   - [04 The words: plain word and official term](0-start-here/04-the-words.md)
+  - [05 The 15-minute path: the whole idea in nine steps](0-start-here/05-the-15-minute-path.md)
 - **[Part 1. The idea](1-the-idea/README.md)**
   - [Chapter 01. What goes wrong without CRDTs](1-the-idea/01-what-goes-wrong/README.md)
 

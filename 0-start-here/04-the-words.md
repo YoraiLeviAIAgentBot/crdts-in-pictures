@@ -1,6 +1,6 @@
 # 04 The words: plain word and official term
 
-[⬅️ Previous: 03 The picture key: what each icon and badge means](03-the-picture-key.md) | [📖 Contents](README.md) | [Next ➡️ Part 1: The idea](../1-the-idea/README.md)
+[⬅️ Previous: 03 The picture key: what each icon and badge means](03-the-picture-key.md) | [📖 Contents](README.md) | [Next ➡️ 05 The 15-minute path](05-the-15-minute-path.md)
 
 Status: written
 
@@ -26,6 +26,7 @@ The last column is for the lecture path: it links the page of chapter 10 Set tha
 | the writer's name in the id | **replica ID** (Automerge: actor ID; Yjs: clientID) | [03.02 The id on every card](../1-the-idea/03-deltas-and-ids/02-the-id.md) | - |
 | "got it" | an **acknowledgement** (**ack**) | [03.03 Apply every card](../1-the-idea/03-deltas-and-ids/03-apply-every-card.md) | [10.04](../3-the-structures/10-set/04-deltas-and-arrival.md) |
 | the outbox and "got it": every card reaches every phone | **reliable broadcast** | [03.03 Apply every card](../1-the-idea/03-deltas-and-ids/03-apply-every-card.md) | [10.04](../3-the-structures/10-set/04-deltas-and-arrival.md) |
+| the outbox sends a card again, so a card can come twice | **at-least-once delivery** | [0.05 The 15-minute path](05-the-15-minute-path.md), step 4; walked on [03.04](../1-the-idea/03-deltas-and-ids/04-three-tests.md) | - |
 | test 1: another order, the same list | **commutative** | [03.04 Three tests](../1-the-idea/03-deltas-and-ids/04-three-tests.md) | [10.04](../3-the-structures/10-set/04-deltas-and-arrival.md) |
 | test 3: twice is the same as once | **idempotent** | [03.04 Three tests](../1-the-idea/03-deltas-and-ids/04-three-tests.md) | [10.04](../3-the-structures/10-set/04-deltas-and-arrival.md) |
 | same cards, same list | **convergence** | [03.05 The promise has a name](../1-the-idea/03-deltas-and-ids/05-the-promise-has-a-name.md) | [10.04](../3-the-structures/10-set/04-deltas-and-arrival.md) |
@@ -57,8 +58,8 @@ In this book, a card is an **operation**. In papers, a **delta** is something el
 
 On the lecture path, go on to [chapter 10 Set, page 01](../3-the-structures/10-set/01-the-setup.md).
 
-Next: So what goes wrong when people share a list?
+Next: What is the whole idea, told in 15 minutes?
 
 ---
 
-[⬅️ Previous: 03 The picture key: what each icon and badge means](03-the-picture-key.md) | [📖 Contents](README.md) | [Next ➡️ Part 1: The idea](../1-the-idea/README.md)
+[⬅️ Previous: 03 The picture key: what each icon and badge means](03-the-picture-key.md) | [📖 Contents](README.md) | [Next ➡️ 05 The 15-minute path](05-the-15-minute-path.md)

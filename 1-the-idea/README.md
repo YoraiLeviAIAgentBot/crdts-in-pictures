@@ -1,6 +1,6 @@
 # Part 1. The idea
 
-[⬅️ Previous: 04 The words: plain word and official term](../0-start-here/04-the-words.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)
+[⬅️ Previous: 05 The 15-minute path](../0-start-here/05-the-15-minute-path.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)
 
 Why do shared copies drift apart, and what are the ways to bring them back together?
 
@@ -19,4 +19,4 @@ The question this part leaves: How many kinds of data are there, and what rules 
 
 ---
 
-[⬅️ Previous: 04 The words: plain word and official term](../0-start-here/04-the-words.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)
+[⬅️ Previous: 05 The 15-minute path](../0-start-here/05-the-15-minute-path.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 01: What goes wrong without CRDTs](01-what-goes-wrong/README.md)

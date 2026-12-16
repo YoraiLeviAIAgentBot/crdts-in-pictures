@@ -34,6 +34,8 @@ Page [03 The picture key](03-the-picture-key.md) shows every icon and badge.
 
 ## Three ways to read
 
+In a hurry? Read [05 The 15-minute path](05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 14 minutes.
+
 1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. Then read on to pages 09 to 13. All 13 pages of chapter 10 are written.
 2. **Full path.** Read the book from the front to the back. Written now: Part 0, Part 1 chapters 01 to 05, and chapter 10 Set.
 3. **"I need one structure."** Read Part 0, then your one structure chapter. Each structure chapter stands alone.
