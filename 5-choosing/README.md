@@ -10,8 +10,6 @@ What are the other ways, how do I choose for my own app, and what did real teams
 - [Chapter 22: A worked design](22-a-worked-design/README.md)
 - [Chapter 23: Words](23-words/README.md)
 
-Part card picture: not drawn yet.
-
 The question this part leaves: (end of the book)
 
 ---

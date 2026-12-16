@@ -1,14 +1,8 @@
 # 01.01 One list, three phones
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: three phones, each with "shopping list: bread", all connected.
-- [ ] Learns: each phone keeps its own copy.
+This page is coming.
 
 Next: What if a phone loses contact?
-
 
 ---
 

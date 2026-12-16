@@ -1,13 +1,8 @@
 # 16.08 When to use each
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] One small walked scene per rule: skip the loop = folders; server rejects = a design tool's layers, all on folders Home > A, Home > B.
+This page is coming.
 
 Next: Is there a way with no tie rule at all?
-
 
 ---
 

@@ -6,9 +6,7 @@
 - [02 The id on every card](02-the-id.md): an id is who made it and its number.
 - [03 Apply every card](03-apply-every-card.md): If a phone holds the same cards as another, then it shows the same list.
 - [04 Three tests: another order, through Cara, the same card twice](04-three-tests.md): Side by side: Ana's phone gets milk then eggs; Ben's gets eggs then milk; same list.
-- [05 The promise has a name](05-the-promise-has-a-name.md): Picture: three phones, same cards, same list, with the word "convergence".
-
-Preview picture: not drawn yet.
+- [05 The promise has a name](05-the-promise-has-a-name.md)
 
 ---
 

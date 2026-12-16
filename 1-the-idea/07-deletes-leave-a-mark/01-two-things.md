@@ -1,13 +1,8 @@
 # 07.01 A delete card and a hidden row are two things
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: an envelope "delete milk Ana#1" that travels once; a grey row in each phone "milk Ana#1 was deleted" that stays.
+This page is coming.
 
 Next: Why keep a grey row at all?
-
 
 ---
 

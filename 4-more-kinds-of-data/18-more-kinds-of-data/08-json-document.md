@@ -1,15 +1,6 @@
 # 18.08 JSON document
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Maps and lists inside each other.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: short page.
-
+This page is coming.
 
 ---
 

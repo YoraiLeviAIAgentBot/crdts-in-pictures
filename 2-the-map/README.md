@@ -6,8 +6,6 @@ What does the whole field look like, in one table?
 
 - [Chapter 09: Every shape and every rule](09-every-shape-and-rule/README.md): It leaves the question: Let's open the first row.
 
-Part card picture: not drawn yet.
-
 The question this part leaves: What happens inside one row of the table?
 
 ---

@@ -1,16 +1,8 @@
 # 05.01 All phones agree on a wrong list
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames on the list: Ana adds milk again (she ran out); Ben deletes milk (Ana's first milk).
-- [ ] One rule ends with milk gone on all three phones.
-- [ ] All agree, and Ana's wish is lost.
-- [ ] Use the older, stronger picture of this beat (the build plan, kept outside this book, names it).
+This page is coming.
 
 Next: Whose wish should win?
-
 
 ---
 

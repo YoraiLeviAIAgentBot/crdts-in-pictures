@@ -1,13 +1,8 @@
 # 07.05 Grey rows pile up
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frame 4: a small bar chart, one row per delete, growing.
+This page is coming.
 
 Next: When can we throw them away?
-
 
 ---
 

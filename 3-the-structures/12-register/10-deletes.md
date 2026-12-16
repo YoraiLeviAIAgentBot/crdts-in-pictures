@@ -1,13 +1,8 @@
 # 12.10 Deletes and hidden rows
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] One short page "Why there is no delete trouble here": a value is replaced, not removed; nothing can "come back".
+This page is coming.
 
 Next: Who uses one list title in real apps?
-
 
 ---
 

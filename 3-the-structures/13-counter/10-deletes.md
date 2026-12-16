@@ -1,13 +1,8 @@
 # 13.10 Deletes and hidden rows
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] One short page "Why there is no delete trouble here": a counter only adds and takes away; an "undo" is a new card the other way.
+This page is coming.
 
 Next: Who uses jars of jam at a market stall (10 jars) in real apps?
-
 
 ---
 

@@ -1,14 +1,8 @@
 # 03.02 The id on every card
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: one card, with arrows to "who: Ana" and "number: 1".
-- [ ] Learns: an id is who made it and its number.
+This page is coming.
 
 Next: What does a phone do with the cards it gets?
-
 
 ---
 

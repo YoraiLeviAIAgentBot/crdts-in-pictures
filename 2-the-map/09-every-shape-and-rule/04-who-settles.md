@@ -1,13 +1,8 @@
 # 09.04 The bands: who settles
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] The band strip enlarged, matched to the seven answers of chapter 06.
+This page is coming.
 
 Next: Which rows does this book cover?
-
 
 ---
 

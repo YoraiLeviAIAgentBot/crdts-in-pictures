@@ -1,13 +1,8 @@
 # 06.05 A person decides (keep both)
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames: milk shows a clash mark: "Ben removed this, Ana added it again"; buttons "keep" and "remove"; Ana taps "keep"; all phones follow.
+This page is coming.
 
 Next: Could an AI do the person's job?
-
 
 ---
 

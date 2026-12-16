@@ -15,7 +15,7 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 ## Badges allowed here
 
 - The tie rules of this structure: adds up (value = start + all cards: 5); bounded (never below zero: each phone holds a share of the jars it may sell); set beats add, or add beats set (Cara's "set to 20" vs the sales: the team must choose).
-- The ways every structure chapter shows: newest whole copy wins, a lock, a server sets the order, deltas.
+- The ways every structure chapter shows: newest whole list wins, a lock, a server sets the order, deltas.
 - "Seen it? Skip" on the repeated pages 03, 04, 09 (and 10 when it has nothing new).
 
 ## What NOT to include
@@ -33,4 +33,131 @@ Read the root [AGENTS.md](../../AGENTS.md) and the Part 3 [AGENTS.md](../AGENTS.
 - Say "delete card" (an envelope) everywhere. Never "delete note".
 - The word "tombstone" appears only in small print, once, after the reader understands the grey row.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole copy wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+
+## Plan for pages not written yet
+
+The public pages below say only "This page is coming." Their plan lives here. When you write a page, take its plan out of this file.
+
+### 01-the-setup.md
+
+What this page must show:
+
+- [ ] Part card "Part 1: the setup" (icon: three people around jars of jam at a market stall (10 jars)).
+- [ ] Frames: 1 jars of jam at a market stall (10 jars) on three phones, all connected
+- [ ] 2 phones go offline
+- [ ] 3 each makes an edit (Ana sells 2, Ben sells 3, both offline)
+- [ ] 4 the guess: ""How many jars are left?"".
+
+### 02-all-the-options.md
+
+What this page must show:
+
+- [ ] The option tree for this structure: whole value wins / ask the server (lock, server sets the order) / deltas, then adds up (value = start + all cards: 5); bounded (never below zero: each phone holds a share of the jars it may sell); set beats add, or add beats set (Cara's "set to 20" vs the sales: the team must choose).
+- [ ] EVERY option shown: icon + one plain line + a tiny picture of its effect on jars of jam at a market stall (10 jars).
+
+### 03-the-first-ideas.md
+
+This page repeats a page of every structure chapter. When it is written, it gets the "Seen it? Skip" badge,
+a one-line summary for this structure, and a jump link to the next page you must read. If it has a twist for
+this structure, it loses the badge and gets a "New here" line instead.
+
+What this page must show:
+
+- [ ] Walk 1: the newest whole value wins, frames 1-4, on jars of jam at a market stall (10 jars): what is lost.
+- [ ] Walk 2: the lock, frames 1-3 ("may I edit?" bubble, grey button, spinner).
+
+### 04-deltas-and-arrival.md
+
+This page repeats a page of every structure chapter. When it is written, it gets the "Seen it? Skip" badge,
+a one-line summary for this structure, and a jump link to the next page you must read. If it has a twist for
+this structure, it loses the badge and gets a "New here" line instead.
+
+What this page must show:
+
+- [ ] Part card "deltas".
+- [ ] Frames: every action on jars of jam at a market stall (10 jars) is a delta ("-2 Ana#1", "-3 Ben#1"); each card has an id; apply all cards.
+- [ ] Part card "arrival".
+- [ ] Three tests on jars of jam at a market stall (10 jars): other order, through Cara, twice.
+
+### 05-the-clash.md
+
+What this page must show:
+
+- [ ] Frames: the clash on jars of jam at a market stall (10 jars): whole numbers: 8 vs 7 (both wrong), each card drawn with its id and time.
+- [ ] Cara's own clashing change where it adds value (Cara restocks: "set to 20").
+- [ ] If a delete is involved: the trash can shows exactly what the deleter SAW, and one line "we come back to deletes on page 09".
+
+### 06-each-rule.md
+
+What this page must show:
+
+- [ ] One section per tie rule (adds up (value = start + all cards: 5); bounded (never below zero: each phone holds a share of the jars it may sell); set beats add, or add beats set (Cara's "set to 20" vs the sales: the team must choose)).
+- [ ] Each walk like Part 2 of the shopping list: frame 1 who has what; frame 2 the cards travel (with clocks); frame 3 what each phone does and why, told in words; frame 4 the end state on all phones.
+- [ ] Badge on every frame ("Deltas > [rule]").
+- [ ] Rule line "If ..., then ...".
+
+### 07-side-by-side.md
+
+What this page must show:
+
+- [ ] newest whole number vs adds up (same sales, 7 vs 5); set beats add vs add beats set, each on the same edits, differing rows highlighted, so the reader never compares in their head.
+- [ ] Then the recap tile: every option and its ending on jars of jam at a market stall (10 jars).
+
+### 08-when-to-use-each.md
+
+What this page must show:
+
+- [ ] One small walked scene per rule: adds up = likes; bounded = stock or seats; set vs add = a stock count after a recount, all on jars of jam at a market stall (10 jars).
+
+### 09-a-server-sets-the-order.md
+
+This page repeats a page of every structure chapter. When it is written, it gets the "Seen it? Skip" badge,
+a one-line summary for this structure, and a jump link to the next page you must read. If it has a twist for
+this structure, it loses the badge and gets a "New here" line instead.
+
+What this page must show:
+
+- [ ] Part card.
+- [ ] Frames: both cards go to the server; it numbers them (or refuses one: the server applies the cards in order and can refuse a sale below zero); every phone follows.
+- [ ] What it costs: a connection to settle.
+
+### 10-deletes.md
+
+What this page must show:
+
+- [ ] One short page "Why there is no delete trouble here": a counter only adds and takes away; an "undo" is a new card the other way.
+
+### 11-in-real-apps.md
+
+What this page must show:
+
+- [ ] Part card "the same problem in apps you know" with the rule badges it will show.
+- [ ] One scene per app: the app's screen drawn as a sketch (no logos), you and a colleague, each sees their own move, then what both see after.
+- [ ] Each scene opens with a told mapping line ("In this app, [mapping].
+- [ ] Ana and Ben are two people using it offline.") and carries the rule badge the app chose.
+- [ ] Apps: a like count in a photo app (made-up, marked so); a shop stock screen.
+
+### 12-the-market.md
+
+What this page must show:
+
+- [ ] A table: product or library / what the user sees / shape and rule it uses / is it a CRDT? / source (link in place) / how sure (read the vendor's page, or second-hand).
+- [ ] Rows: Redis Active-Active (counter adds up); Antidote (bounded counter, from the 2015 escrow paper); Riak (counter; not re-checked); Akka (counter types; not checked).
+- [ ] Then "Alternatives": the non-CRDT ways these products use.
+
+### 13-edge-cases-and-recap.md
+
+What this page must show:
+
+- [ ] One small walked picture per edge case (the last jar sold twice offline (stock -1, then bounded); a sale card arrives twice (the id stops a double count); a recount during sales).
+- [ ] Then the say-it-back card for this structure, and a "test yourself" list of 3 questions with the answers folded.
+- [ ] Footer: next chapter.
+
+### README.md
+
+What the chapter page must show:
+
+- [ ] The structure icon, its name, one plain line ("a number that people add to and take from"), where you meet it (likes on a photo, stock in a shop, votes), one preview picture (the clash), and the list of pages.
+
+Preview picture (the clash): not drawn yet.

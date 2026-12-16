@@ -1,13 +1,8 @@
 # 06.07 Nobody decides: the clash stays visible
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames: both versions stay as "siblings" until someone acts (a real database does this, linked).
+This page is coming.
 
 Next: And if we stop clashes before they happen?
-
 
 ---
 

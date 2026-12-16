@@ -1,11 +1,6 @@
 # 21.01 Real teams
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Twelve cases, one tile each: what they built, which rule, what they learned, link in place, how sure.
-
+This page is coming.
 
 ---
 

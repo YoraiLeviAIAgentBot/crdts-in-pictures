@@ -1,14 +1,8 @@
 # 12.07 Side by side
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] last writer wins vs keep both vs biggest wins on the same edits, each on the same edits, differing rows highlighted, so the reader never compares in their head.
-- [ ] Then the recap tile: every option and its ending on one list title.
+This page is coming.
 
 Next: Which rule should I pick?
-
 
 ---
 

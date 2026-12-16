@@ -1,16 +1,8 @@
 # 03.03 Apply every card
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames 1-3: 1 Ana sends +milk, Ben sends +eggs
-- [ ] 2 each phone applies both
-- [ ] 3 both show bread, milk, eggs.
-- [ ] Rule: If a phone holds the same cards as another, then it shows the same list.
+This page is coming.
 
 Next: Does it still work if the cards arrive in odd ways?
-
 
 ---
 

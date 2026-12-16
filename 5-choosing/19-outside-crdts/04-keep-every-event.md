@@ -1,14 +1,8 @@
 # 19.04 Keep every event (event sourcing)
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: a log of events rebuilt into the state.
-- [ ] Says it does not settle clashes by itself.
+This page is coming.
 
 Next: What about keeping versions side by side?
-
 
 ---
 

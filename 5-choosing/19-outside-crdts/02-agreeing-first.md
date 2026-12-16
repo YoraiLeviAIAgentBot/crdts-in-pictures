@@ -1,14 +1,8 @@
 # 19.02 Agreeing first (consensus)
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames: 5 servers, 3 must say yes.
-- [ ] Learns: no clash, but most servers must be up.
+This page is coming.
 
 Next: What does git do?
-
 
 ---
 

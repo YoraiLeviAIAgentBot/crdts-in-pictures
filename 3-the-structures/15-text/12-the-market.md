@@ -1,15 +1,8 @@
 # 15.12 The market
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] A table: product or library / what the user sees / shape and rule it uses / is it a CRDT? / source (link in place) / how sure (read the vendor's page, or second-hand).
-- [ ] Rows: Google Docs (operational transform); Notion; Zed; Yjs; Automerge; Loro; JupyterLab (Yjs-compatible library).
-- [ ] Then "Alternatives": the non-CRDT ways these products use.
+This page is coming.
 
 Next: What can still go wrong?
-
 
 ---
 

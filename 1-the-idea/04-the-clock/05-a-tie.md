@@ -1,15 +1,8 @@
 # 04.05 A tie: the same time
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: two cards with the SAME time 10:05 side by side, an equal sign.
-- [ ] Text: the app needs one fixed way to pick, the same on every phone; it sorts the names; Ana comes before Ben.
-- [ ] Badge: "Tie-break: lowest name wins".
+This page is coming.
 
 Next: Now all phones agree. Is that the end? (to chapter 05)
-
 
 ---
 

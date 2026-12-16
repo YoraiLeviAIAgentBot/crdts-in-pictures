@@ -9,12 +9,12 @@ This page shows every option at once. The next pages walk through each one, step
 
 ## The tree <img src="../../assets/badges/all-the-options.svg" height="28" alt="All the options">
 
-![The tree of every option: newest whole copy wins; ask a middle computer, with a lock or a server that sets the order; deltas, with four tie rules](pictures/02-all-the-options-1-the-tree.svg)
+![The tree of every option: newest whole list wins; ask the server, with a lock or a server that sets the order; deltas, with four tie rules](pictures/02-all-the-options-1-the-tree.svg)
 
 There are three ways to share an edit:
 
-1. **Newest whole copy wins.** Each phone sends its whole list. The list with the later time replaces the other.
-2. **Ask a middle computer.** One computer in the middle, the **server**, settles it. It can do this in two ways.
+1. **Newest whole list wins.** Each phone sends its whole list. The list with the later time replaces the other.
+2. **Ask the server.** One computer in the middle, the **server**, settles it. It can do this in two ways.
    - **2a A lock.** A phone asks the server first. It edits only after a yes.
    - **2b A server sets the order.** The server numbers every change. Every phone applies the changes in that order.
 3. **Deltas.** Each phone sends only its change, as a small card. A **delta** is only the change.
@@ -31,7 +31,7 @@ For a set there are four tie rules:
 
 The three ways, each with a tiny picture of what it does to our list:
 
-![Four tiles: newest whole copy wins loses milk; a lock waits offline; a server numbers the changes; deltas send only the change](pictures/02-all-the-options-2-three-ways.svg)
+![Four tiles: newest whole list wins loses milk; a lock waits offline; a server numbers the changes; deltas send only the change](pictures/02-all-the-options-2-three-ways.svg)
 
 The four tie rules under deltas, each on the same small clash. Ben deletes milk while Ana adds milk:
 
@@ -39,7 +39,7 @@ The four tie rules under deltas, each on the same small clash. Ben deletes milk 
 
 Each tile is one line here. Pages 03 to 06 walk through each one, frame by frame.
 
-Next: What does each option do, step by step? We start with the first ideas: the newest whole copy, and a lock.
+Next: What does each option do, step by step? We start with the first ideas: the newest whole list, and a lock.
 
 ---
 

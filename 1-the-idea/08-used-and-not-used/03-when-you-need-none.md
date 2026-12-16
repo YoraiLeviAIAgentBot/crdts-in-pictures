@@ -1,13 +1,8 @@
 # 08.03 When you do not need one
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: one writer at a time, or always online: a lock or a server is enough.
+This page is coming.
 
 Next: What does the whole field look like? (to chapter 09)
-
 
 ---
 

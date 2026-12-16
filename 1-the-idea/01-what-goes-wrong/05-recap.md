@@ -1,13 +1,8 @@
 # 01.05 Recap
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] One line per section, and the guess: "What would you do?"
+This page is coming.
 
 Next: (to chapter 02)
-
 
 ---
 

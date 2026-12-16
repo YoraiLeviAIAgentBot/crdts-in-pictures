@@ -1,13 +1,8 @@
 # 06.03 Code decides when you look
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames: the phone keeps both cards; a small rule picks which one to show.
+This page is coming.
 
 Next: Can a server do it instead?
-
 
 ---
 

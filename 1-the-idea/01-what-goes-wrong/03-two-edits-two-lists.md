@@ -1,14 +1,8 @@
 # 01.03 Two edits, two lists
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: Ana adds milk, Ben adds eggs.
-- [ ] The phones now differ, marked "different lists".
+This page is coming.
 
 Next: When the signal is back, what should they show?
-
 
 ---
 

@@ -9,12 +9,12 @@ Same as in every structure chapter: the newest whole list wins and loses milk; a
 
 ![Title card: the first ideas. Send the whole list, or ask a server for a lock.](pictures/03-the-first-ideas-0-title.svg)
 
-## Idea 1: the newest whole copy wins <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+## Idea 1: the newest whole list wins <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 The first idea is simple. Each phone sends its whole list. The newest list replaces the other.
 We go on from page 01: Ana added milk, Ben added eggs, and the signal is back.
 
-### 1. Who has what <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 1. Who has what <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![Ana's phone shows bread and milk. Ben's phone shows bread and eggs.](pictures/03-the-first-ideas-1-who-has-what.svg)
 
@@ -24,7 +24,7 @@ We go on from page 01: Ana added milk, Ben added eggs, and the signal is back.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone saves its list, then it writes the time on it: a **time stamp**.
 
-### 2. The whole lists travel <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 2. The whole lists travel <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![Ana's phone sends her whole list to Ben. Ben's phone sends his whole list to Ana.](pictures/03-the-first-ideas-2-lists-travel.svg)
 
@@ -34,7 +34,7 @@ We go on from page 01: Ana added milk, Ben added eggs, and the signal is back.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a phone sends, then it sends the whole list, not only the change.
 
-### 3. Each phone compares the times <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 3. Each phone compares the times <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![Each phone puts the two lists on a time line. 7:00 is later than 6:00.](pictures/03-the-first-ideas-3-compare-times.svg)
 
@@ -46,7 +46,7 @@ We go on from page 01: Ana added milk, Ben added eggs, and the signal is back.
 
 Ana's list goes as a whole. Her milk was only on her list, so the milk goes with it.
 
-### 4. Milk is gone <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 4. Milk is gone <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![Both phones show bread and eggs. They match. But Ana's milk is gone, and nobody is told.](pictures/03-the-first-ideas-4-milk-is-gone.svg)
 

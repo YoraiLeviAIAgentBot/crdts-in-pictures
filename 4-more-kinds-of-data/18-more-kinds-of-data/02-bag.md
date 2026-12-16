@@ -1,15 +1,6 @@
 # 18.02 Bag (unique set)
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Each add has its own id, so two identical items can both stay.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: short page.
-
+This page is coming.
 
 ---
 

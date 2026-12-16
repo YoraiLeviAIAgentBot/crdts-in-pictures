@@ -84,4 +84,5 @@ python3 -m unittest tools/test_build.py
 
 - Render every changed picture and look at it. Compare it with the version before. A check that only reads the text is "not checked".
 - Ask a fresh reader, who did not make the page, to read it cold. Fix every place where they had to guess.
-- Then change "Status: not written yet." to "Status: written" and tick the checklist.
+- A page that is not written says only "This page is coming." Its plan is in the AGENTS.md of its folder, under "Plan for pages not written yet".
+- When the page is written, add "Status: written" under its title and take its plan out of that AGENTS.md. Never put a plan or a to-do list on a public page.

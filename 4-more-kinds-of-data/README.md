@@ -6,8 +6,6 @@ What other kinds of shared data exist (17 more: a chat log, a playlist, a grid, 
 
 - [Chapter 18: More kinds of shared data, in short](18-more-kinds-of-data/README.md)
 
-Part card picture: not drawn yet.
-
 The question this part leaves: If CRDTs do not fit, what else is there, and how do I choose?
 
 ---

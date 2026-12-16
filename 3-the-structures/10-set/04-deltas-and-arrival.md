@@ -13,11 +13,11 @@ The first ideas send the whole list. Now each phone sends only **what the person
 
 ### 1. Every action is a delta <img src="../../assets/badges/deltas.svg" height="28" alt="Deltas: send only the change">
 
-![Ana adds milk. Ben adds eggs. Ben deletes milk. Each action makes one small card.](pictures/04-deltas-and-arrival-1-every-action.svg)
+![Ana adds milk. Ben adds eggs. Later, when milk is on his list too, Ben deletes milk. Each action makes one small card.](pictures/04-deltas-and-arrival-1-every-action.svg)
 
-<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana adds milk. Ben adds eggs. Ben deletes milk. Each action makes one small card.
+<img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ana adds milk. Ben adds eggs. Later, when milk Ana#1 is on his list too, Ben deletes milk. Each action makes one small card.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards: "+ milk Ana#1", "+ eggs Ben#1" and "delete milk Ana#1". A delete goes out as a delete card, an envelope.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Three cards: "+ milk Ana#1", "+ eggs Ben#1" and "delete milk (names Ana#1)". A delete goes out as a delete card, an envelope. It names the card it removes, Ana#1. It has no id of its own.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person acts, then the phone writes one card with only that change. Add, delete and rename are all deltas.
 

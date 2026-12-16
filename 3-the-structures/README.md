@@ -32,8 +32,6 @@ Every structure chapter has the same 13 pages. Once you know the pattern, you ca
 - 12 The market
 - 13 Edge cases and recap
 
-Part card picture: not drawn yet.
-
 The question this part leaves: Are there more kinds than these eight?
 
 ---

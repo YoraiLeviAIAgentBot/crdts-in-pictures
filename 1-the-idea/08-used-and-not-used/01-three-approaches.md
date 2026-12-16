@@ -1,14 +1,8 @@
 # 08.01 Three approaches teams use
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: three tiles: a text CRDT where people type together; last writer wins per field with a simple relay server; a server decides, no CRDT.
-- [ ] Each tile names 2-3 products, with links in place.
+This page is coming.
 
 Next: Why would a team not use a CRDT?
-
 
 ---
 

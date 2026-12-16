@@ -1,13 +1,8 @@
 # 07.04 With and without the grey row
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frame 3, side by side: WITH the row, the card is ignored, milk stays gone; WITHOUT it, milk comes back.
+This page is coming.
 
 Next: Do grey rows pile up?
-
 
 ---
 

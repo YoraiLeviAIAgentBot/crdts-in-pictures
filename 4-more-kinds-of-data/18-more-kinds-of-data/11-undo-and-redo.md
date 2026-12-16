@@ -1,15 +1,6 @@
 # 18.11 Undo and redo
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Undo only my own changes; with others, undo is a new edit, not a rewind.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: full chapter later.
-
+This page is coming.
 
 ---
 

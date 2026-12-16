@@ -1,13 +1,8 @@
 # 07.07 Recap
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Say-it-back card: send what you did; merge the same way in any order; choose on purpose whose wish wins.
+This page is coming.
 
 Next: Who uses all this in real life? (to chapter 08)
-
 
 ---
 

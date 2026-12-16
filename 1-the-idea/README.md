@@ -13,8 +13,6 @@ Why do shared copies drift apart, and what are the ways to bring them back toget
 - [Chapter 07: Deletes leave a mark](07-deletes-leave-a-mark/README.md): It leaves the question: Who uses all this in real life?
 - [Chapter 08: Where CRDTs are used, and where teams choose not to](08-used-and-not-used/README.md): It leaves the question: What does the whole field look like?
 
-Part card picture: not drawn yet.
-
 The question this part leaves: How many kinds of data are there, and what rules does each have?
 
 ---

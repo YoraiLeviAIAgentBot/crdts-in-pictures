@@ -1,14 +1,8 @@
 # 17.07 Side by side
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] add wins vs remove wins vs keep both, on the same two edits, each on the same edits, differing rows highlighted, so the reader never compares in their head.
-- [ ] Then the recap tile: every option and its ending on pages Trip, Packing, Budget, with links.
+This page is coming.
 
 Next: Which rule should I pick?
-
 
 ---
 

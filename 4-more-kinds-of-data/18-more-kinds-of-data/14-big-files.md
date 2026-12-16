@@ -1,15 +1,6 @@
 # 18.14 Big files
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Stored by reference; never merged inside; last writer wins.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: short page.
-
+This page is coming.
 
 ---
 

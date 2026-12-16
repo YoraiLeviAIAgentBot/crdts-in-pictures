@@ -1,15 +1,6 @@
 # 18.10 Cursor position
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] A place in the text that stays put while others type.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: not checked.
-
+This page is coming.
 
 ---
 

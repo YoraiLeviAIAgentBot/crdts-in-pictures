@@ -1,13 +1,8 @@
 # 19.05 Versions side by side (siblings)
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] The shopping-cart merge from a database paper, linked.
+This page is coming.
 
 Next: And AI?
-
 
 ---
 

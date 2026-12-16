@@ -1,13 +1,8 @@
 # 06.02 Code decides at merge
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames: both cards arrive; the tie rule decides at once; nobody sees a clash.
+This page is coming.
 
 Next: What if we keep both and choose later?
-
 
 ---
 

@@ -1,14 +1,8 @@
 # 09.05 The eight rows of this book
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] The table with the 8 rows highlighted, each row linked to its chapter.
-- [ ] The other rows marked "Part 4".
+This page is coming.
 
 Next: Let's open the first row. (to chapter 10)
-
 
 ---
 

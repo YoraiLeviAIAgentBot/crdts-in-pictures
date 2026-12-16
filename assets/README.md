@@ -8,7 +8,7 @@ Every icon of the book is one file in [icons/](icons/). Change one file, run the
 
 | Icon | File name | What it means | Where it comes from | Used in |
 |---|---|---|---|---|
-| <img src="icons/newest-whole-wins.svg" height="40" alt="Newest whole copy wins"> | `newest-whole-wins` | **Newest whole copy wins**: the later whole copy replaces the other | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [newest-whole-wins.svg](badges/newest-whole-wins.svg) |
+| <img src="icons/newest-whole-wins.svg" height="40" alt="Newest whole list wins"> | `newest-whole-wins` | **Newest whole list wins**: the later whole copy replaces the other | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [newest-whole-wins.svg](badges/newest-whole-wins.svg) |
 | <img src="icons/keep-both.svg" height="40" alt="Keep both"> | `keep-both` | **Keep both**: both values stay, a person picks | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [deltas--keep-both.svg](badges/deltas--keep-both.svg) |
 | <img src="icons/add-wins.svg" height="40" alt="Add wins"> | `add-wins` | **Add wins**: an add beats a remove | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [deltas--add-wins.svg](badges/deltas--add-wins.svg) |
 | <img src="icons/remove-wins.svg" height="40" alt="Remove wins"> | `remove-wins` | **Remove wins**: a remove beats an add | from the lecture | [icon-legend.svg](pictures/icon-legend.svg), [deltas--remove-wins.svg](badges/deltas--remove-wins.svg) |
@@ -70,7 +70,7 @@ Each badge is built from [badges.json](badges.json) into [badges/](badges/). Use
 |---|---|---|
 | <img src="badges/the-setup.svg" height="28" alt="The setup"> | `the-setup` | `three-people` |
 | <img src="badges/all-the-options.svg" height="28" alt="All the options"> | `all-the-options` | `keeps-intent` |
-| <img src="badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins"> | `newest-whole-wins` | `newest-whole-wins` |
+| <img src="badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins"> | `newest-whole-wins` | `newest-whole-wins` |
 | <img src="badges/lock.svg" height="28" alt="A lock"> | `lock` | `lock` |
 | <img src="badges/server-order.svg" height="28" alt="A server sets the order"> | `server-order` | `server` |
 | <img src="badges/deltas.svg" height="28" alt="Deltas: send only the change"> | `deltas` | `delta-card` |

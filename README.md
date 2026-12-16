@@ -4,9 +4,9 @@ A picture book about how apps keep shared data in step when people edit at the s
 
 It is for people who are not engineers, and for juniors. You can read it after a lecture, or on your own.
 Each idea is a short story with Ana, Ben and Cara, three people who share one thing on their phones.
-"CRDT" is the name of one family of answers. You meet the word in chapter 03. You do not need it before.
+"CRDT" is the name of one family of answers. You meet the word on page 04 of chapter 10 Set. You do not need it before.
 
-Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written. The other pages are planned, not written yet.
+Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written. The other pages are coming.
 
 ## What is inside
 
@@ -18,9 +18,9 @@ Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written
 
 ## Three ways to read
 
-1. **Lecture path, about 40 minutes.** Read [Part 0](0-start-here/README.md), then chapters [01](1-the-idea/01-what-goes-wrong/README.md) to [07](1-the-idea/07-deletes-leave-a-mark/README.md), then chapter [10 Set](3-the-structures/10-set/README.md) only.
+1. **Lecture path.** Read [Part 0](0-start-here/README.md), then pages [01](3-the-structures/10-set/01-the-setup.md) to [08](3-the-structures/10-set/08-when-to-use-each.md) of chapter [10 Set](3-the-structures/10-set/README.md). These pages are written. The other chapters are coming.
 2. **Full path.** Read front to back, from [Part 0](0-start-here/README.md) to [Part 5](5-choosing/README.md).
-3. **"I need one structure."** Read [Part 0](0-start-here/README.md), chapters [01](1-the-idea/01-what-goes-wrong/README.md) to [03](1-the-idea/03-deltas-and-ids/README.md), then your one [structure chapter](3-the-structures/README.md). Each structure chapter stands alone.
+3. **"I need one structure."** Read [Part 0](0-start-here/README.md), then your one [structure chapter](3-the-structures/README.md). Each structure chapter stands alone.
 
 ## Contents
 
@@ -42,8 +42,8 @@ Status: being written. Part 0 and pages 01 to 08 of chapter 10 (Set) are written
   - [Chapter 02. Three ways to share an edit](1-the-idea/02-three-ways-to-share/README.md)
     <details><summary>Pages</summary>
 
-    - [01 Part card + the option tree](1-the-idea/02-three-ways-to-share/01-the-option-tree.md)
-    - [02 Way 1: the newest list wins](1-the-idea/02-three-ways-to-share/02-newest-list-wins.md)
+    - [01 The option tree](1-the-idea/02-three-ways-to-share/01-the-option-tree.md)
+    - [02 Way 1: newest whole list wins](1-the-idea/02-three-ways-to-share/02-newest-list-wins.md)
     - [03 What a server is](1-the-idea/02-three-ways-to-share/03-what-a-server-is.md)
     - [04 Way 2a: a lock](1-the-idea/02-three-ways-to-share/04-a-lock.md)
     - [05 Way 2b: a server sets the order](1-the-idea/02-three-ways-to-share/05-a-server-sets-the-order.md)

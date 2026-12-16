@@ -22,8 +22,6 @@ Seventeen more kinds of shared data, one short page each: a chat log, a playlist
 - [16 One setting for all](16-one-setting-for-all.md): "Scale all shapes" also hits a shape added at that moment.
 - [17 Sorted set, multi-map, places on a map, distinct counts](17-four-small-shapes.md): Four shapes in one page, a line each.
 
-Preview picture: not drawn yet.
-
 ---
 
 [Previous: Part 4: More kinds of shared data](../README.md) | [Contents](../README.md) | [Next: 01 Append-only log](01-append-only-log.md)

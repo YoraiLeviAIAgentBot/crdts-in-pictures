@@ -1,13 +1,8 @@
 # 07.02 Ben deletes milk
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frame 1: milk leaves Ben's screen; a faint grey row stays: "kept hidden, you don't see it".
+This page is coming.
 
 Next: What happens when an old card is late?
-
 
 ---
 

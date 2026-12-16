@@ -1,15 +1,8 @@
 # 03.05 The promise has a name
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: three phones, same cards, same list, with the word "convergence".
-- [ ] Then the word CRDT: "a way to store data so phones can combine changes by themselves".
-- [ ] The maths names in small print only.
+This page is coming.
 
 Next: Two cards about the same milk, which one counts? (to chapter 04)
-
 
 ---
 

@@ -1,14 +1,8 @@
 # 09.02 How to read one row
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] The set row, cut out and enlarged.
-- [ ] Learns: a dark cell = shipped; a light cell = research only; an empty cell = makes no sense.
+This page is coming.
 
 Next: How do I read a column?
-
 
 ---
 

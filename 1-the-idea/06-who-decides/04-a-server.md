@@ -1,13 +1,8 @@
 # 06.04 A server decides
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames: both cards go to the server; it keeps the first and refuses the second; Ben's phone shows his edit jump back.
+This page is coming.
 
 Next: Can a person decide?
-
 
 ---
 

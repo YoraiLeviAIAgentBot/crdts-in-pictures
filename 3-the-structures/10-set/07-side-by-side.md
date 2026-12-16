@@ -7,11 +7,11 @@ Status: written
 Some rules sound alike. Here each pair runs on the same edits, next to each other.
 The amber box marks the row where the endings differ.
 
-## Pair 1: newest whole copy wins, and last writer wins <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
+## Pair 1: newest whole list wins, and last writer wins <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
 
 Both rules say "the later one wins". But one compares whole lists, and the other compares items.
 
-### 1. The same edits <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 1. The same edits <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![Every phone starts with bread, milk and eggs. Offline, Ana adds milk at 6:00, Ben deletes milk at 7:00, Cara adds jam at 8:00.](pictures/07-side-by-side-whole-vs-item-1-the-edits.svg)
 
@@ -21,7 +21,7 @@ Both rules say "the later one wins". But one compares whole lists, and the other
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two rules run on the same edits, then any difference comes from the rule.
 
-### 2. What travels, and what each phone decides <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 2. What travels, and what each phone decides <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![On the left, three whole lists travel. Cara's list, from 8:00, is the newest, so it replaces the other two. On the right, three cards travel. For milk, Ben's 7:00 delete is later than Ana's 6:00 add.](pictures/07-side-by-side-whole-vs-item-2-what-travels.svg)
 
@@ -31,7 +31,7 @@ Both rules say "the later one wins". But one compares whole lists, and the other
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a rule compares whole lists, then one list wins. If it compares items, then each item has its own winner.
 
-### 3. The endings <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole copy wins">
+### 3. The endings <img src="../../assets/badges/newest-whole-wins.svg" height="28" alt="Newest whole list wins">
 
 ![Left: every phone shows bread, milk, eggs and jam. Right: every phone shows bread, eggs and jam. Only the milk row differs.](pictures/07-side-by-side-whole-vs-item-3-the-endings.svg)
 
@@ -46,15 +46,15 @@ Why does milk stay on the left? Cara's list still had milk on it. She never saw 
 
 ## Pair 2: remove wins, and last writer wins <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins"> <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Deltas > Last writer wins">
 
-On page 06, both rules ended the same: milk gone. Now one thing changes. Ana adds milk later, at 9:00.
+On page 06, both rules ended the same: milk gone. Now one thing changes. The cards are the same, but Ana makes her card Ana#2 later, at 9:00.
 
-### 1. New edits: Ana adds milk last <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
+### 1. The same cards, one new time: Ana adds milk last <img src="../../assets/badges/deltas--remove-wins.svg" height="28" alt="Deltas > Remove wins">
 
 ![Every phone starts with bread, milk and eggs. Offline, Ben deletes milk at 7:00, Cara adds jam at 8:00, Ana adds milk at 9:00.](pictures/07-side-by-side-remove-vs-last-1-the-edits.svg)
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Every phone starts with bread, milk and eggs. Offline, Ben deletes milk at 7:00, Cara adds jam at 8:00, Ana adds milk at 9:00.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The same three cards travel for both rules: "delete milk Ana#1" at 7:00, "+ jam Cara#1" at 8:00, "+ milk Ana#2" at 9:00.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** The same three cards travel for both rules: "delete milk (names Ana#1)" at 7:00, "+ jam Cara#1" at 8:00, "+ milk Ana#2" at 9:00.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If only the times change, then a rule that reads the times may end differently.
 
@@ -77,9 +77,9 @@ All the options of page 02, on the same edits as page 06: Ana adds milk at 6:00,
 
 | Option | Ending on our list |
 |---|---|
-| Newest whole copy wins | Cara's whole list wins. Milk stays. Ben's delete is lost. |
+| Newest whole list wins | Cara's whole list wins. Milk stays. Ben's delete is lost. |
 | A lock | Nobody can edit while offline. There is no clash. |
-| A server sets the order | The edits wait for a signal. The server's numbers decide. |
+| A server sets the order | The edits wait for a signal. Milk follows the server's order. |
 | Add wins | Milk stays: Ana's new milk. Jam stays. |
 | Remove wins | Milk is gone, also Ana's new milk. Jam stays. |
 | Last writer wins | Milk is gone: 7:00 is later than 6:00. Jam stays. |

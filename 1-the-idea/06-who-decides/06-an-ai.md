@@ -1,14 +1,8 @@
 # 06.06 An AI decides
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] One picture: a model reads both and writes a choice.
-- [ ] Text: only research so far; in merge-conflict studies the best models match people a bit over half the time (links in place, marked "search only").
+This page is coming.
 
 Next: What if nobody decides?
-
 
 ---
 

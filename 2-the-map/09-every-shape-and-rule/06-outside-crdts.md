@@ -1,14 +1,8 @@
 # 09.06 The strip outside CRDTs
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] The small strip under the table: operational transform, consensus, server order, git merge.
-- [ ] Linked to chapter 19.
+This page is coming.
 
 Next: (to chapter 10)
-
 
 ---
 

@@ -136,7 +136,8 @@ def phone_h(n, foot=False):
 
 def phone(x, y, who, rows, w=220, col=None, offline=False, title=None):
     """A phone screen: what the person SEES. rows: (text, style). Styles:
-    n normal; h new (amber); g gone (red dashed, the text in red); x struck through; d grey, disabled (spinner).
+    n normal; h new (amber); g gone (red dashed, the text in red); x struck through; d grey, disabled (spinner);
+    q not known yet (grey dotted outline, grey text).
     Returns (svg, height)."""
     col = col or PEOPLE.get(who, GREY)
     h = phone_h(len(rows), offline)
@@ -145,11 +146,11 @@ def phone(x, y, who, rows, w=220, col=None, offline=False, title=None):
     s += T(title or (who + "'s phone"), x + w / 2, y + 29, 21, "#fff", True, "middle")
     for i, (t, st) in enumerate(rows):
         yy = y + 50 + i * ROW_H
-        fill = {"h": AMB_FILL, "g": "#fff", "x": "#fbe3e0", "d": "#e3e5e8"}.get(st, ROW_FILL)
-        stroke = {"h": AMB, "g": RED, "x": RED, "d": "#aeb3ba"}.get(st, LIGHT)
-        dash = ' stroke-dasharray="6 4"' if st == "g" else ""
+        fill = {"h": AMB_FILL, "g": "#fff", "x": "#fbe3e0", "d": "#e3e5e8", "q": "#fff"}.get(st, ROW_FILL)
+        stroke = {"h": AMB, "g": RED, "x": RED, "d": "#aeb3ba", "q": GREY_ROW}.get(st, LIGHT)
+        dash = {"g": ' stroke-dasharray="6 4"', "q": ' stroke-dasharray="2 5"'}.get(st, "")
         s += f'<rect x="{x+12}" y="{yy}" width="{w-24}" height="{ROW_H-8}" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="2.5"{dash}/>'
-        tc = RED if st in "gx" else (GREY if st == "d" else INK)
+        tc = RED if st in "gx" else (GREY if st in "dq" else INK)
         s += T(t, x + 24, yy + 25, 21, tc, st in "hb")
         if st == "x":
             s += f'<line x1="{x+20}" y1="{yy+17}" x2="{x+w-20}" y2="{yy+17}" stroke="{RED}" stroke-width="3"/>'
@@ -163,14 +164,23 @@ def phone(x, y, who, rows, w=220, col=None, offline=False, title=None):
 
 
 def holds(x, y, w, cards, label="holds"):
-    """What a phone holds: a light teal box with the layer icon and its cards, one per line. Returns (svg, height)."""
-    h = 44 + 40 * len(cards)
+    """What a phone holds: a light teal box with the layer icon and its cards, one per line. Returns (svg, height).
+    A card too long for one line is drawn as a taller card with two lines."""
+    rows, cy = [], y + 42
+    for c in cards:
+        t, col = c[0], c[1]
+        if tw(t, 19) > w - 44 and " (" in t:
+            a, b = t.split(" (", 1)
+            rows.append(f'<rect x="{x+10:.0f}" y="{cy:.0f}" width="{w-20:.0f}" height="56" rx="17" fill="{col}"/>'
+                        + T(a, x + w / 2, cy + 23, 19, "#fff", True, "middle") + T("(" + b, x + w / 2, cy + 46, 19, "#fff", True, "middle"))
+            cy += 62
+        else:
+            rows.append(chip(x + 10, cy, t, col, 19, w - 20)[0])
+            cy += 40
+    h = cy - y + 2
     s = panel(x, y, w, h, CARA, TEAL_FILL, sw=2, rx=10)
     s += use("what-phones-send", x + 8, y + 7, 28, 28) + T(label, x + 42, y + 29, 20, CARA, True)
-    for i, c in enumerate(cards):
-        t, col = c[0], c[1]
-        s += chip(x + 10, y + 42 + 40 * i, t, col, 19, w - 20)[0]
-    return s, h
+    return s + "".join(rows), h
 
 
 def timeline(x, y, w, start, end, acts):

@@ -6,8 +6,6 @@ Every term once, alphabetical, each with its icon, one plain line, and a link to
 
 - [01 Words](01-all-the-words.md): Every term once, alphabetical, each with its icon, one plain line, and a link to the page where it is first drawn.
 
-Preview picture: not drawn yet.
-
 ---
 
 [Previous: 01 A worked design](../22-a-worked-design/01-a-board-of-nested-cards.md) | [Contents](../README.md) | [Next: 01 Words](01-all-the-words.md)

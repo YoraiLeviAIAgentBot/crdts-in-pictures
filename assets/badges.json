@@ -1,7 +1,7 @@
 [
  {"id": "the-setup", "label": "The setup", "icon": "three-people", "colour": "#555b66"},
  {"id": "all-the-options", "label": "All the options", "icon": "keeps-intent", "colour": "#555b66"},
- {"id": "newest-whole-wins", "label": "Newest whole copy wins", "icon": "newest-whole-wins", "colour": "#0d9488"},
+ {"id": "newest-whole-wins", "label": "Newest whole list wins", "icon": "newest-whole-wins", "colour": "#0d9488"},
  {"id": "lock", "label": "A lock", "icon": "lock", "colour": "#c0392b"},
  {"id": "server-order", "label": "A server sets the order", "icon": "server", "colour": "#686879"},
  {"id": "deltas", "label": "Deltas: send only the change", "icon": "delta-card", "colour": "#2f9e44"},
@@ -14,7 +14,7 @@
  {"id": "deltas--biggest-wins", "label": "Biggest wins", "parent": "Deltas", "icon": "biggest-wins", "colour": "#0d9488"},
  {"id": "deltas--adds-up", "label": "Adds up", "parent": "Deltas", "icon": "adds-up", "colour": "#2563eb"},
  {"id": "deltas--bounded", "label": "Bounded", "parent": "Deltas", "icon": "bounded", "colour": "#b87820"},
- {"id": "tie-break", "label": "Tie-break: lowest name wins", "icon": "lowest-id-wins", "colour": "#555b66"},
+ {"id": "tie-break", "label": "Tie-break: lowest id wins", "icon": "lowest-id-wins", "colour": "#555b66"},
  {"id": "hidden-row", "label": "Hidden row", "icon": "tombstone", "colour": "#8a8f98"},
  {"id": "a-person-decides", "label": "A person decides", "icon": "person-decides", "colour": "#2563eb"},
  {"id": "the-app-decides", "label": "The app decides", "icon": "app-decides", "colour": "#0d9488"},

@@ -1,15 +1,6 @@
 # 18.17 Sorted set, multi-map, places on a map, distinct counts
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Four shapes in one page, a line each.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: short page.
-
+This page is coming.
 
 ---
 

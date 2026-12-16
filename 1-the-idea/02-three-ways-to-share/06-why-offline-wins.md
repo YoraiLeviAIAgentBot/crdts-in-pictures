@@ -1,14 +1,8 @@
 # 02.06 Why offline wins
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: plane, lift, weak signal.
-- [ ] Learns: real people edit without a signal, so phones must edit first and combine later.
+This page is coming.
 
 Next: How do phones combine changes without losing any? (to chapter 03)
-
 
 ---
 

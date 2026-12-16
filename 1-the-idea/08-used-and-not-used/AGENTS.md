@@ -25,4 +25,31 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 - Say "delete card" (an envelope) everywhere. Never "delete note".
 - The word "tombstone" appears only in small print, once, after the reader understands the grey row.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole copy wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+
+## Plan for pages not written yet
+
+The public pages below say only "This page is coming." Their plan lives here. When you write a page, take its plan out of this file.
+
+### 01-three-approaches.md
+
+What this page must show:
+
+- [ ] Picture: three tiles: a text CRDT where people type together; last writer wins per field with a simple relay server; a server decides, no CRDT.
+- [ ] Each tile names 2-3 products, with links in place.
+
+### 02-why-some-say-no.md
+
+What this page must show:
+
+- [ ] Two quotes linked in place: a design tool that calls its own scheme "not a true CRDT"; a canvas tool that says general CRDTs do not fit canvas data.
+
+### 03-when-you-need-none.md
+
+What this page must show:
+
+- [ ] Picture: one writer at a time, or always online: a lock or a server is enough.
+
+### README.md
+
+Preview picture: not drawn yet.

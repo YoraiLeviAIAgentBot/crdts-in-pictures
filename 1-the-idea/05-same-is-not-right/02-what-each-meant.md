@@ -1,13 +1,8 @@
 # 05.02 What each person meant
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: Ana's thought bubble "keep milk", Ben's "no old milk", next to the clash.
+This page is coming.
 
 Next: Can a rule know what people meant?
-
 
 ---
 

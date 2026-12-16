@@ -1,15 +1,8 @@
 # 03.01 Every action is a delta
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: three cards: "+ milk Ana#1", "delete milk Ana#1", "rename".
-- [ ] Learns: a delta is only the change.
-- [ ] Every action makes one.
+This page is coming.
 
 Next: How does a phone tell two cards apart?
-
 
 ---
 

@@ -1,19 +1,8 @@
 # 12.09 A server sets the order
 
-Status: not written yet.
-
-This page repeats a page of every structure chapter. When it is written, it gets the "Seen it? Skip" badge,
-a one-line summary for this structure, and a jump link to the next page you must read. If it has a twist for
-this structure, it loses the badge and gets a "New here" line instead.
-
-## What this page must show
-
-- [ ] Part card.
-- [ ] Frames: both cards go to the server; it numbers them (or refuses one: the later number wins); every phone follows.
-- [ ] What it costs: a connection to settle.
+This page is coming.
 
 Next: Do deletes cause trouble here?
-
 
 ---
 

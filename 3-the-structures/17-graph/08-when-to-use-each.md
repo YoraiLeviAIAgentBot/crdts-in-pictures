@@ -1,13 +1,8 @@
 # 17.08 When to use each
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] One small walked scene per rule: add wins = a wiki; remove wins = a page removed for privacy; keep both = notes that matter, all on pages Trip, Packing, Budget, with links.
+This page is coming.
 
 Next: Is there a way with no tie rule at all?
-
 
 ---
 

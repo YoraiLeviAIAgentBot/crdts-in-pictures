@@ -1,17 +1,8 @@
 # 02.04 Way 2a: a lock
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Frames 1-3: 1 Ana taps "add milk"
-- [ ] 2 a "may I edit?" bubble goes to the server and never arrives (plane)
-- [ ] 3 the button stays grey with a spinner.
-- [ ] Rule: If you cannot reach the server, then you cannot edit.
-- [ ] It never clashes, but nobody works offline.
+This page is coming.
 
 Next: Is there a way to keep the server and still edit?
-
 
 ---
 

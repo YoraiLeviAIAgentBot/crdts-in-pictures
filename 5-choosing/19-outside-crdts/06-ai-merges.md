@@ -1,13 +1,8 @@
 # 19.06 AI merges
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Research only; numbers linked, marked "search only".
+This page is coming.
 
 Next: How do I choose? (to chapter 20)
-
 
 ---
 

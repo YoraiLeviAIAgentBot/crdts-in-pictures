@@ -1,14 +1,8 @@
 # 01.02 Offline is normal
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Picture: Ana on a plane, Ben in a tunnel, the phones still edit; an outbox on each phone holds the changes.
-- [ ] Learns: you can edit without a signal; changes wait.
+This page is coming.
 
 Next: What happens when both edit?
-
 
 ---
 

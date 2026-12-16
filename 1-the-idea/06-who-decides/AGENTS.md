@@ -25,4 +25,62 @@ Read the root [AGENTS.md](../../AGENTS.md) and this part's [AGENTS.md](../AGENTS
 - Say "delete card" (an envelope) everywhere. Never "delete note".
 - The word "tombstone" appears only in small print, once, after the reader understands the grey row.
 - Add Cara where her own clashing change adds value.
-- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole copy wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+- Number the ways as in the option tree of chapter 02, everywhere: 1 newest whole list wins; 2a a lock; 2b a server sets the order; 3 deltas, then a tie rule.
+
+## Plan for pages not written yet
+
+The public pages below say only "This page is coming." Their plan lives here. When you write a page, take its plan out of this file.
+
+### 01-seven-answers.md
+
+What this page must show:
+
+- [ ] Picture: seven tiles: code, at merge; code, at read time; a server; a person; an AI; nobody (the clash stays visible); before the write (agree first).
+
+### 02-code-at-merge.md
+
+What this page must show:
+
+- [ ] Frames: both cards arrive; the tie rule decides at once; nobody sees a clash.
+
+### 03-code-when-you-look.md
+
+What this page must show:
+
+- [ ] Frames: the phone keeps both cards; a small rule picks which one to show.
+
+### 04-a-server.md
+
+What this page must show:
+
+- [ ] Frames: both cards go to the server; it keeps the first and refuses the second; Ben's phone shows his edit jump back.
+
+### 05-a-person.md
+
+What this page must show:
+
+- [ ] Frames: milk shows a clash mark: "Ben removed this, Ana added it again"; buttons "keep" and "remove"; Ana taps "keep"; all phones follow.
+
+### 06-an-ai.md
+
+What this page must show:
+
+- [ ] One picture: a model reads both and writes a choice.
+- [ ] Text: only research so far; in merge-conflict studies the best models match people a bit over half the time (links in place, marked "search only").
+
+### 07-nobody.md
+
+What this page must show:
+
+- [ ] Frames: both versions stay as "siblings" until someone acts (a real database does this, linked).
+
+### 08-agree-first.md
+
+What this page must show:
+
+- [ ] Two small walks: the lock (from 02.3); a vote (3 of 5 servers must say yes).
+- [ ] Rule: If most servers agree first, then there is no clash, but you need most servers up.
+
+### README.md
+
+Preview picture: not drawn yet.

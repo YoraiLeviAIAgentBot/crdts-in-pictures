@@ -1,15 +1,6 @@
 # 18.05 Rich text: bold, links
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Formatting that survives typing at the edges.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: full chapter later.
-
+This page is coming.
 
 ---
 

@@ -1,15 +1,6 @@
 # 18.13 Priority queue
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] The most urgent item comes out first.
-- [ ] A picture of the shape
-- [ ] One everyday example
-- [ ] Its rule or rules as "If
-- [ ] Status in the plan: research only.
-
+This page is coming.
 
 ---
 

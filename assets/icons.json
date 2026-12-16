@@ -1,7 +1,7 @@
 [
  {
   "id": "newest-whole-wins",
-  "meaning": "Newest whole copy wins: the later whole copy replaces the other",
+  "meaning": "Newest whole list wins: the later whole list replaces the other",
   "tile": "dark",
   "new": false
  },
@@ -277,7 +277,7 @@
  },
  {
   "id": "clash",
-  "meaning": "A clash: two changes hit the same item",
+  "meaning": "A clash: two changes to one item, learned in a different order",
   "tile": "light",
   "new": true
  },

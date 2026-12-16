@@ -1,14 +1,8 @@
 # 04.04 Other clocks
 
-Status: not written yet.
-
-## What this page must show
-
-- [ ] Three small tiles: wall clock; a counter clock ("one more than anything I have seen", named Lamport clock in small print); a mix of both (hybrid clock).
-- [ ] Each with who uses it, linked in place.
+This page is coming.
 
 Next: What if two cards have the same time?
-
 
 ---
 
