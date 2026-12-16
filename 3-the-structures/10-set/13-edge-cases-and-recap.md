@@ -32,7 +32,7 @@ A list that shows rice twice is a different kind of data, a bag. A page in [Part
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a person adds a thing after they saw its delete, then every rule keeps the new add.
 
-Why does remove wins keep it too? Remove wins reads the has-seen list of [page 06](06-each-rule.md). If the add's has-seen list includes the delete, then the add stays. Ben#7 has seen Ben's cards up to Ben#7. That includes Ben#6, the delete. Ana's milk on page 06 had seen only up to Ben#1, so it went.
+Why does remove wins keep it too? Remove wins reads the has-seen list of [page 06](06-each-rule.md). If an add of the same item has a has-seen list that includes the delete, then that add stays. Ben#7 has seen Ben's cards up to Ben#7. That includes Ben#6, the delete. Ana's milk on page 06 had seen only up to Ben#1, so it went.
 
 One textbook set does not allow this: the **two-phase set** (**2P-Set**) of page [07](07-side-by-side.md). In a 2P-Set, a thing that was deleted can never be added again. There, Ben#7 would not bring rice back.
 
