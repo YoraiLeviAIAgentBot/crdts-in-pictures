@@ -88,7 +88,7 @@ This is the **state-based CRDT**, also called a **CvRDT** (convergent replicated
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a plain merge keeps every item on any list, then a deleted item comes back while another list still has it.
 
-The fix is a mark for each delete, kept inside the state. The grey row is a **tombstone**. With one list of added items and one list of deleted items, the state is a **2P-Set**. With a mark for each card id, it is an **OR-Set** state. The merge then keeps the marks too. The story is on [07.00 Deletes come back](../07-deletes-leave-a-mark/00-core.md).
+The fix is a mark for each delete, kept inside the state, for example a hidden row "milk: deleted". This mark is a **tombstone**. The picture above has none, which is why milk comes back. With one list of added items and one list of deleted items, the state is a **2P-Set**. With a mark for each card id, it is an **OR-Set** state. The merge then keeps the marks too. The story is on [07.00 Deletes come back](../07-deletes-leave-a-mark/00-core.md).
 
 ### 8. The cost: the whole list travels <img src="../../assets/badges/merge-whole.svg" height="28" alt="Merge the whole lists">
 
