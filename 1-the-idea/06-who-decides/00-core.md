@@ -4,7 +4,7 @@
 
 Status: written
 
-About 10 minutes at speaking speed (measured: 11.4).
+About 10 minutes at speaking speed (measured: 12.2).
 
 This page answers one question. Two cards clash. Who decides which one wins? There are seven answers. Real systems use all seven. You learn five official words on the way: **multi-value register**, **sibling**, **G-Counter**, **consensus** and **quorum**. The first three answers carry the main idea. The other four are "other answers".
 
@@ -15,8 +15,8 @@ Ana, Ben and Cara share one shopping list. Each change is a small card, an **ope
 Every answer below settles the same clash. You can compare them.
 
 1. Ana adds milk. Her card is "+ milk Ana#1". Ben sees it.
-2. Ben has no signal. He deletes milk. His card is "delete milk Ben#2 (names Ana#1)". It is 7:00.
-3. Ana also has no signal. She does not know about Ben's delete. At 6:00 she adds milk again: "+ milk Ana#2".
+2. Ana also has no signal. She does not know about Ben's delete. At 6:00 she adds milk again: "+ milk Ana#2".
+3. Ben has no signal either. At 7:00 he deletes milk. His card is "delete milk Ben#2 (names Ana#1)".
 4. The signal comes back. Both cards travel. Ben did not see Ana#2. Ana did not see Ben#2.
 
 Ben wants no milk. Ana wants milk. The phones must pick. Page [05.03](../05-same-is-not-right/03-a-rule-is-a-choice.md) showed three rules on this clash. They are answer 1 here.
@@ -47,9 +47,9 @@ The code can use one of these rules. They are the main three clash rules of the 
 
 - **Last writer wins** (**LWW**). The later time wins. Ben's delete at 7:00 is later than Ana's add at 6:00. Milk goes. On one value, this is an **LWW register**. It fits a field where the newest value is the right one, like a name. It loses Ana's add. Clocks that are wrong make it pick wrongly ([04.03](../04-the-clock/03-wrong-clocks.md)).
 - **Add wins**. A delete removes only the cards it names. It names Ana#1, so Ana#2 stays. Milk stays. This is an **add-wins set**, also **OR-Set**. It fits a list where losing an add is worse than keeping an item.
-- **Remove wins**. A delete also removes every add that did not see it. Ana#2 did not see Ben#2, so it goes. Milk goes. This is a **remove-wins set**. It fits a list where a ghost item is worse than a missing one.
+- **Remove wins**. A delete also removes every add that did not see it. Each add card carries a has-seen list ([05.03](../05-same-is-not-right/03-a-rule-is-a-choice.md)). Ana#2 did not see Ben#2, so it goes. Milk goes. This is a **remove-wins set**. It fits a list where a ghost item is worse than a missing one.
 
-One more rule fits numbers: **merge the values**. Say the list holds a count of cans. Ana adds 2 and Ben adds 3 at the same time. The rule does not pick a winner. It adds them: 5. A counter that only goes up, built this way, is a **G-Counter**. The rule is: If two counts clash, then add what each phone added. This fits a count, never a name.
+One more rule fits numbers: **merge the values**. Say the list holds a count of cans. Ana adds 2 and Ben adds 3 at the same time. The rule does not pick a winner. It adds them: 5. A counter that only goes up, built this way, is a **G-Counter**. Each phone keeps its own count. A merge takes each phone's highest count, then sums them. So a card that arrives twice is not counted twice. The rule is: If two counts clash, then sum each phone's highest count. This fits a count, never a name.
 
 You can walk each rule frame by frame on [10.06 Each rule, walked through](../../3-the-structures/10-set/06-each-rule.md).
 
@@ -63,7 +63,7 @@ You can walk each rule frame by frame on [10.06 Each rule, walked through](../..
 
 Take a value that holds one thing, like "who buys milk". Ana writes Ana. Ben writes Ben. Neither saw the other. A register that keeps both until someone writes again is a **multi-value register**. Each kept value is a **sibling**. The phone shows one sibling by a read rule, for example the lowest id. Others stay stored. Nothing is lost. This fits data where no winner is safe. It costs space, and the read rule is still a choice.
 
-Real systems: a Dynamo-style shopping cart is said to keep both versions. Not checked.
+Answer 6 uses the same multi-value register. In both answers the register holds both siblings. The only difference is who shows them. In answer 2, a read rule picks one. In answer 6, the app gets all of them.
 
 ## Answer 3. A server decides <img src="../../assets/badges/server-rejects.svg" height="28" alt="Server rejects">
 
@@ -85,7 +85,7 @@ This needs a signal. A phone with no signal cannot know the result. It fits a ti
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards clash, then the phones show both and ask a person.
 
-It fits a thing that is rare and costly, like two edits of one contract paragraph. It costs a person's time. Until she acts, the phones show the clash. Git asks the person in this way when two edits of a line clash. Not checked here.
+It fits a thing that is rare and costly, like two edits of one contract paragraph. It costs a person's time. Until she acts, the phones show the clash. Git does this when two edits of a line clash. It stops and shows both sides with conflict markers, and the person chooses.
 
 ### Answer 5. An AI decides
 
@@ -95,13 +95,13 @@ It fits a thing that is rare and costly, like two edits of one contract paragrap
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards clash, then a model reads both and writes a choice, which a person can still change.
 
-Studies of merge conflicts say the best models match a person a bit over half of the time. Search only, not checked. So the choice needs a person to check it. It fits clashes that are many and low in cost.
+An AI can propose a merge. A person should check it. It fits clashes that are many and low in cost.
 
 ### Answer 6. Nobody decides: the clash stays visible
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Milk shows twice, or as "milk (two versions)". The list does not hide it.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send">  **The phones hold and send:** Each phone keeps both versions as siblings, and shows them. Unlike answer 2, no read rule hides one. A database that does this is Riak, which hands the app all siblings on a read. Not checked.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send">  **The phones hold and send:** Each phone keeps both versions as siblings, and hands them all to the app. Unlike answer 2, no read rule hides one. The app merges them. In the Dynamo paper (2007), the shopping cart works like this: the store returns all clashing versions, and the app merges them as a union. So a removed item can come back. This is from the Dynamo paper, 2007; no link, not checked here. Riak does it when sibling mode is on (allow_mult). Its default is last writer wins. Not checked.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards clash, then every phone shows both until someone writes a new value.
 
@@ -111,11 +111,11 @@ It fits an app that has its own way to merge. It costs the reader of the data: e
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** A short wait before a change counts. With no signal to the servers, you cannot write.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send">  **The phones hold and send:** Five servers hold the list. A card counts when 3 of the 5 say yes. This majority is a **quorum**. The servers agree on one order of cards. This is **consensus**. Ben's delete and Ana#2 can never both count in two orders.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send">  **The phones hold and send:** Five servers hold the list. A card counts when 3 of the 5 say yes. This majority is a **quorum**. Any two groups of 3 out of 5 share at least one server, so two groups cannot agree on different orders. The servers agree on one order, so every phone applies Ana#2 and Ben's delete in the same order. This is **consensus**. It still works if a minority of servers is down.
 
-<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If most servers agree first, then there is no clash. But you need most servers up.
+<img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If most servers agree first, then the shared order settles the clash. But you need most servers up.
 
-This is the way of [5-choosing](../../5-choosing/00-core.md): no clash, no offline writes. It fits a bank balance.
+This is the way of [5-choosing](../../5-choosing/00-core.md): one shared order, no offline writes. It fits a bank balance.
 
 ## What to remember
 
@@ -141,7 +141,19 @@ Answer: It keeps both clashing values, as siblings.
 
 Answer: The server must see the card first. A phone with no signal cannot reach it.
 
-**Question 4.** Which answer needs a person, and which needs most servers up?
+**Question 4.** Answers 2 and 6 both hold two siblings. What is the difference?
+
+Answer: Only who shows them. In answer 2 a read rule picks one. In answer 6 the app gets all of them.
+
+**Question 5.** Ana's phone gets Ben's count of 3 twice. Why does a G-Counter not count 6?
+
+Answer: A merge takes each phone's highest count, then sums. Ben's highest is 3, so it counts once.
+
+**Question 6.** Why can two groups of 3 out of 5 servers not agree on different orders?
+
+Answer: Any two such groups share at least one server. That server cannot say yes to two orders.
+
+**Question 7.** Which answer needs a person, and which needs most servers up?
 
 Answer: Answer 4 needs a person. Answer 7 needs most servers up.
 
