@@ -4,7 +4,7 @@
 
 Status: written
 
-About 12 minutes at speaking speed (measured: 12.0).
+About 12 minutes at speaking speed (measured: 12.2).
 
 This page is the short way through the Set chapter. It tells one story, step by step: who does what, and what each phone shows. At the end you know the three clash rules and when to pick each. Every step links to the full page, where it is walked frame by frame.
 
@@ -50,7 +50,7 @@ Each phone keeps its cards in an outbox. A phone that gets a card says "got it" 
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards say different things about one item, then a clash rule must decide.
 
-Ana made her card without seeing Ben's, and Ben made his without seeing Ana's. Such cards are **concurrent**. Concurrent cards about one item are a **conflict**. This book calls it a **clash**. Jam is not part of it: nobody else touched jam.
+Ana made her card without seeing Ben's, and Ben made his without seeing Ana's. Such cards are **concurrent**. Concurrent cards about one item are a clash, a **conflict** in papers ([04.01](../../1-the-idea/04-the-clock/01-last-to-arrive.md) names them). Jam is not part of it: nobody else touched jam.
 Two adds of the same thing are no clash: a set shows the thing once. [Page 05](05-the-clash.md) walks this with Cara's question: one milk or two?
 
 ### 5. The signal comes back
@@ -121,7 +121,7 @@ All phones agree in every row. But each row keeps a different wish. A team must 
 - **Remove wins:** pick it when a delete must hold against people who did not know about it. The owner deletes Dan from the members list at 9:00. Ben, offline, gives Dan a task at 9:30, which adds Dan again. With add wins, Dan would be back in and could see the list. That is a leak. Apps use remove wins for access and for private data.
 - **Last writer wins:** pick it when the latest decision is the truest one. Ben adds butter at 6:00. Ana buys butter and deletes it at 7:00. Her delete is the later decision, so butter is gone. This needs clocks that are right: a phone clock two hours fast would win.
 
-Next: What does a team do first when it sets up the list?
+Next: A CRDT fits a shared set. When is a CRDT the wrong tool, and how does a team choose?
 
 ---
 

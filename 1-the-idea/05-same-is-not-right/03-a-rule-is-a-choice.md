@@ -23,7 +23,7 @@ Here are three rules on the same three cards from page 01. Each rule is walked f
 - **Remove wins** reads the delete card as "no milk". It removes the milk card it names. It also removes every milk add made without knowing about the delete. Milk goes.
 - **Last writer wins** compares the times for milk. Ben's delete at 7:00 is later than Ana's add at 6:00. Milk goes.
 
-How does remove wins know that Ana did not know? Each add card carries a **has seen** list. It holds, for each writer, the last id the writer's phone had seen. This is the **version vector** of [chapter 04, page 04](../04-the-clock/04-other-clocks.md).
+How does remove wins know that Ana did not know? Each phone keeps a **has seen** list, and each add card carries a copy of it. It holds, for each writer, the last id the writer's phone had seen. This is the **version vector** of [chapter 04, page 04](../04-the-clock/04-other-clocks.md).
 "+ milk Ana#2" has seen Ana#2 and Ben#1: Ben's cards up to Ben#1. Ben's delete is Ben#2, so it is not on the list.
 The rule: If the add's has-seen list includes the delete, then the add stays. Else the delete removes it too. Here the delete removes Ana#2.
 

@@ -17,11 +17,11 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: The reader needs to know how to read the book and who is who.
 - Official words: a list of the words the book teaches
 - Pages, in reading order:
-  - [01 How to read this book](0-start-here/01-how-to-read.md): 5.1 min
+  - [01 How to read this book](0-start-here/01-how-to-read.md): 5.4 min
   - [02 Meet Ana, Ben and Cara](0-start-here/02-meet-ana-ben-and-cara.md): 2.5 min
   - [03 The picture key: what each icon and badge means](0-start-here/03-the-picture-key.md): 6.3 min
-  - [04 The words: plain word and official term](0-start-here/04-the-words.md): 5.7 min
-- Measured: **19.7 min**
+  - [04 The words: plain word and official term](0-start-here/04-the-words.md): 6.2 min
+- Measured: **20.5 min**
 - Note: Budget in the plan: 5 min. The four pages measure far more; the picture key (03) and the word list (04) are the long ones.
 
 ### Rung 1. Copies drift apart
@@ -42,12 +42,12 @@ Budget for the core: 207 minutes (3.5 hours).
 - Official words: last-writer-wins on the whole document, lock, server order
 - Pages, in reading order:
   - [02.01 The option tree](1-the-idea/02-three-ways-to-share/01-the-option-tree.md): 4.8 min
-  - [02.02 Way 1: send the whole list](1-the-idea/02-three-ways-to-share/02-newest-list-wins.md): 10.5 min
+  - [02.02 Way 1: send the whole list](1-the-idea/02-three-ways-to-share/02-newest-list-wins.md): 9.9 min
   - [02.03 What a server is](1-the-idea/02-three-ways-to-share/03-what-a-server-is.md): 2.0 min
   - [02.04 Way 2a: a lock](1-the-idea/02-three-ways-to-share/04-a-lock.md): 6.5 min
   - [02.05 Way 2b: a server sets the order](1-the-idea/02-three-ways-to-share/05-a-server-sets-the-order.md): 4.5 min
-  - [02.06 Why offline wins](1-the-idea/02-three-ways-to-share/06-why-offline-wins.md): 3.0 min
-- Measured: **31.4 min**
+  - [02.06 Why offline wins](1-the-idea/02-three-ways-to-share/06-why-offline-wins.md): 3.1 min
+- Measured: **30.9 min**
 - Note: Page 02.02 (way 1: send the whole list) also shows merging whole lists. That is the part of rung 4 that exists today.
 
 ### Rung 3. Send only the change
@@ -60,15 +60,15 @@ Budget for the core: 207 minutes (3.5 hours).
   - [03.03 Apply every card](1-the-idea/03-deltas-and-ids/03-apply-every-card.md): 4.9 min
   - [03.04 Three tests: another order, through Cara, the same card twice](1-the-idea/03-deltas-and-ids/04-three-tests.md): 6.9 min
   - [03.05 The promise has a name](1-the-idea/03-deltas-and-ids/05-the-promise-has-a-name.md): 2.9 min
-- Measured: **20.9 min**
+- Measured: **21.0 min**
 
 ### Rung 4. Send the whole state, and merge
 
 - Problem: Send the whole state and merge it, or send only the changed part.
 - Official words: state-based CRDT, merge (join), associative, delta-state CRDT
 - Pages, in reading order:
-  - [03b.00 Send the whole list, and merge, in about 8 minutes](1-the-idea/03b-send-the-whole-state/00-core.md): 8.8 min
-- Measured: **8.8 min**
+  - [03b.00 Send the whole list, and merge, in about 9 minutes](1-the-idea/03b-send-the-whole-state/00-core.md): 8.9 min
+- Measured: **8.9 min**
 - Note: One core page, written. It tells way 1b step by step on Ana, Ben and Cara, shows the three merge laws on the same lists, names the weak point (a deleted item comes back; tombstones, 2P-Set, OR-Set state) and the cost (the whole state travels; delta-state CRDT). It reuses two pictures of page 02.02. Page 02.02 stays in rung 2.
 
 ### Rung 5. Which change came first?
@@ -76,12 +76,12 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: Two changes happen with no order between them. The phones need a rule that does not trust wall clocks.
 - Official words: happened-before, concurrent, Lamport clock, version vector, hybrid clock, tie-break
 - Pages, in reading order:
-  - [04.01 A broken version: last to arrive wins](1-the-idea/04-the-clock/01-last-to-arrive.md): 7.5 min
+  - [04.01 A broken version: last to arrive wins](1-the-idea/04-the-clock/01-last-to-arrive.md): 7.7 min
   - [04.02 A time stamp on each card](1-the-idea/04-the-clock/02-time-stamps.md): 6.5 min
-  - [04.03 When phone clocks are wrong](1-the-idea/04-the-clock/03-wrong-clocks.md): 6.0 min
+  - [04.03 When phone clocks are wrong](1-the-idea/04-the-clock/03-wrong-clocks.md): 6.1 min
   - [04.04 Other clocks](1-the-idea/04-the-clock/04-other-clocks.md): 11.5 min
   - [04.05 A tie: the same time](1-the-idea/04-the-clock/05-a-tie.md): 6.8 min
-- Measured: **38.3 min**
+- Measured: **38.5 min**
 - Note: Version vectors are only named on 04.04. A page of their own is planned.
 
 ### Rung 6. Two concurrent changes need a rule
@@ -91,9 +91,9 @@ Budget for the core: 207 minutes (3.5 hours).
 - Pages, in reading order:
   - [05.01 All phones agree on a wrong list](1-the-idea/05-same-is-not-right/01-agree-but-wrong.md): 6.2 min
   - [05.02 What each person meant](1-the-idea/05-same-is-not-right/02-what-each-meant.md): 3.1 min
-  - [05.03 A rule is a choice](1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md): 6.3 min
-  - [06.00 Two cards clash: who decides?](1-the-idea/06-who-decides/00-core.md): 12.2 min
-- Measured: **27.9 min**
+  - [05.03 A rule is a choice](1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md): 6.4 min
+  - [06.00 Two cards clash: who decides?](1-the-idea/06-who-decides/00-core.md): 12.4 min
+- Measured: **28.1 min**
 - Note: Written: chapters 05 and 06. Chapter 06 is one core page that walks the seven answers on the milk clash: the code at merge (last writer wins, add wins, remove wins, merge the values), the code at read time, a server, a person, an AI, nobody, most servers first. The main three are the three clash rules. Claims about Riak and Dynamo are marked "not checked"; Git is stated. The eight small pages 06.01 to 06.08 stay "coming" and would join the reference layer.
 
 ### Rung 7. Deletes come back
@@ -101,8 +101,8 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: A late card brings back a deleted item. A delete must leave a mark.
 - Official words: tombstone, causal delivery, causal stability, garbage collection
 - Pages, in reading order:
-  - [07.00 Deletes come back, in about 10 minutes](1-the-idea/07-deletes-leave-a-mark/00-core.md): 10.8 min
-- Measured: **10.8 min**
+  - [07.00 Deletes come back, in about 11 minutes](1-the-idea/07-deletes-leave-a-mark/00-core.md): 11.0 min
+- Measured: **11.0 min**
 - Note: One core page, written. It reuses four pictures of Set page 10.10. The other pages of chapter 07 are still "coming"; they would join the reference layer. Set page 10.10 (12.2 min) stays in the reference layer.
 
 ### Rung 8. The catalogue: the structures
@@ -110,8 +110,8 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: Each kind of data (set, counter, register, flag, map, text, tree) needs its own rules.
 - Official words: G-Set, 2P-Set, OR-Set, G-Counter, PN-Counter, registers, enable-wins flag, OR-Map, sequence CRDT, interleaving, tree move
 - Pages, in reading order:
-  - [10.00 Set in about 12 minutes](3-the-structures/10-set/00-core.md): 12.0 min
-- Measured: **12.0 min**
+  - [10.00 Set in about 12 minutes](3-the-structures/10-set/00-core.md): 12.2 min
+- Measured: **12.2 min**
 - Note: Only 1 of 8 structure chapters is written (Set). The other seven count 0 until they exist. The Set core is one page, 00-core.md. Before it, the four pages 01, 05, 07 and 08 measured 38.6 min; they are now in the reference layer.
 
 ### Rung 9. Not a CRDT, and how to choose
@@ -119,8 +119,8 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: Some problems need another tool.
 - Official words: operational transformation, consensus, three-way merge, event sourcing
 - Pages, in reading order:
-  - [00 Not a CRDT, and how to choose](5-choosing/00-core.md): 11.7 min
-- Measured: **11.7 min**
+  - [00 Not a CRDT, and how to choose](5-choosing/00-core.md): 11.8 min
+- Measured: **11.8 min**
 - Note: One core page, written. It walks four problems on the shopping-list team (a budget that must not go below zero, a shared sentence, a trip-plan file, a log of cards). Each teaches one term, then ends with five questions to choose. Chapter 19 pages 01 to 04 stay "coming" and would join the reference layer. Claims about Google Docs and git are marked "not checked".
 
 ### Ref. The reference layer
@@ -167,20 +167,20 @@ Finding: the plan budgeted 12 minutes per structure. The four pages measure 38.6
 
 | Rung | Measured minutes |
 |---|---|
-| 0. How to read | 19.7 |
+| 0. How to read | 20.5 |
 | 1. Copies drift apart | 9.9 |
-| 2. Simple fixes, and what they cost | 31.4 |
-| 3. Send only the change | 20.9 |
-| 4. Send the whole state, and merge | 8.8 |
-| 5. Which change came first? | 38.3 |
-| 6. Two concurrent changes need a rule | 27.9 |
-| 7. Deletes come back | 10.8 |
-| 8. The catalogue: the structures | 12.0 |
-| 9. Not a CRDT, and how to choose | 11.7 |
-| **Core, measured** | **191.4** |
+| 2. Simple fixes, and what they cost | 30.9 |
+| 3. Send only the change | 21.0 |
+| 4. Send the whole state, and merge | 8.9 |
+| 5. Which change came first? | 38.5 |
+| 6. Two concurrent changes need a rule | 28.1 |
+| 7. Deletes come back | 11.0 |
+| 8. The catalogue: the structures | 12.2 |
+| 9. Not a CRDT, and how to choose | 11.8 |
+| **Core, measured** | **192.8** |
 | Budget for the core | 207 |
 | Reference layer (Set only) | 135.1 |
 
-The measured core is 191.4 minutes against the 207-minute budget. It is not a complete core: rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
+The measured core is 192.8 minutes against the 207-minute budget. It is not a complete core: rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
 
 [⬅️ Previous: The book](README.md) | [📖 Contents](README.md) | [Next ➡️ Part 0: Start here](0-start-here/README.md)

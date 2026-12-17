@@ -36,12 +36,12 @@ Page [03 The picture key](03-the-picture-key.md) shows every icon and badge.
 
 In a hurry? Read [05 The 15-minute path](05-the-15-minute-path.md) first. It tells the whole idea in nine steps, with the official words, in about 15 minutes at speaking speed.
 
-1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. Then read on to pages 09 to 13. All 13 pages of chapter 10 are written. About 170 minutes at speaking speed: 36 for Part 0, 83 for pages 01 to 08, 52 for pages 09 to 13.
-2. **Full path.** Read the book from the front to the back. Written now: Part 0, Part 1 chapters 01 to 05, and chapter 10 Set. Written part: about 362 minutes at speaking speed.
-3. **"I need one structure."** Read Part 0, then your one structure chapter. Each structure chapter stands alone. With chapter 10 Set, the one written now: about 173 minutes at speaking speed.
+1. **Lecture path.** Read Part 0, then pages 01 to 08 of chapter 10 Set. Then read on to pages 09 to 13. All 13 pages of chapter 10 are written. About 185 minutes at speaking speed: 37 for Part 0, 96 for pages 01 to 08, 52 for pages 09 to 13. On this draft, the ladder in [LADDER.md](../LADDER.md) is the shorter order for the core, one page for each problem.
+2. **Full path.** Read the book from the front to the back. Written now: Part 0, Part 1 chapters 01 to 07 (chapters 06 and 07 as one core page each, plus 03b), chapter 10 Set, and one core page of Part 5. Written part: about 388 minutes at speaking speed.
+3. **"I need one structure."** Read Part 0, then your one structure chapter. Each structure chapter stands alone. With chapter 10 Set, the one written now: about 187 minutes at speaking speed.
 
 The [contents](../README.md) has a link to every chapter.
-These parts are coming: Part 1 chapters 06 to 08, Part 2, chapters 11 to 17 of Part 3, Part 4 and Part 5. A page that is not written yet says "This page is coming."
+These parts are coming: Part 1 chapter 08, Part 2, chapters 11 to 17 of Part 3, Part 4, and chapters 19 to 23 of Part 5. A page that is not written yet says "This page is coming."
 
 ## How long it takes
 

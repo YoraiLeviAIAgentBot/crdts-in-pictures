@@ -1,10 +1,10 @@
-# 00 Not a CRDT, and how to choose, in about 10 minutes
+# 00 Not a CRDT, and how to choose, in about 12 minutes
 
 [⬅️ Previous: Part 5: Choosing](README.md) | [📖 Contents](README.md) | [Next ➡️ Chapter 19: Outside CRDTs](19-outside-crdts/README.md)
 
 Status: written
 
-About 10 minutes at speaking speed (measured: 11.7).
+About 12 minutes at speaking speed (measured: 11.8).
 
 This page tells what to do when a CRDT is the wrong tool. Four other tools exist. Each one solves a problem that CRDTs do not. You learn four official words: **operational transformation**, **consensus**, **three-way merge** and **event sourcing**. At the end you have a short walk of questions to choose with.
 
@@ -61,7 +61,7 @@ The fix is to **transform** the later card. This is **operational transformation
 
 OT is a different answer to the same problem a CRDT solves. Most OT systems use one server in the middle to put the cards in order. OT without a server exists; we have not checked it. A CRDT gives each letter its own id, so no shifting is needed. Google Docs is the well-known user of OT. We read this second-hand and have not checked it on the vendor's page.
 
-**When to pick it:** pick OT when you already have a server in the middle and the data is text. The shifting rules grow hard when there are many kinds of change. [Page 19.01](19-outside-crdts/01-rewriting-edits.md) will walk this slowly.
+**When to pick it:** pick OT when you already have a server in the middle and the data is text. The shifting rules grow hard when there are many kinds of change. A slow walk-through is coming, as page 19.01.
 
 ## Problem 3: people work for days, then bring their versions together
 
@@ -117,12 +117,12 @@ Ask these of your own problem, in this order.
 1. **Must a rule hold at all times, such as "never below zero"?** If yes, then use consensus. If no, go on.
 2. **Is there one server, and is the data text?** If yes, then OT is a good fit. If no, go on.
 3. **Do people work apart for days, and can a person read a clash?** If yes, then use a three-way merge. If no, go on.
-4. **Is every phone allowed to change anything, at any time, even offline?** If yes, then use a CRDT. Chapter 10 and the next chapters tell you which kind.
+4. **Is every phone allowed to change anything, at any time, even offline?** If yes, then use a CRDT. Chapter 10 tells you which rules a shared set needs. The pages for the other kinds of data are coming.
 5. **Must you show how you got here?** If yes, then add event sourcing on top of your pick.
 
 The last step is the only one that adds to the others. The first four choose between tools. They are not all or nothing: a trip app can use consensus for the budget, and a CRDT for the shopping list.
 
-[Chapter 19](19-outside-crdts/README.md) walks each tool slowly. [Chapter 20](20-how-to-choose/README.md) will walk the choice on real apps.
+[Chapter 19](19-outside-crdts/README.md) will walk each tool slowly. [Chapter 20](20-how-to-choose/README.md) will walk the choice on real apps. Both are coming.
 
 ## Check yourself
 
@@ -148,7 +148,7 @@ Answer: When two people changed the same part of the base (Problem 3).
 
 Answer: No. It keeps the cards. You still need a rule for which cards count (Problem 4).
 
-Next: How does each of the four tools work when you walk it slowly?
+Next: Chapter 19 will walk each of the four tools slowly. It is coming.
 
 ---
 

@@ -1,14 +1,14 @@
-# 06.00 Two cards clash: who decides? In about 10 minutes
+# 06.00 Two cards clash: who decides? In about 12 minutes
 
 [⬅️ Previous: 03 A rule is a choice](../05-same-is-not-right/03-a-rule-is-a-choice.md) | [📖 Contents](README.md) | [Next ➡️ Chapter 07: Deletes leave a mark](../07-deletes-leave-a-mark/README.md)
 
 Status: written
 
-About 10 minutes at speaking speed (measured: 12.2).
+About 12 minutes at speaking speed (measured: 12.4).
 
 This page answers one question. Two cards clash. Who decides which one wins? There are seven answers. Real systems use all seven. You learn five official words on the way: **multi-value register**, **sibling**, **G-Counter**, **consensus** and **quorum**. The first three answers carry the main idea. The other four are "other answers".
 
-Ana, Ben and Cara share one shopping list. Each change is a small card, an **operation**, with an id like Ana#1. Each phone keeps its own copy, a **replica**. A card stays in its writer's outbox until every phone said "got it". A **conflict** is a clash between two changes that neither writer had seen. The two changes are **concurrent**.
+Ana, Ben and Cara share one shopping list. Each change is a small card, an **operation**, with an id like Ana#1. Each phone keeps its own copy, a **replica**. A card stays in its writer's outbox until every phone said "got it". Two changes that neither writer had seen are **concurrent**. Their clash is a **conflict** ([04.01](../04-the-clock/01-last-to-arrive.md) names both).
 
 ## The one clash we use
 
@@ -73,7 +73,7 @@ Answer 6 uses the same multi-value register. In both answers the register holds 
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two cards clash, then the server keeps the first and refuses the second.
 
-This needs a signal. A phone with no signal cannot know the result. It fits a ticket sale: only one buyer gets the last seat. It costs offline work. This is way 2b of [chapter 02](../02-three-ways-to-share/05-a-server-sets-the-order.md).
+This needs a signal. A phone with no signal cannot know the result. It fits a ticket sale: only one buyer gets the last seat. It costs offline work. This is a different server rule from way 2b of [chapter 02](../02-three-ways-to-share/05-a-server-sets-the-order.md). There the server only numbers the changes. Here it also refuses the second one.
 
 ## Other answers
 

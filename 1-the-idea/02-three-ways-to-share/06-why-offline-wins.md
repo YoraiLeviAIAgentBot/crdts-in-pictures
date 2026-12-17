@@ -28,14 +28,14 @@ Three ways, three results. Before we pick, look at where people use their phones
 | <img src="../../assets/badges/merge-whole.svg" height="24" alt="Merge the whole lists"> 1b Merge the whole lists | ✅ yes | ✅ yes | ❌ not with a plain merge: the item comes back | ✅ nobody |
 | <img src="../../assets/badges/lock.svg" height="24" alt="A lock"> 2a A lock | ❌ no, she waits | ✅ yes | ✅ yes | ❌ the server |
 | <img src="../../assets/badges/server-order.svg" height="24" alt="A server sets the order"> 2b A server sets the order | ✅ yes | ✅ yes | ✅ yes | ❌ the server |
-| <img src="../../assets/badges/deltas.svg" height="24" alt="Operations"> 3 Operations | ✅ yes | ✅ yes | ✅ yes: the delete travels as its own card | ✅ nobody |
+| <img src="../../assets/badges/deltas.svg" height="24" alt="Operations"> 3 Operations | ✅ yes | ✅ yes | ✅ yes, if each phone keeps a hidden row for it: the delete travels as its own card | ✅ nobody |
 
 Way 1a loses milk. Ways 2a and 2b need the server.
 Way 1b keeps every add, but a plain merge undoes a delete ([page 02](02-newest-list-wins.md), frame 6). It needs a hidden row for each delete in every list.
 Way 3 has a ✅ in every column. It also sends less, so many apps use it. The rest of this book follows way 3. The next chapter shows how it works, step by step.
 Way 3 also needs a hidden row for each delete. Cards can arrive late and out of order, even a delete before its add. So each phone must remember which ids were deleted. [Chapter 10, page 10](../../3-the-structures/10-set/10-deletes.md) shows it.
 
-Next: How do phones combine changes without losing any?
+Next: Way 1b loses deletes and sends the whole list. Way 3 sends less and keeps deletes. How does it work?
 
 ---
 

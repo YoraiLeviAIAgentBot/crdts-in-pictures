@@ -1,10 +1,10 @@
-# 07.00 Deletes come back, in about 10 minutes
+# 07.00 Deletes come back, in about 11 minutes
 
 [⬅️ Previous: Chapter 07: Deletes leave a mark](README.md) | [📖 Contents](README.md) | [Next ➡️ 01 A delete card and a hidden row are two things](01-two-things.md)
 
 Status: written
 
-About 10 minutes at speaking speed (measured: 10.8).
+About 11 minutes at speaking speed (measured: 11.0).
 
 This page tells one story. A late card brings back an item that someone deleted. You see why, what stops it, and when the fix can go. You learn four official words on the way: **tombstone**, **causal delivery**, **causal stability** and **garbage collection**.
 
@@ -48,7 +48,7 @@ The grey row has an official name. It is a **tombstone**. Each phone keeps one f
 
 ## Why the has-seen list is not enough
 
-Each phone also tells the others which cards it has seen. That list is a **version vector**. For each writer, it holds only the highest number seen. For Ana it might say "Ana: 1".
+Each phone keeps a has-seen list of the cards it has seen. An add card carries a copy of it, as on [05.03](../05-same-is-not-right/03-a-rule-is-a-choice.md). That list is a **version vector**. For each writer, it holds only the highest number seen. For Ana it might say "Ana: 1".
 
 Ben's phone has seen Ana#1. So why not drop the late copy for that reason alone? Because cards do not always arrive in order. Take another day, with one change: this time Cara's phone is offline too.
 
@@ -81,7 +81,7 @@ Many systems pick the other way. They keep the tombstone and let cards arrive in
 
 <img src="../../assets/icons/what-you-see.svg" height="22" alt="What you see"> **You see:** Ben's list shows only bread. Behind it, he keeps four grey rows: milk, eggs, jam and butter. Each day, one more delete adds one more grey row. Then all three phones confirm. The four grey rows go into the trash can.
 
-<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every delete leaves a tombstone, so the list gets shorter but the data grows. After a year, the tombstones can be far more than the items you see. Each phone tells the others which cards it has seen, and that its outbox holds no older card. Then no late copy of milk Ana#1, eggs Ben#1, jam Cara#1 or butter Cara#2 can still come.
+<img src="../../assets/icons/what-phones-send.svg" height="22" alt="What the phones hold and send"> **The phones hold and send:** Every delete leaves a tombstone, so the list gets shorter but the data grows. After a year, the tombstones can be far more than the items you see. Each phone shares its has-seen list with the others, and that its outbox holds no older card. Then no late copy of milk Ana#1, eggs Ben#1, jam Cara#1 or butter Cara#2 can still come.
 
 <img src="../../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If every phone has seen a delete and sent its older cards, then the grey row of that delete can go.
 
@@ -91,7 +91,7 @@ If one phone has not confirmed a delete, then only that grey row stays. If a pho
 
 You can walk each frame slowly on [10.10 Deletes and hidden rows](../../3-the-structures/10-set/10-deletes.md). The out-of-order case is walked on [10.13 Edge cases](../../3-the-structures/10-set/13-edge-cases-and-recap.md).
 
-Next: Why keep a grey row at all, and what is the difference between a delete card and a grey row?
+Next: A set needs these rules. Does a counter, a register or a text need its own rules too?
 
 ---
 

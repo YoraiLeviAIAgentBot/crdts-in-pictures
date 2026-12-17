@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [00 Two cards clash: who decides? In about 10 minutes](00-core.md): the seven answers on one page, written. The pages 01 to 08 below would join the reference layer.
+- [00 Two cards clash: who decides? In about 12 minutes](00-core.md): the seven answers on one page, written. The pages 01 to 08 below would join the reference layer.
 - [01 Seven answers](01-seven-answers.md)
 - [02 Code decides at merge](02-code-at-merge.md)
 - [03 Code decides when you look](03-code-when-you-look.md)

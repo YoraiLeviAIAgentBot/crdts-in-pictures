@@ -1,10 +1,10 @@
-# 03b.00 Send the whole list, and merge, in about 8 minutes
+# 03b.00 Send the whole list, and merge, in about 9 minutes
 
 [⬅️ Previous: 03.05 The promise has a name](../03-deltas-and-ids/05-the-promise-has-a-name.md) | [📖 Contents](../README.md) | [Next ➡️ Chapter 04: The clock](../04-the-clock/README.md)
 
 Status: written
 
-About 8 minutes at speaking speed (measured: 8.8).
+About 9 minutes at speaking speed (measured: 8.9).
 
 This page tells way 1b of the option tree in one story. Each phone sends its whole list, and the other phone merges it. You learn the official words on the way: **state-based CRDT**, **join**, the three merge laws (**commutative**, **associative**, **idempotent**) and **delta-state CRDT**.
 

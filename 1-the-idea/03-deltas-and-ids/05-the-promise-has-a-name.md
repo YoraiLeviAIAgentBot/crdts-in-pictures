@@ -1,6 +1,6 @@
 # 03.05 The promise has a name
 
-[⬅️ Previous: 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md) | [📖 Contents](README.md) | [Next ➡️ Chapter 04: The clock](../04-the-clock/README.md)
+[⬅️ Previous: 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md) | [📖 Contents](README.md) | [Next ➡️ 03b Send the whole list, and merge](../03b-send-the-whole-state/00-core.md)
 
 Status: written
 
@@ -28,10 +28,10 @@ This book's way 3 is an **operation-based CRDT** (also called a CmRDT): the phon
 The promise in full has a name too: **strong eventual consistency**. It says two things. Every card reaches every phone in the end. And phones that got the same cards show the same list.
 
 So far each card hit a different item. Milk and eggs never got in each other's way.
-But what if Ana adds milk while Ben deletes the same milk? [Chapter 04](../04-the-clock/README.md) starts there.
+Way 1b, where phones send the whole list, still needs its own story. The next page tells it, and shows where a delete goes wrong.
 
-Next: Two cards about the same milk, which one counts?
+Next: How do phones merge whole lists, and what goes wrong with a delete?
 
 ---
 
-[⬅️ Previous: 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md) | [📖 Contents](README.md) | [Next ➡️ Chapter 04: The clock](../04-the-clock/README.md)
+[⬅️ Previous: 04 Three tests: another order, through Cara, the same card twice](04-three-tests.md) | [📖 Contents](README.md) | [Next ➡️ 03b Send the whole list, and merge](../03b-send-the-whole-state/00-core.md)

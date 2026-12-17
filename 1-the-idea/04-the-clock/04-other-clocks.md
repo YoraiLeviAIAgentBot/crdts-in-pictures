@@ -84,7 +84,7 @@ Papers say that Ben's delete **happened before** Ana's add: Ana had seen the del
 A counter clock cannot run fast or slow. But it can say "later" only about cards a phone has seen.
 When neither phone saw the other card, there is no "first" the phones can know. The counts tie, and "the higher count wins" cannot pick a card.
 
-Two such cards are **concurrent**: neither writer had seen the other's card. Concurrent cards about the same item are a **conflict**. This book calls it a **clash**.
+Two such cards are **concurrent**, as [04.01](01-last-to-arrive.md) named them. Concurrent cards about the same item are a clash, a **conflict** in papers.
 
 A count alone cannot show that two cards are concurrent. A card can carry more: for each writer, the highest number its phone has seen. That list is a **version vector**. Yjs calls it a state vector (second-hand, from its documentation).
 

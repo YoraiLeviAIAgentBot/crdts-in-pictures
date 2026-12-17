@@ -7,7 +7,7 @@ Status: written
 ![Title card: when phone clocks are wrong. A phone clock can run fast or slow.](pictures/03-wrong-clocks-0-title.svg)
 
 Last writer wins trusts the clock on each phone. A phone clock is a **wall clock**: it shows the time of day. It can run fast or slow.
-We replay the same two edits with two changes. Ben deletes first, at 6:30, and Ana adds after him, at 7:00. And Ben's phone clock runs one hour fast.
+We replay the same two edits with two changes, on a different day, so the times differ from the last page. Ben deletes first, at 6:30, and Ana adds after him, at 7:00. And Ben's phone clock runs one hour fast.
 
 ### 1. A fast clock <img src="../../assets/badges/deltas--last-writer-wins.svg" height="28" alt="Operations > Last writer wins">
 

@@ -6,7 +6,7 @@ About 12 minutes at speaking speed ([how we count](../0-start-here/01-how-to-rea
 
 What are the other ways, how do I choose for my own app, and what did real teams learn?
 
-Start with [00 Not a CRDT, and how to choose, in about 10 minutes](00-core.md).
+Start with [00 Not a CRDT, and how to choose, in about 12 minutes](00-core.md).
 
 ## Chapters
 
