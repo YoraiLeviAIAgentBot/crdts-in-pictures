@@ -51,6 +51,11 @@ The last column is for the lecture path: it links the page of chapter 10 Set tha
 | cleanup of grey rows | **garbage collection** | [10.10 Deletes and hidden rows](../3-the-structures/10-set/10-deletes.md) | [10.10](../3-the-structures/10-set/10-deletes.md) |
 | a delete every phone has seen | **causally stable** | [10.10 Deletes and hidden rows](../3-the-structures/10-set/10-deletes.md) | [10.10](../3-the-structures/10-set/10-deletes.md) |
 | hold back a card until the cards it depends on arrive | **causal delivery** | [10.13 Edge cases](../3-the-structures/10-set/13-edge-cases-and-recap.md) | [10.13](../3-the-structures/10-set/13-edge-cases-and-recap.md) |
+| a value that keeps both clashing values | **multi-value register** (**MV-register**) | [06.00 Two cards clash](../1-the-idea/06-who-decides/00-core.md) | - |
+| one of the kept clashing values | **sibling** | [06.00 Two cards clash](../1-the-idea/06-who-decides/00-core.md) | - |
+| a count where each phone adds its own, and the counts are summed | **G-Counter** (grow-only counter) | [06.00 Two cards clash](../1-the-idea/06-who-decides/00-core.md) | - |
+| most servers agree on one order of cards | **consensus** | [06.00 Two cards clash](../1-the-idea/06-who-decides/00-core.md), walked on [5.00](../5-choosing/00-core.md) | - |
+| "3 of 5 servers" | **quorum** | [06.00 Two cards clash](../1-the-idea/06-who-decides/00-core.md) | - |
 
 ## One word to watch
 

@@ -87,13 +87,14 @@ Budget for the core: 207 minutes (3.5 hours).
 ### Rung 6. Two concurrent changes need a rule
 
 - Problem: Two people change the same item at once. Someone must decide who wins.
-- Official words: conflict, LWW register, add-wins (OR-Set), remove-wins, multi-value register, intention
+- Official words: conflict, LWW register, add-wins (OR-Set), remove-wins, multi-value register, sibling, G-Counter, consensus, quorum, intention
 - Pages, in reading order:
   - [05.01 All phones agree on a wrong list](1-the-idea/05-same-is-not-right/01-agree-but-wrong.md): 6.2 min
   - [05.02 What each person meant](1-the-idea/05-same-is-not-right/02-what-each-meant.md): 3.1 min
   - [05.03 A rule is a choice](1-the-idea/05-same-is-not-right/03-a-rule-is-a-choice.md): 6.3 min
-- Measured: **15.6 min**
-- Note: PARTLY MISSING: chapter 05 is written (counted here). Chapter 06 (who decides: seven answers) is not written yet: its page says it is coming. Add its minutes when it exists.
+  - [06.00 Two cards clash: who decides?](1-the-idea/06-who-decides/00-core.md): 11.4 min
+- Measured: **27.0 min**
+- Note: Written: chapters 05 and 06. Chapter 06 is one core page that walks the seven answers on the milk clash: the code at merge (last writer wins, add wins, remove wins, merge the values), the code at read time, a server, a person, an AI, nobody, most servers first. The main three are the three clash rules. Claims about real systems (Riak, Git, Dynamo) are marked "not checked". The eight small pages 06.01 to 06.08 stay "coming" and would join the reference layer.
 
 ### Rung 7. Deletes come back
 
@@ -172,14 +173,14 @@ Finding: the plan budgeted 12 minutes per structure. The four pages measure 38.6
 | 3. Send only the change | 20.9 |
 | 4. Send the whole state, and merge | 8.8 |
 | 5. Which change came first? | 38.3 |
-| 6. Two concurrent changes need a rule | 15.6 |
+| 6. Two concurrent changes need a rule | 27.0 |
 | 7. Deletes come back | 10.8 |
 | 8. The catalogue: the structures | 12.0 |
 | 9. Not a CRDT, and how to choose | 11.7 |
-| **Core, measured** | **179.1** |
+| **Core, measured** | **190.5** |
 | Budget for the core | 207 |
 | Reference layer (Set only) | 135.1 |
 
-The measured core is 179.1 minutes against the 207-minute budget. It is not a complete core: rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
+The measured core is 190.5 minutes against the 207-minute budget. It is not a complete core: rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
 
 [⬅️ Previous: The book](README.md) | [📖 Contents](README.md) | [Next ➡️ Part 0: Start here](0-start-here/README.md)
