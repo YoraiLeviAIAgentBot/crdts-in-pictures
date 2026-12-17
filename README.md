@@ -1,5 +1,7 @@
 # The CRDT book (working title)
 
+> Draft for review: [the structure-first organization (option C)](STRUCTURE-FIRST.md). Not part of the book yet.
+
 A picture book about how apps keep shared data in step when people edit at the same time, even offline.
 
 It is for people who are not engineers, and for juniors. You can read it after a lecture, or on your own.
