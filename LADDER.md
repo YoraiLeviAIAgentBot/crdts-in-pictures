@@ -118,8 +118,8 @@ Budget for the core: 207 minutes (3.5 hours).
 - Problem: Some problems need another tool.
 - Official words: operational transformation, consensus, three-way merge, event sourcing
 - Pages, in reading order:
-  - [00 Not a CRDT, and how to choose](5-choosing/00-core.md): 10.9 min
-- Measured: **10.9 min**
+  - [00 Not a CRDT, and how to choose](5-choosing/00-core.md): 11.7 min
+- Measured: **11.7 min**
 - Note: One core page, written. It walks four problems on the shopping-list team (a budget that must not go below zero, a shared sentence, a trip-plan file, a log of cards). Each teaches one term, then ends with five questions to choose. Chapter 19 pages 01 to 04 stay "coming" and would join the reference layer. Claims about Google Docs and git are marked "not checked".
 
 ### Ref. The reference layer
@@ -175,11 +175,11 @@ Finding: the plan budgeted 12 minutes per structure. The four pages measure 38.6
 | 6. Two concurrent changes need a rule | 15.6 |
 | 7. Deletes come back | 10.8 |
 | 8. The catalogue: the structures | 12.0 |
-| 9. Not a CRDT, and how to choose | 10.9 |
-| **Core, measured** | **178.3** |
+| 9. Not a CRDT, and how to choose | 11.7 |
+| **Core, measured** | **179.1** |
 | Budget for the core | 207 |
 | Reference layer (Set only) | 135.1 |
 
-The measured core is 178.3 minutes against the 207-minute budget. It is not a complete core: rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
+The measured core is 179.1 minutes against the 207-minute budget. It is not a complete core: rung 6 lacks chapter 06, and rung 8 has one structure of eight. If the seven missing structures each cost what Set costs (38.6), rung 8 alone would be about 308 minutes. That is a projection, not a measurement.
 
 [⬅️ Previous: The book](README.md) | [📖 Contents](README.md) | [Next ➡️ Part 0: Start here](0-start-here/README.md)

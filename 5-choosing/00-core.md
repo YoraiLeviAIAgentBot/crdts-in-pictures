@@ -4,7 +4,7 @@
 
 Status: written
 
-About 10 minutes at speaking speed (measured: 10.9).
+About 10 minutes at speaking speed (measured: 11.7).
 
 This page tells what to do when a CRDT is the wrong tool. Four other tools exist. Each one solves a problem that CRDTs do not. You learn four official words: **operational transformation**, **consensus**, **three-way merge** and **event sourcing**. At the end you have a short walk of questions to choose with.
 
@@ -27,9 +27,10 @@ The fix is to ask before you spend. This is **consensus**: a group of computers 
 Now we walk the same trip with consensus. The budget lives on five servers. A spend card must win a vote of at least three.
 
 1. Ana taps "pay 70". Her phone sends the card to the servers. It cannot spend alone.
-2. Three servers answer yes. Each one says: "100 left, so 70 is fine." The balance is now 30.
-3. Ben taps "pay 60". His phone sends the card. The servers say: "30 left, so 60 is not fine." Ben's screen shows "refused".
-4. The balance stays at 30. It never goes below zero.
+2. Three servers answer yes. Each one says: "100 left, so 70 is fine." The servers agree that Ana's card comes first. That shared order is the answer they reach.
+3. The balance is now 30.
+4. Ben taps "pay 60". His phone sends the card. It comes second. The servers say: "30 left, so 60 is not fine." Ben's screen shows "refused".
+5. The balance stays at 30. It never goes below zero.
 
 <img src="../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an action must not break a limit, then the group agrees on the order of cards before any card counts.
 
@@ -45,20 +46,20 @@ The price is clear. Ben must reach the servers to spend. If fewer than three ser
 
 <img src="../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If a card names a place, then the place only means something for the line it was made on.
 
-Now one server sits in the middle and sees every card in a single order. Ben's card arrives first. The line becomes "Meet now at 5". Then Ana's card arrives. Place 9 now lands inside the word "now at". The line breaks.
+Now one server sits in the middle and sees every card in a single order. Ben's card arrives first. The line becomes "Meet now at 5". Then Ana's card arrives, unchanged. Count the letters of "Meet now at 5". The first 9 are "Meet now " (M, e, e, t, space, n, o, w, space). Place 9 is the spot before "at 5". So the card puts " pm" there, and the line reads "Meet now  pmat 5". The line breaks.
 
 ### Operational transformation (OT) <img src="../assets/badges/server-order.svg" height="28" alt="A server sets the order">
 
-The fix is to **transform** the later card. This is **operational transformation**, or **OT**. The server rewrites Ana's card, so it fits the line as it is now.
+The fix is to **transform** the later card. This is **operational transformation**, or **OT**. The server rewrites Ana's card, so it fits the line as it is now. A server that only sets the order (way 2b) does not rewrite cards. OT does both: it sets the order and it rewrites.
 
 1. Ben's card is first. The server applies it. The line is "Meet now at 5".
-2. The server sees that Ben's card added 4 letters before Ana's place.
-3. The server shifts Ana's card by 4. It becomes "insert ' pm' at place 13".
+2. The server sees that Ben's card added 4 letters ("now ") before Ana's place 9.
+3. The server shifts Ana's card by 4. It becomes "insert ' pm' at place 13". "Meet now at 5" has 13 letters, so place 13 is the end.
 4. The server applies it. The line is "Meet now at 5 pm". Every phone gets the same line.
 
 <img src="../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If an earlier card moved the text, then the server shifts the later card by the same amount.
 
-OT needs that one server to put the cards in order. This is the opposite of a CRDT: a CRDT gives each letter its own id, so no shifting is needed. Google Docs is the well-known user of OT. We read this second-hand and have not checked it on the vendor's page.
+OT is a different answer to the same problem a CRDT solves. Most OT systems use one server in the middle to put the cards in order. OT without a server exists; we have not checked it. A CRDT gives each letter its own id, so no shifting is needed. Google Docs is the well-known user of OT. We read this second-hand and have not checked it on the vendor's page.
 
 **When to pick it:** pick OT when you already have a server in the middle and the data is text. The shifting rules grow hard when there are many kinds of change. [Page 19.01](19-outside-crdts/01-rewriting-edits.md) will walk this slowly.
 
@@ -82,7 +83,7 @@ To merge, take three versions. The Monday file is the **base**: the last version
 
 <img src="../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If two versions changed different parts of the base, then take both. If they changed the same part, then a person decides.
 
-Git works this way. A merge in git uses the last common version of the two branches as the base. We know this from using git. We have not checked it against the git manual for this page.
+Git works this way. A merge in git usually uses the last common version of the two branches as the base. We know this from using git. We have not checked it against the git manual for this page.
 
 **When to pick it:** pick three-way merge when people work apart for a long time, and a person can read the clash. A CRDT would decide alone. Here the person decides.
 
@@ -98,14 +99,14 @@ Git works this way. A merge in git uses the last common version of the two branc
 
 The fix is to keep the cards, and not the result. This is **event sourcing**. The log of cards is the truth. The number is computed from the log.
 
-1. The log holds: "start 100", "spend 70 Ana#1", "spend 60 Ben#1 (refused)".
+1. The log holds: "start 100", "spend 70 Ana#1", "spend refused Ben#1" (its own event, not the spend card).
 2. To show the balance, a phone reads the log from the top and adds up. It gets 30.
 3. Cara asks her question. The phone shows the log. She sees who spent, and when.
-4. Ben's card was refused. The log still shows it, with its reason.
+4. The refusal is an event too. The log shows that Ben tried, and that the budget said no.
 
 <img src="../assets/icons/the-rule.svg" height="22" alt="The rule"> **The rule:** If the log of cards is the truth, then every state can be rebuilt, and every past state can be shown.
 
-Event sourcing does not settle clashes by itself. It only keeps the cards. You still need a rule, such as a CRDT, consensus or a three-way merge, to say which cards count. In the book's own words, a CRDT with a log of cards already does some of this. The difference is the aim: here the log is kept on purpose, to answer questions.
+Event sourcing does not settle clashes by itself. It only keeps the cards. You still need a rule, such as a CRDT, consensus or a three-way merge, to say which cards count. An operation-based CRDT keeps a log of cards, so it already does some of this. A state-based CRDT does not. The difference is the aim: here the log is kept on purpose, to answer questions.
 
 **When to pick it:** pick event sourcing when you must answer "how did we get here?", for audits, undo or a history.
 
